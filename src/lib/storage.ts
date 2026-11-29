@@ -2,7 +2,7 @@ import { DEFAULTS, STORAGE_KEYS } from '../config';
 import type { AdapterHealth, GlobalOpportunity, NewsStory, RejectedItem, UserState, Vault } from '../types';
 
 export const DEFAULT_USER: UserState = {
-  theme: 'dark',
+  theme: 'light',
   tone: 'genz',
   timezone: DEFAULTS.timezone,
   fontSize: 'M',
@@ -17,10 +17,14 @@ export const DEFAULT_USER: UserState = {
   followedTopics: [],
   disabledAdapters: [],
   notificationPrefs: { deadlines: true, newGrants: true, breaking: false },
+  savedJobs: [],
+  jobStatus: {},
+  uiVersion: 2,
 };
 
 export const DEFAULT_VAULT: Vault = {
-  routerOrder: ['gemini', 'groq', 'openrouter'],
+  // Groq first: fastest free LLM; Gemini (with Google Search) and OpenRouter as fallbacks.
+  routerOrder: ['groq', 'gemini', 'openrouter'],
   ensemble: false,
   pollIntervalMin: DEFAULTS.pollIntervalMin,
   uiRefreshSec: DEFAULTS.uiRefreshSec,
@@ -44,9 +48,19 @@ function lsSet(k: string, v: unknown) {
   }
 }
 
-export const loadUser = () => lsGet<UserState>(STORAGE_KEYS.user, DEFAULT_USER);
+export const loadUser = (): UserState => {
+  const u = lsGet<UserState>(STORAGE_KEYS.user, DEFAULT_USER);
+  // v2 redesign: switch existing users to the new light look once (they can toggle back).
+  if (!u.uiVersion || u.uiVersion < 2) return { ...u, theme: 'light', uiVersion: 2 };
+  return u;
+};
 export const saveUser = (u: UserState) => lsSet(STORAGE_KEYS.user, u);
-export const loadVault = () => lsGet<Vault>(STORAGE_KEYS.vault, DEFAULT_VAULT);
+export const loadVault = (): Vault => {
+  const v = lsGet<Vault>(STORAGE_KEYS.vault, DEFAULT_VAULT);
+  // old default order → new faster default
+  if (v.routerOrder.join() === 'gemini,groq,openrouter') return { ...v, routerOrder: ['groq', 'gemini', 'openrouter'] };
+  return v;
+};
 export const saveVault = (v: Vault) => lsSet(STORAGE_KEYS.vault, v);
 
 /* ---- Story archive: IndexedDB (large, never deleted) with localStorage / memory fallback ---- */

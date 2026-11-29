@@ -217,6 +217,7 @@ export async function runIngestion(
   disabled: string[],
   onLog: (l: IngestionLogLine) => void,
   now: Date = new Date(),
+  onPartial?: (stories: NewsStory[]) => void,
 ): Promise<IngestionResult> {
   const log: IngestionLogLine[] = [];
   const push = (level: IngestionLogLine['level'], msg: string) => {
@@ -227,6 +228,20 @@ export async function runIngestion(
   const health: AdapterHealth[] = [];
   const rejected: RejectedItem[] = [];
   const accepted: AcceptedArticle[] = [];
+  // Progressive merge: each adapter's items appear on screen as soon as that adapter finishes.
+  let running = existing;
+  let added = 0,
+    updated = 0,
+    duplicates = 0;
+  const mergeNow = (batch: AcceptedArticle[]) => {
+    if (!batch.length) return;
+    const m = mergeArticles(running, batch, tz, now);
+    running = m.stories;
+    added += m.added;
+    updated += m.updated;
+    duplicates += m.duplicates;
+    onPartial?.(running);
+  };
 
   await Promise.all(
     NEWS_ADAPTERS.map(async (ad) => {
@@ -243,6 +258,7 @@ export async function runIngestion(
         const { items, route } = await ad.fetch({ vault, now });
         let ok = 0,
           bad = 0;
+        const batch: AcceptedArticle[] = [];
         for (const it of items) {
           const v = validateArticleTimestamp(it.publishedAtRaw, now);
           if (!v.ok) {
@@ -251,9 +267,11 @@ export async function runIngestion(
             continue;
           }
           const upd = it.updatedAtRaw ? validateArticleTimestamp(it.updatedAtRaw, now) : null;
-          accepted.push({ ...it, publishedAtISO: v.iso!, updatedAtISO: upd?.ok ? upd.iso : undefined });
+          batch.push({ ...it, publishedAtISO: v.iso!, updatedAtISO: upd?.ok ? upd.iso : undefined });
           ok++;
         }
+        accepted.push(...batch);
+        mergeNow(batch);
         push(bad ? 'warn' : 'info', `✓ ${ad.label}: ${items.length} fetched via ${route}, ${ok} accepted, ${bad} rejected by timestamp validator`);
         health.push({ adapter: ad.id, label: ad.label, status: 'HEALTHY', fetched: items.length, accepted: ok, rejected: bad, route, checkedAt: now.toISOString() });
       } catch (e) {
@@ -264,7 +282,7 @@ export async function runIngestion(
     }),
   );
 
-  const merged = mergeArticles(existing, accepted, tz, now);
+  const merged = { stories: running, added, updated, duplicates };
   push('info', `Clustered: ${merged.added} new stories, ${merged.updated} sources joined existing stories, ${merged.duplicates} exact duplicates skipped.`);
 
   let liveOpps: GlobalOpportunity[] | undefined;

@@ -1,242 +1,197 @@
 import { useMemo, useState } from 'react';
 import type { Category, NewsStory } from '../types';
 import { useApp } from '../store/AppContext';
-import { archiveDates, bucketByHour, rankFlat } from '../lib/lifecycle';
-import { formatDateOnly, formatDateTime, hourLabel, relativeAgo, tzShort } from '../lib/time';
-import { StoryCard } from '../components/StoryCard';
-import { Badge, Btn, Card, Empty, Inset, cx } from '../components/ui';
-import { t, CATEGORY_META } from '../lib/copy';
-import { CONCEPT_INDEX } from '../data/concepts';
+import { archiveDates } from '../lib/lifecycle';
+import { daysLeftText, friendlyDate, friendlyWhen, greeting, hourHeading, hourOf } from '../lib/time';
+import { StoryList, primarySource } from '../components/StoryCard';
+import { Btn, Card, Chips, DaysPill, Empty, cx } from '../components/ui';
+import { CATEGORY_META } from '../lib/copy';
+import { OPEN_JOBS } from '../data/govtJobs';
+import { activeOpportunities, daysRemaining } from '../lib/opportunities';
+import { usePollProgress } from '../components/Header';
 
-type Mode = 'hourly' | 'flat' | 'archive';
-type ReadFilter = 'all' | 'unread' | 'read';
+type Cat = 'all' | Category;
+const CHIPS: { v: Cat; label: string }[] = [
+  { v: 'all', label: 'All' },
+  { v: 'india', label: 'India' },
+  { v: 'markets', label: 'Money' },
+  { v: 'ai-tech', label: 'Tech & AI' },
+  { v: 'world', label: 'World' },
+  { v: 'startups', label: 'Startups' },
+];
 
 function matches(s: NewsStory, q: string) {
   if (!q) return true;
-  const hay = (s.title + ' ' + s.summary + ' ' + s.sources.map((x) => x.publisher + ' ' + x.title).join(' ') + ' ' + s.concepts.join(' ')).toLowerCase();
-  return q
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((w) => hay.includes(w));
+  const hay = (s.title + ' ' + s.summary + ' ' + s.sources.map((x) => x.publisher).join(' ') + ' ' + s.concepts.join(' ')).toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
 }
 
-export function Feed({ category }: { category?: Category }) {
-  const app = useApp();
-  const { todayStories, archive, user, now, cycle, lastPolled, polling, log, search, markManyRead, health, loaded } = app;
-  const tz = user.timezone;
-  const [mode, setMode] = useState<Mode>('hourly');
-  const [rf, setRf] = useState<ReadFilter>('all');
-  const dates = useMemo(() => archiveDates(archive), [archive]);
-  const [archDate, setArchDate] = useState<string>('');
-  const activeArchDate = archDate || dates[0] || '';
-
-  const base = (mode === 'archive' ? archive.filter((s) => s.dateKeyIST === activeArchDate) : todayStories)
-    .filter((s) => !category || s.category === category)
-    .filter((s) => matches(s, search));
-  const readCount = base.filter((s) => user.readMap[s.id]).length;
-  const visible = base.filter((s) => (rf === 'all' ? true : rf === 'read' ? !!user.readMap[s.id] : !user.readMap[s.id]));
-  const buckets = mode === 'hourly' ? bucketByHour(visible, now, tz) : [];
-  const healthy = health.filter((h) => h.status === 'HEALTHY').length;
-  const degraded = health.filter((h) => h.status === 'DEGRADED').length;
-
+/** Group stories under simple hour headings ("7 pm"). Hours with no stories are skipped. */
+function HourGroups({ stories, tz }: { stories: NewsStory[]; tz: string }) {
+  const groups = new Map<number, NewsStory[]>();
+  [...stories]
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .forEach((s) => {
+      const h = hourOf(s.publishedAt, tz);
+      groups.set(h, [...(groups.get(h) ?? []), s]);
+    });
   return (
-    <div className="space-y-4">
-      {/* Hero */}
-      <Card className="overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-indigo-600/10 via-sky-500/5 to-transparent p-4">
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl">
-              {category ? `${CATEGORY_META[category].emoji} ${CATEGORY_META[category].label}` : '🏠 Today’s Intelligence'}
-            </h1>
-            <p className="font-mono text-xs text-slate-500">
-              Cycle {cycle} ({formatDateOnly(cycle, tz)}) • Last polled {lastPolled ? `${formatDateTime(lastPolled, tz)} (${relativeAgo(lastPolled, now)})` : 'never'}
-            </p>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              {todayStories.length} verified-timestamp stories today across {healthy} healthy source adapters
-              {degraded ? `, ${degraded} degraded` : ''}. {archive.length} stories kept in the Historical Archive.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-1 rounded-xl bg-slate-200/60 p-1 dark:bg-slate-800/70">
-            {(
-              [
-                ['hourly', '🕒 Today’s Hourly Feed'],
-                ['flat', '📰 Today’s Flat Stream'],
-                ['archive', '📁 Historical Archive'],
-              ] as [Mode, string][]
-            ).map(([m, l]) => (
-              <button
-                key={m}
-                onClick={() => setMode(m)}
-                className={cx(
-                  'rounded-lg px-3 py-1.5 text-xs font-bold',
-                  mode === m ? (m === 'archive' ? 'bg-amber-500 text-slate-950' : 'bg-indigo-600 text-white') : 'text-slate-600 dark:text-slate-300',
-                )}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 px-4 py-2 dark:border-slate-800">
-          {(['all', 'unread', 'read'] as ReadFilter[]).map((f) => (
-            <button
-              key={f}
-              onClick={() => setRf(f)}
-              className={cx('rounded-full px-3 py-1 text-xs font-semibold', rf === f ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300' : 'text-slate-500')}
-            >
-              {f === 'all' ? `All (${base.length})` : f === 'unread' ? `Unread (${base.length - readCount})` : `Read (${readCount})`}
-            </button>
-          ))}
-          <Btn className="ml-auto text-xs" onClick={() => markManyRead(visible.map((s) => s.id))} disabled={!visible.length}>
-            ✓ Mark visible read
-          </Btn>
-          {mode === 'archive' && (
-            <select
-              value={activeArchDate}
-              onChange={(e) => setArchDate(e.target.value)}
-              className="rounded-lg border border-amber-500/40 bg-transparent px-2 py-1 text-xs dark:bg-slate-900"
-              aria-label="Archive date"
-            >
-              {dates.length === 0 && <option value="">No archived days yet</option>}
-              {dates.map((d) => (
-                <option key={d} value={d}>
-                  {formatDateOnly(d, tz)} ({archive.filter((s) => s.dateKeyIST === d).length})
-                </option>
-              ))}
-            </select>
-          )}
-        </div>
-        {polling && (
-          <Inset className="mx-4 mb-3 max-h-40 overflow-y-auto p-2 font-mono text-[11px] leading-relaxed" data-testid="ingest-log">
-            <LogLines />
-            <div className="animate-pulse text-sky-500">polling adapters…</div>
-          </Inset>
-        )}
-        {!polling && log.length > 0 && (
-          <details className="mx-4 mb-3 text-xs text-slate-500">
-            <summary className="cursor-pointer select-none">Ingestion log — {log[log.length - 1].msg}</summary>
-            <Inset className="mt-1 max-h-48 overflow-y-auto p-2 font-mono text-[11px] leading-relaxed">
-              <LogLines />
-            </Inset>
-          </details>
-        )}
-      </Card>
-
-      {app.rolloverNotice && <Card className="border-amber-500/40 p-3 text-sm text-amber-700 dark:text-amber-300">🌙 {app.rolloverNotice}</Card>}
-
-      {loaded && !polling && todayStories.length === 0 && mode !== 'archive' && (
-        <Empty>
-          No live stories collected yet for this cycle. Hit <b>Poll Live News Now</b>. If every adapter shows DEGRADED in Sources, your network or a
-          browser extension is blocking the feeds — run the app with <code>npm run dev</code> (it ships its own news proxy) or add a Guardian /
-          NewsData key in the Vault. WorldLens will not show placeholder stories.
-        </Empty>
-      )}
-
-      {mode === 'hourly' &&
-        buckets.map((b) => (
-          <section key={b.hour} aria-label={`Hour ${b.hour}`}>
-            <div className="mb-2 flex items-center gap-2">
-              <span className="rounded-lg bg-slate-900 px-2.5 py-1 font-mono text-xs font-bold text-sky-300 dark:bg-slate-800">
-                {hourLabel(b.hour)} {tzShort(tz)}
-              </span>
-              <span className="text-xs text-slate-500">
-                {b.stories.length} verified {b.stories.length === 1 ? 'story' : 'stories'} • Cycle {cycle}
-              </span>
-              <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-            </div>
-            {b.stories.length ? (
-              <div className="grid gap-3 lg:grid-cols-2">
-                {b.stories.map((s) => (
-                  <StoryCard key={s.id} s={s} />
-                ))}
-              </div>
-            ) : (
-              <p className="pl-1 text-xs italic text-slate-400">{t('quiet', user.tone)}</p>
-            )}
-          </section>
-        ))}
-
-      {mode !== 'hourly' && (
-        <div className="grid gap-3 lg:grid-cols-2">
-          {(mode === 'flat' ? rankFlat(visible) : [...visible].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))).map((s) => (
-            <StoryCard key={s.id} s={s} />
-          ))}
-          {visible.length === 0 && <Empty>{mode === 'archive' ? 'Nothing archived for this date/filter yet. Archives build up automatically after each midnight rollover.' : 'No stories match these filters.'}</Empty>}
-        </div>
-      )}
-
-      {!category && mode !== 'archive' && <BottomModules stories={todayStories} />}
+    <div className="space-y-6">
+      {[...groups.entries()].map(([h, list]) => (
+        <section key={h} aria-label={hourHeading(h)}>
+          <h3 className="mb-2 text-sm font-semibold text-stone-500">{hourHeading(h)}</h3>
+          <StoryList stories={list} />
+        </section>
+      ))}
     </div>
   );
 }
 
-function LogLines() {
-  const { log, user } = useApp();
+function LoadingOrEmpty() {
+  const { polling, done, total } = usePollProgress();
+  const { loaded, poll } = useApp();
+  if (!loaded || polling)
+    return (
+      <div className="space-y-2" aria-label="Loading">
+        <p className="text-sm text-stone-500">{polling ? `Fetching news (${done}/${total} sources)…` : 'Loading…'}</p>
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="h-[76px] animate-pulse rounded-2xl bg-stone-200/70 dark:bg-stone-800" />
+        ))}
+      </div>
+    );
   return (
-    <>
-      {log.map((l, i) => (
-        <div key={i} className={l.level === 'error' ? 'text-rose-500' : l.level === 'warn' ? 'text-amber-500' : 'text-slate-500'}>
-          [{new Date(l.at).toLocaleTimeString('en-IN', { timeZone: user.timezone, hour12: false })}] {l.msg}
-        </div>
-      ))}
-    </>
+    <Empty>
+      No stories yet today. <button className="font-semibold underline" onClick={poll}>Refresh</button> to fetch the latest. If nothing shows up, some news sites may be slow
+      right now — check <b>⋯ → News sources</b>. We never add made-up filler.
+    </Empty>
   );
 }
 
-function BottomModules({ stories }: { stories: NewsStory[] }) {
-  const { openDrawer, go, user } = useApp();
-  // Early signals: official/primary releases not yet widely covered, or fast-rising discovery posts. Never predictions.
-  const signals = stories
-    .filter((s) => (s.sources.length === 1 && s.sources[0].credibilityTier <= 2) || (s.sources[0].adapter === 'hn' && s.importance >= 30))
-    .slice(0, 8);
-  const freq = new Map<string, number>();
-  stories.forEach((s) => s.concepts.forEach((c) => freq.set(c, (freq.get(c) ?? 0) + 1)));
-  const top = [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
-  const trends = top.filter(([, n]) => n >= 3);
+/* ------------------------------ HOME ------------------------------ */
+export function Home() {
+  const { todayStories, user, now, go, allOpps, search } = useApp();
+  const tz = user.timezone;
+  const [cat, setCat] = useState<Cat>('all');
+  const pool = todayStories.filter((s) => matches(s, search));
+  const top = [...pool].sort((a, b) => b.importance - a.importance || b.publishedAt.localeCompare(a.publishedAt))[0];
+  const list = pool.filter((s) => s.id !== top?.id && (cat === 'all' || s.category === cat)).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const unread = pool.filter((s) => !user.readMap[s.id]).length;
+
+  const closing = useMemo(() => {
+    const jobs = OPEN_JOBS.map((j) => ({ id: j.id, name: j.title, d: daysRemaining(j.lastDateISO, now, tz), kind: 'job' as const }));
+    const opps = activeOpportunities(allOpps, now).map((o) => ({ id: o.id, name: o.name, d: daysRemaining(o.deadlineISO, now, tz), kind: 'opp' as const }));
+    return [...jobs, ...opps].filter((x) => x.d !== null && x.d >= 0).sort((a, b) => a.d! - b.d!).slice(0, 4);
+  }, [allOpps, now, tz]);
+  const closingWeek = closing.filter((c) => c.d! <= 7).length;
+
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <Card className="p-4">
-        <h3 className="mb-1 font-extrabold">🔭 Early Signals</h3>
-        <p className="mb-2 text-xs text-slate-500">Primary releases that only one source has carried so far, plus fast-rising tech discussion. These are signals, not predictions.</p>
-        <div className="space-y-1.5">
-          {signals.map((s) => (
-            <button key={s.id} onClick={() => go({ name: 'story', id: s.id })} className="flex w-full items-start gap-2 rounded-lg p-1.5 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800">
-              <Badge tone="amber">Early signal</Badge>
-              <span className="line-clamp-2">
-                {s.title} <span className="text-xs text-slate-500">— {s.sources[0].publisher}</span>
-              </span>
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">{greeting(now, tz)} 👋</h1>
+        <p className="mt-1 text-stone-500">
+          {pool.length ? `${pool.length} stories today${unread ? `, ${unread} unread` : ''}.` : 'Here’s what matters today.'}
+          {closingWeek > 0 && ` ${closingWeek} deadline${closingWeek > 1 ? 's' : ''} this week.`}
+        </p>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        {top ? (
+          <Card className="p-5 md:col-span-2">
+            <div className="text-xs font-semibold uppercase tracking-wider text-orange-600">Top story</div>
+            <button className="mt-2 text-left text-2xl font-bold leading-snug hover:underline" onClick={() => go({ name: 'story', id: top.id })}>
+              {top.title}
             </button>
-          ))}
-          {!signals.length && <p className="text-xs italic text-slate-400">No early signals in today’s verified data yet.</p>}
-        </div>
-      </Card>
-      <Card className="p-4">
-        <h3 className="mb-1 font-extrabold">🧠 Today’s Learning</h3>
-        <p className="mb-2 text-xs text-slate-500">Core concepts showing up in today’s stories. Tap to decode.</p>
-        <div className="flex flex-wrap gap-1.5">
-          {top.map(([c, n]) => (
-            <button
-              key={c}
-              onClick={() => openDrawer({ tab: 'term', term: c })}
-              className={cx(
-                'rounded-full border px-2.5 py-1 text-xs font-semibold',
-                user.learnedConcepts[c] ? 'border-emerald-500/40 text-emerald-600 dark:text-emerald-300' : 'border-sky-500/40 text-sky-700 dark:text-sky-300',
-              )}
-            >
-              {c} <span className="opacity-60">×{n}</span>
-            </button>
-          ))}
-          {!top.length && <p className="text-xs italic text-slate-400">Concepts appear after the first poll.</p>}
-        </div>
-        {trends.length > 0 && (
-          <div className="mt-3 text-xs text-slate-600 dark:text-slate-300">
-            <b>Multi-story trends:</b>{' '}
-            {trends.map(([c, n]) => `${c} appears in ${n} separate stories`).join(' · ')}
-            {trends.some(([c]) => CONCEPT_INDEX.get(c.toLowerCase())?.related.length) && ' — open a term to see how they connect.'}
-          </div>
+            {(top.summary || primarySource(top).summary) && <p className="mt-2 line-clamp-3 text-stone-600 dark:text-stone-300">{top.summary || primarySource(top).summary}</p>}
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-stone-500">
+              <span>{friendlyWhen(top.publishedAt, tz, now)}</span>·<span>{primarySource(top).publisher}{top.sources.length > 1 ? ` + ${top.sources.length - 1} more` : ''}</span>
+              <Btn variant="primary" className="ml-auto" onClick={() => go({ name: 'story', id: top.id })}>Read</Btn>
+            </div>
+          </Card>
+        ) : (
+          <div className="md:col-span-2"><LoadingOrEmpty /></div>
         )}
-      </Card>
+        <Card className="p-5">
+          <div className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Closing soon</div>
+          <ul className="mt-3 space-y-3 text-[15px]">
+            {closing.map((c) => (
+              <li key={c.id}>
+                <button className="flex w-full items-start justify-between gap-3 text-left hover:underline" onClick={() => go({ name: c.kind === 'job' ? 'jobs' : 'opps' })}>
+                  <span className="line-clamp-2">{c.name}</span>
+                  <span className={cx('shrink-0 text-sm font-semibold', c.d! <= 3 ? 'text-rose-600' : c.d! <= 15 ? 'text-amber-600' : 'text-emerald-700')}>{daysLeftText(c.d)}</span>
+                </button>
+              </li>
+            ))}
+            {!closing.length && <li className="text-sm text-stone-500">Nothing closing soon.</li>}
+          </ul>
+          <button className="mt-4 w-full rounded-full bg-emerald-600 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500" onClick={() => go({ name: 'jobs' })}>
+            See govt jobs
+          </button>
+        </Card>
+      </div>
+
+      {top && (
+        <div className="space-y-4">
+          <Chips items={CHIPS} value={cat} onChange={setCat} />
+          {list.length ? <HourGroups stories={list.slice(0, 15)} tz={tz} /> : <Empty>No other stories in this section today yet.</Empty>}
+          {list.length > 15 && (
+            <Btn variant="outline" onClick={() => go({ name: 'news' })}>
+              See all {list.length} stories →
+            </Btn>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------ NEWS ------------------------------ */
+export function News({ initialCat }: { initialCat?: Category }) {
+  const { todayStories, archive, user, now, search, markManyRead } = useApp();
+  const tz = user.timezone;
+  const [cat, setCat] = useState<Cat>(initialCat ?? 'all');
+  const [unreadOnly, setUnreadOnly] = useState(false);
+  const [day, setDay] = useState<string>('today');
+  const dates = useMemo(() => archiveDates(archive), [archive]);
+  const base = (day === 'today' ? todayStories : archive.filter((s) => s.dateKeyIST === day))
+    .filter((s) => cat === 'all' || s.category === cat)
+    .filter((s) => matches(s, search));
+  const visible = base.filter((s) => !unreadOnly || !user.readMap[s.id]);
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">{cat === 'all' ? 'News' : CATEGORY_META[cat].label}</h1>
+          <p className="mt-1 text-stone-500">{day === 'today' ? 'Today' : friendlyDate(day, tz, now)} · {base.length} stories</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <select value={day} onChange={(e) => setDay(e.target.value)} aria-label="Pick a day" className="rounded-full bg-white px-3 py-1.5 ring-1 ring-stone-200 dark:bg-stone-900 dark:ring-stone-700">
+            <option value="today">Today</option>
+            {dates.map((d) => (
+              <option key={d} value={d}>{friendlyDate(d, tz, now)}</option>
+            ))}
+          </select>
+          <label className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 ring-1 ring-stone-200 dark:bg-stone-900 dark:ring-stone-700">
+            <input type="checkbox" checked={unreadOnly} onChange={(e) => setUnreadOnly(e.target.checked)} /> Unread only
+          </label>
+          {visible.length > 0 && (
+            <button className="text-stone-500 underline-offset-2 hover:underline" onClick={() => markManyRead(visible.map((s) => s.id))}>
+              Mark all read
+            </button>
+          )}
+        </div>
+      </div>
+      <Chips items={CHIPS} value={cat} onChange={setCat} />
+      {visible.length ? (
+        <>
+          <HourGroups stories={visible} tz={tz} />
+          <p className="text-xs text-stone-400">Only hours with real stories are shown — we never add filler.</p>
+        </>
+      ) : day === 'today' && !todayStories.length ? (
+        <LoadingOrEmpty />
+      ) : (
+        <Empty>No stories match. Try another section{day === 'today' && dates.length ? ' or an earlier day' : ''}.</Empty>
+      )}
     </div>
   );
 }

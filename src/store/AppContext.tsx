@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { AdapterHealth, GlobalOpportunity, IngestionLogLine, NewsStory, PipelineStage, RejectedItem, TrackerEntry, UserState, Vault } from '../types';
+import type { JobStatus, AdapterHealth, GlobalOpportunity, IngestionLogLine, NewsStory, PipelineStage, RejectedItem, TrackerEntry, UserState, Vault } from '../types';
 import { loadPersisted, loadUser, loadVault, saveUser, saveVault, savePersisted } from '../lib/storage';
 import { runIngestion } from '../adapters';
 import { currentCycle, splitByCycle } from '../lib/lifecycle';
@@ -7,8 +7,9 @@ import { msUntilMidnight } from '../lib/time';
 import { CURATED_OPPORTUNITIES } from '../data/opportunities';
 
 export type View =
-  | { name: 'today' }
-  | { name: 'category'; cat: NewsStory['category'] }
+  | { name: 'home' }
+  | { name: 'news'; cat?: NewsStory['category'] }
+  | { name: 'jobs' }
   | { name: 'gaps' }
   | { name: 'opps' }
   | { name: 'saved' }
@@ -58,6 +59,8 @@ interface Ctx {
   toggleSaveOpp: (id: string) => void;
   updateTracker: (id: string, patch: Partial<TrackerEntry>) => void;
   learnConcept: (term: string) => void;
+  toggleSaveJob: (id: string) => void;
+  setJobStatus: (id: string, st: JobStatus | null) => void;
   rolloverNotice: string | null;
 }
 
@@ -72,14 +75,18 @@ export const useApp = () => {
 function parseHash(): View {
   const h = (typeof location !== 'undefined' ? location.hash : '').replace('#', '');
   if (h.startsWith('story-')) return { name: 'story', id: h.slice(6) };
-  if (['india', 'world', 'markets', 'ai-tech', 'startups'].includes(h)) return { name: 'category', cat: h as NewsStory['category'] };
-  if (h === 'gaps' || h === 'opps' || h === 'saved' || h === 'knowledge') return { name: h };
-  return { name: 'today' };
+  if (['india', 'world', 'markets', 'ai-tech', 'startups'].includes(h)) return { name: 'news', cat: h as NewsStory['category'] };
+  if (h === 'news' || h === 'jobs' || h === 'opps' || h === 'saved') return { name: h };
+  if (h === 'ideas' || h === 'gaps') return { name: 'gaps' };
+  if (h === 'me' || h === 'knowledge') return { name: 'knowledge' };
+  return { name: 'home' };
 }
 function viewHash(v: View) {
   if (v.name === 'story') return `#story-${v.id}`;
-  if (v.name === 'category') return `#${v.cat}`;
-  return v.name === 'today' ? '#today' : `#${v.name}`;
+  if (v.name === 'news') return v.cat ? `#${v.cat}` : '#news';
+  if (v.name === 'gaps') return '#ideas';
+  if (v.name === 'knowledge') return '#me';
+  return `#${v.name}`;
 }
 
 const blankTracker = (): TrackerEntry => ({ stage: 'Not Started' as PipelineStage, checked: {}, draftUrl: '', notes: '', updatedAt: new Date().toISOString() });
@@ -178,7 +185,7 @@ export function AppProvider({ children, autoPoll = true, clock }: { children: Re
     setLog([]);
     try {
       const n = getNow();
-      const r = await runIngestion(storiesRef.current, vault, tz, user.disabledAdapters, (l) => setLog((x) => [...x, l]), n);
+      const r = await runIngestion(storiesRef.current, vault, tz, user.disabledAdapters, (l) => setLog((x) => [...x, l]), n, (partial) => setStories(partial));
       setStories(r.stories);
       setHealth(r.health);
       const rej = [...r.rejected, ...rejected].slice(0, 300);
@@ -276,6 +283,21 @@ export function AppProvider({ children, autoPoll = true, clock }: { children: Re
     [setUser],
   );
 
+  const toggleSaveJob = useCallback(
+    (id: string) => setUser((u) => ({ ...u, savedJobs: u.savedJobs.includes(id) ? u.savedJobs.filter((x) => x !== id) : [...u.savedJobs, id] })),
+    [setUser],
+  );
+  const setJobStatus = useCallback(
+    (id: string, st: JobStatus | null) =>
+      setUser((u) => {
+        const jobStatus = { ...u.jobStatus };
+        if (st) jobStatus[id] = st;
+        else delete jobStatus[id];
+        return { ...u, jobStatus, savedJobs: st && !u.savedJobs.includes(id) ? [...u.savedJobs, id] : u.savedJobs };
+      }),
+    [setUser],
+  );
+
   const allOpps = useMemo(() => [...CURATED_OPPORTUNITIES, ...liveOpps], [liveOpps]);
 
   const value: Ctx = {
@@ -312,6 +334,8 @@ export function AppProvider({ children, autoPoll = true, clock }: { children: Re
     toggleSaveOpp,
     updateTracker,
     learnConcept,
+    toggleSaveJob,
+    setJobStatus,
     rolloverNotice,
   };
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;

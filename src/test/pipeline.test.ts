@@ -5,6 +5,7 @@ import { DEFAULT_VAULT } from '../lib/storage';
 import { installFetchMock, NOW } from './fixtures';
 import { route, NoProviderError, askStory } from '../ai/router';
 import { mergeArticles } from '../lib/cluster';
+import type { Vault } from '../types';
 
 beforeEach(() => {
   clearHttpCache();
@@ -36,7 +37,7 @@ describe('ingestion pipeline', () => {
   it('falls back through proxy routes when direct fetch is blocked (CORS)', async () => {
     const { calls } = installFetchMock();
     await runIngestion([], DEFAULT_VAULT, 'Asia/Kolkata', [], () => undefined, NOW);
-    expect(calls.some((c) => c.startsWith('/api/proxy?url=') && c.includes('rbi.org.in'))).toBe(true);
+    expect(calls.some((c) => c.startsWith('./api/proxy?url=') && c.includes('rbi.org.in'))).toBe(true);
     expect(calls.some((c) => c.includes('allorigins') && c.includes('pib.gov.in'))).toBe(true);
   });
   it('re-polling is idempotent (no duplicate stories)', async () => {
@@ -46,6 +47,20 @@ describe('ingestion pipeline', () => {
     const b = await runIngestion(a.stories, DEFAULT_VAULT, 'Asia/Kolkata', [], () => undefined, NOW);
     expect(b.stories).toHaveLength(a.stories.length);
     expect(b.added).toBe(0);
+  });
+  it('streams partial results as each source finishes', async () => {
+    installFetchMock();
+    const partials: number[] = [];
+    await runIngestion([], DEFAULT_VAULT, 'Asia/Kolkata', [], () => undefined, NOW, (st) => partials.push(st.length));
+    expect(partials.length).toBeGreaterThan(1);
+    expect(partials[partials.length - 1]).toBeGreaterThan(partials[0]);
+  });
+  it('skips the server proxy on static hosts (no /api/health)', async () => {
+    const { fn, calls } = installFetchMock();
+    const inner = fn.getMockImplementation()!;
+    fn.mockImplementation(async (u: RequestInfo | URL, i?: RequestInit) => (String(u).endsWith('api/health') ? new Response('nope', { status: 404 }) : inner(u, i)));
+    await runIngestion([], DEFAULT_VAULT, 'Asia/Kolkata', [], () => undefined, NOW);
+    expect(calls.some((c) => c.includes('api/proxy'))).toBe(false);
   });
   it('respects disabled adapters', async () => {
     const { calls } = installFetchMock();
@@ -66,7 +81,7 @@ describe('AI router fallback', () => {
         return new Response(JSON.stringify({ model: 'llama-3.3-70b-versatile', choices: [{ message: { content: 'A comprehensive ecosystem answer.' } }] }), { status: 200 });
       return new Response('x', { status: 404 });
     }) as unknown as typeof fetch;
-    const v = { ...DEFAULT_VAULT, gemini: 'g', groq: 'q' };
+    const v = { ...DEFAULT_VAULT, gemini: 'g', groq: 'q', routerOrder: ['gemini', 'groq', 'openrouter'] as Vault['routerOrder'] };
     const story = mergeArticles([], [{ title: 'Test story', url: 'https://a/1', publisher: 'A', publishedAtISO: NOW.toISOString(), sourceType: 'news', credibilityTier: 4, adapter: 't' }], 'Asia/Kolkata', NOW).stories[0];
     const r = await askStory(v, story, 'what?', [], 'genz');
     expect(r.provider).toContain('Groq');

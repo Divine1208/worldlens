@@ -41,7 +41,8 @@ export function installFetchMock(opts: { failGdelt?: boolean } = {}) {
   const fn = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     let url = String(input);
     calls.push(url);
-    if (url.startsWith('/api/proxy?url=')) url = decodeURIComponent(url.slice('/api/proxy?url='.length));
+    if (url.endsWith('api/health')) return new Response(JSON.stringify({ ok: true, server: true }), { status: 200 });
+    if (url.startsWith('./api/proxy?url=')) url = decodeURIComponent(url.slice('./api/proxy?url='.length));
     const ok = (body: string, type = 'text/xml') => new Response(body, { status: 200, headers: { 'content-type': type } });
     if (url.includes('generativelanguage.googleapis.com')) {
       const body = JSON.parse(String(init?.body ?? '{}'));

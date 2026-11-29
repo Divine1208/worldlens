@@ -25,7 +25,7 @@ export function HealthModal() {
   return (
     <Modal open={modal === 'health'} onClose={() => setModal(null)} title="Source Health & News API Research Matrix" wide>
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-sm text-slate-500">Every adapter, what it fetched, and every item the timestamp validator threw out.</p>
+        <p className="text-sm text-stone-500">Every adapter, what it fetched, and every item the timestamp validator threw out.</p>
         <Btn variant="primary" onClick={poll} disabled={polling}>{polling ? 'Polling…' : 'Manual refresh'}</Btn>
       </div>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -39,9 +39,9 @@ export function HealthModal() {
                 <b className="truncate">{a.label}</b>
                 <Badge tone={st === 'HEALTHY' ? 'emerald' : st === 'DEGRADED' ? 'rose' : st === 'NEEDS_KEY' ? 'amber' : 'slate'}>● {st.replace('_', ' ')}</Badge>
               </div>
-              <div className="text-[11px] text-slate-500">{a.tier}</div>
+              <div className="text-[11px] text-stone-500">{a.tier}</div>
               {h && !disabled && (
-                <div className="mt-1 font-mono text-[11px] text-slate-500">
+                <div className="mt-1 font-mono text-[11px] text-stone-500">
                   {h.fetched} fetched · {h.accepted} accepted · {h.rejected} rejected {h.route && `· via ${h.route}`}
                   <br />checked {h.checkedAt ? formatDateTime(h.checkedAt, tz) : '—'}
                   {h.error && <div className="text-rose-500">{h.error}</div>}
@@ -57,25 +57,25 @@ export function HealthModal() {
       <Inset className="max-h-48 overflow-y-auto p-2 font-mono text-[11px]">
         {rejected.slice(0, 120).map((r, i) => (
           <div key={i} className="truncate">
-            <span className={r.reason === 'future' ? 'text-rose-500' : 'text-amber-500'}>[{r.reason}]</span> {r.adapter}: {r.title} <span className="text-slate-500">({r.raw || 'no timestamp'})</span>
+            <span className={r.reason === 'future' ? 'text-rose-500' : 'text-amber-500'}>[{r.reason}]</span> {r.adapter}: {r.title} <span className="text-stone-500">({r.raw || 'no timestamp'})</span>
           </div>
         ))}
-        {!rejected.length && <div className="text-slate-500">No rejected items yet.</div>}
+        {!rejected.length && <div className="text-stone-500">No rejected items yet.</div>}
       </Inset>
 
       <h3 className="mb-1 mt-5 font-bold">Free vs paid news API comparison</h3>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[760px] text-left text-xs">
-          <thead className="uppercase tracking-wider text-slate-400">
+          <thead className="uppercase tracking-wider text-stone-400">
             <tr>{['Provider', 'Tier / free limit', 'Freshness', 'India & global coverage', 'Monthly cost', 'Role in app'].map((h) => <th key={h} className="py-1 pr-2">{h}</th>)}</tr>
           </thead>
           <tbody>
             {API_MATRIX.map((r) => (
-              <tr key={r[0]} className="border-t border-slate-200 dark:border-slate-800">{r.map((c, i) => <td key={i} className={cx('py-1.5 pr-2', i === 0 && 'font-semibold')}>{c}</td>)}</tr>
+              <tr key={r[0]} className="border-t border-stone-200 dark:border-stone-800">{r.map((c, i) => <td key={i} className={cx('py-1.5 pr-2', i === 0 && 'font-semibold')}>{c}</td>)}</tr>
             ))}
           </tbody>
         </table>
-        <p className="mt-1 text-[11px] text-slate-500">Prices are list prices noted in the build spec; check each provider’s pricing page before paying.</p>
+        <p className="mt-1 text-[11px] text-stone-500">Prices are list prices noted in the build spec; check each provider’s pricing page before paying.</p>
       </div>
     </Modal>
   );
@@ -111,7 +111,7 @@ export function VaultModal() {
     <Modal open={open} onClose={() => setModal(null)} title="🔐 API Vault & Schedule" wide>
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="space-y-3">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-stone-500">
             Zero-install mode: keys are stored only in this browser’s localStorage and sent only to that provider. For a public deployment use server
             environment variables instead (see README) and switch on “Use server keys”.
           </p>
@@ -127,7 +127,7 @@ export function VaultModal() {
                 value={(v[f.k] as string) ?? ''}
                 onChange={(e) => up({ [f.k]: e.target.value.trim() || undefined } as Partial<Vault>)}
                 placeholder={f.hint}
-                className="mt-0.5 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 font-mono text-xs dark:border-slate-700"
+                className="mt-0.5 w-full rounded-xl border border-stone-300 bg-transparent px-3 py-2 font-mono text-xs dark:border-stone-700"
               />
             </label>
           ))}
@@ -137,7 +137,7 @@ export function VaultModal() {
             <div className="mb-1 font-semibold">Preferred LLM router order (fallback chain)</div>
             {v.routerOrder.map((id, i) => (
               <div key={id} className="mb-1 flex items-center gap-2">
-                <span className="w-5 font-mono text-xs text-slate-500">{i + 1}.</span>
+                <span className="w-5 font-mono text-xs text-stone-500">{i + 1}.</span>
                 <span className="flex-1 capitalize">{id} {v[id] ? <Badge tone="emerald">key set</Badge> : <Badge tone="slate">no key</Badge>}</span>
                 <Btn className="px-2 text-xs" onClick={() => move(i, -1)}>↑</Btn>
                 <Btn className="px-2 text-xs" onClick={() => move(i, 1)}>↓</Btn>
@@ -153,20 +153,20 @@ export function VaultModal() {
           <div className="grid grid-cols-2 gap-3">
             <label>
               <div className="font-semibold">Backend poll interval</div>
-              <select value={v.pollIntervalMin} onChange={(e) => up({ pollIntervalMin: +e.target.value })} className="mt-0.5 w-full rounded-lg border border-slate-300 bg-transparent px-2 py-1.5 dark:border-slate-700 dark:bg-slate-900">
+              <select value={v.pollIntervalMin} onChange={(e) => up({ pollIntervalMin: +e.target.value })} className="mt-0.5 w-full rounded-lg border border-stone-300 bg-transparent px-2 py-1.5 dark:border-stone-700 dark:bg-stone-900">
                 {[15, 30, 60].map((n) => <option key={n} value={n}>{n} min</option>)}
               </select>
             </label>
             <label>
               <div className="font-semibold">UI refresh interval</div>
-              <select value={v.uiRefreshSec} onChange={(e) => up({ uiRefreshSec: +e.target.value })} className="mt-0.5 w-full rounded-lg border border-slate-300 bg-transparent px-2 py-1.5 dark:border-slate-700 dark:bg-slate-900">
+              <select value={v.uiRefreshSec} onChange={(e) => up({ uiRefreshSec: +e.target.value })} className="mt-0.5 w-full rounded-lg border border-stone-300 bg-transparent px-2 py-1.5 dark:border-stone-700 dark:bg-stone-900">
                 {[10, 30, 60].map((n) => <option key={n} value={n}>{n} sec</option>)}
               </select>
             </label>
           </div>
           <label className="block">
             <div className="font-semibold">Timezone (daily cycle)</div>
-            <select value={user.timezone} onChange={(e) => setUser((u) => ({ ...u, timezone: e.target.value }))} className="mt-0.5 w-full rounded-lg border border-slate-300 bg-transparent px-2 py-1.5 dark:border-slate-700 dark:bg-slate-900">
+            <select value={user.timezone} onChange={(e) => setUser((u) => ({ ...u, timezone: e.target.value }))} className="mt-0.5 w-full rounded-lg border border-stone-300 bg-transparent px-2 py-1.5 dark:border-stone-700 dark:bg-stone-900">
               {['Asia/Kolkata', 'UTC', 'Asia/Singapore', 'Asia/Dubai', 'Europe/London', 'America/New_York', 'America/Los_Angeles'].map((z) => <option key={z}>{z}</option>)}
             </select>
           </label>

@@ -30,38 +30,70 @@ async function withTimeout(url: string, ms: number, headers?: Record<string, str
   }
 }
 
+let serverProbe: Promise<boolean> | null = null;
+/** Is there a same-origin /api (dev server, preview, Vercel)? Checked once per session so static hosts skip it. */
+export function hasServerProxy(): Promise<boolean> {
+  if (!serverProbe) {
+    serverProbe = (async () => {
+      try {
+        const r = await withTimeout('./api/health', 2500);
+        if (!r.ok) return false;
+        const j = await r.json().catch(() => null);
+        return !!j?.server;
+      } catch {
+        return false;
+      }
+    })();
+  }
+  return serverProbe;
+}
+
+async function attempt(name: string, url: string, timeoutMs: number, headers?: Record<string, string>): Promise<FetchResult> {
+  const res = await withTimeout(url, timeoutMs, headers);
+  if (res.status === 429) throw new Error(`${name}: rate-limited (429)`);
+  if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+  const text = await res.text();
+  if (!text.trim()) throw new Error(`${name}: empty response`);
+  return { text, route: name };
+}
+
 /**
- * Resilient text fetch with route fallback: direct → /api/proxy → public relays.
- * Short in-memory cache prevents duplicate calls within a poll burst.
+ * Fast, resilient text fetch: direct → own server proxy (if this host has one) → public relays
+ * raced in parallel (first good answer wins). Short in-memory cache avoids repeat calls.
  */
 export async function fetchText(url: string, opts: HttpOptions = {}): Promise<FetchResult> {
-  const { direct = true, serverProxy = true, relays = true, timeoutMs = 15000, retries = 1, headers } = opts;
+  const { direct = true, serverProxy = true, relays = true, timeoutMs = 9000, headers } = opts;
   const hit = memo.get(url);
   if (hit && Date.now() - hit.at < CACHE_MS) return { text: hit.text, route: hit.route + ' (cached)' };
-
-  const routes: { name: string; url: string }[] = [];
-  if (direct) routes.push({ name: 'direct', url });
-  if (serverProxy) routes.push({ name: 'server-proxy', url: `/api/proxy?url=${encodeURIComponent(url)}` });
-  if (relays) DEFAULTS.corsRelays.forEach((r, i) => routes.push({ name: `relay-${i + 1}`, url: r + encodeURIComponent(url) }));
-
   const errors: string[] = [];
-  for (const r of routes) {
-    for (let attempt = 0; attempt <= retries; attempt++) {
-      try {
-        const res = await withTimeout(r.url, timeoutMs, r.name === 'direct' ? headers : undefined);
-        if (res.status === 429) throw new Error('rate-limited (429)');
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const text = await res.text();
-        // the dev server returns index.html for unknown routes when no proxy exists
-        if (r.name === 'server-proxy' && /^\s*<!doctype html/i.test(text) && !/<rss|<feed/i.test(text))
-          throw new Error('no server proxy here');
-        memo.set(url, { at: Date.now(), text, route: r.name });
-        return { text, route: r.name };
-      } catch (e) {
-        const msg = e instanceof Error ? (e.name === 'AbortError' ? 'timeout' : e.message) : String(e);
-        errors.push(`${r.name}: ${msg}`);
-        if (msg.startsWith('HTTP 4') && msg !== 'HTTP 408') break; // don't retry client errors
-      }
+  const done = (r: FetchResult) => {
+    memo.set(url, { at: Date.now(), text: r.text, route: r.route });
+    return r;
+  };
+  const msg = (e: unknown) => (e instanceof Error ? (e.name === 'AbortError' ? 'timeout' : e.message) : String(e));
+
+  if (direct) {
+    try {
+      return done(await attempt('direct', url, timeoutMs, headers));
+    } catch (e) {
+      errors.push(`direct: ${msg(e)}`);
+    }
+  }
+  if (serverProxy && (await hasServerProxy())) {
+    try {
+      return done(await attempt('server-proxy', `./api/proxy?url=${encodeURIComponent(url)}`, timeoutMs + 6000));
+    } catch (e) {
+      errors.push(msg(e));
+    }
+  }
+  if (relays && DEFAULTS.corsRelays.length) {
+    try {
+      return done(
+        await Promise.any(DEFAULTS.corsRelays.map((r, i) => attempt(`relay-${i + 1}`, r + encodeURIComponent(url), timeoutMs + 3000))),
+      );
+    } catch (e) {
+      const agg = e as AggregateError;
+      (agg.errors ?? [e]).forEach((x: unknown) => errors.push(msg(x)));
     }
   }
   throw new Error(errors.slice(-3).join(' | ') || 'all routes failed');
@@ -78,4 +110,5 @@ export async function fetchJSON<T = unknown>(url: string, opts: HttpOptions = {}
 
 export function clearHttpCache() {
   memo.clear();
+  serverProbe = null;
 }

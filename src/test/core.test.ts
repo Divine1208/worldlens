@@ -228,3 +228,30 @@ describe('parsers', () => {
     expect(detectConcepts('a fabulous gpu-free ipo party')).not.toContain('IPO');
   });
 });
+
+import { friendlyWhen, friendlyTime, hourHeading, headerStamp } from '../lib/time';
+import { OPEN_JOBS, NEXT_ROUND } from '../data/govtJobs';
+describe('friendly times (no timezone codes)', () => {
+  it('formats today / yesterday / older simply', () => {
+    expect(friendlyWhen('2026-11-23T04:00:00Z', TZ, NOW)).toBe('9:30 am');
+    expect(friendlyWhen('2026-11-23T05:30:00Z', TZ, NOW)).toBe('11 am');
+    expect(friendlyWhen('2026-11-22T13:00:00Z', TZ, NOW)).toBe('Yesterday, 6:30 pm');
+    expect(friendlyWhen('2026-11-20T13:00:00Z', TZ, NOW)).toBe('20 Nov, 6:30 pm');
+    expect(friendlyTime('2026-11-23T17:30:00Z', TZ)).toBe('11 pm');
+    expect(hourHeading(23)).toBe('11 pm');
+    expect(hourHeading(0)).toBe('12 am');
+    expect(headerStamp(NOW, TZ)).toBe('Mon, 23 Nov · 11 am');
+    expect(friendlyWhen('2026-11-23T04:00:00Z', TZ, NOW)).not.toMatch(/IST|UTC|GMT/);
+  });
+});
+describe('govt jobs data', () => {
+  it('every job has an official https apply link, a real last date and sources', () => {
+    for (const j of OPEN_JOBS) {
+      expect(j.applyUrl).toMatch(/^https:\/\//);
+      expect(new Date(j.lastDateISO).getTime()).not.toBeNaN();
+      expect(j.lastDateISO).toMatch(/\+05:30$/);
+      expect(j.sources.length).toBeGreaterThan(0);
+    }
+    for (const n of NEXT_ROUND) expect(n.url).toMatch(/^https:\/\//);
+  });
+});

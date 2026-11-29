@@ -1,119 +1,167 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BRAND } from '../config';
-import { useApp } from '../store/AppContext';
-import { formatClock, tzShort, dateKey } from '../lib/time';
-import { Btn, Spinner, cx } from './ui';
-import { hasAI } from '../ai/router';
-import { activeOpportunities } from '../lib/opportunities';
+import { useApp, type View } from '../store/AppContext';
+import { headerStamp } from '../lib/time';
+import { cx } from './ui';
+import { NEWS_ADAPTERS } from '../adapters';
 
-function LiveClock() {
-  const { user } = useApp();
+const NAV: { key: View['name']; label: string; short: string; icon: string }[] = [
+  { key: 'home', label: 'Home', short: 'Home', icon: '⌂' },
+  { key: 'news', label: 'News', short: 'News', icon: '☰' },
+  { key: 'jobs', label: 'Govt Jobs', short: 'Jobs', icon: '🏛' },
+  { key: 'opps', label: 'Opportunities', short: 'Chances', icon: '◎' },
+  { key: 'saved', label: 'Saved', short: 'Saved', icon: '☆' },
+];
+
+function useNow(ms = 15000) {
   const [n, setN] = useState(new Date());
   useEffect(() => {
-    const iv = setInterval(() => setN(new Date()), 1000);
+    const iv = setInterval(() => setN(new Date()), ms);
     return () => clearInterval(iv);
-  }, []);
-  return (
-    <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums" data-testid="live-clock">
-      {tzShort(user.timezone)} Clock: {formatClock(n, user.timezone)} • Cycle: {dateKey(n, user.timezone)}
-    </div>
-  );
+  }, [ms]);
+  return n;
+}
+
+export function usePollProgress() {
+  const { log, polling, user } = useApp();
+  const total = NEWS_ADAPTERS.filter((a) => !user.disabledAdapters.includes(a.id)).length;
+  const done = log.filter((l) => /^[✓✗]/.test(l.msg) && !l.msg.includes('Devpost')).length;
+  return { polling, done: Math.min(done, total), total };
 }
 
 export function Header() {
-  const { user, setUser, vault, poll, polling, setModal, search, setSearch, health, go } = useApp();
-  const keys = ['gemini', 'groq', 'openrouter', 'tavily', 'serper', 'newsdata', 'guardian'].filter((k) => (vault as unknown as Record<string, unknown>)[k]).length;
-  const degraded = health.filter((h) => h.status === 'DEGRADED').length;
+  const { user, setUser, go, view, search, setSearch, poll } = useApp();
+  const now = useNow();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const { polling, done, total } = usePollProgress();
+  const active = view.name === 'story' ? 'news' : view.name;
+
   return (
-    <header className="z-30 sm:sticky sm:top-0 border-b border-slate-200 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/80">
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-3 px-3 py-2.5 sm:px-5">
-        <button className="flex items-center gap-2.5 text-left" onClick={() => go({ name: 'today' })}>
-          <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-sky-400 text-lg shadow-md shadow-indigo-900/40">🌐</div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[17px] font-extrabold tracking-tight">{BRAND.name}</span>
-              <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-300">
-                {hasAI(vault) ? 'Live AI + Web' : `Real-time ${tzShort(user.timezone)} engine`}
-              </span>
-            </div>
-            <LiveClock />
+    <>
+      <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/90 backdrop-blur dark:border-stone-800 dark:bg-stone-950/90">
+        {polling && (
+          <div className="absolute inset-x-0 top-0 h-0.5 overflow-hidden bg-stone-100 dark:bg-stone-800" aria-label="Loading news">
+            <div className="wl-loadbar h-full w-1/3 bg-emerald-500" />
           </div>
-        </button>
-
-        <div className="order-3 w-full flex-1 sm:order-none sm:w-auto">
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search India, RBI, AI, tariffs, AI filmmaking grants…"
-            aria-label="Global search"
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm outline-none placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-900"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            onClick={() => setUser((u) => ({ ...u, tone: u.tone === 'genz' ? 'analyst' : 'genz' }))}
-            className={cx(
-              'rounded-full border px-3 py-1.5 text-xs font-bold',
-              user.tone === 'genz'
-                ? 'border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300'
-                : 'border-slate-400/50 bg-slate-500/10 text-slate-700 dark:text-slate-200',
-            )}
-            title="Toggle plain-English vs analyst mode"
-          >
-            {user.tone === 'genz' ? '✦ 17yo Plain English' : '▤ Analyst Mode'}
+        )}
+        <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-5">
+          <button className="flex items-center gap-2" onClick={() => go({ name: 'home' })} aria-label={`${BRAND.name} home`}>
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-stone-900 text-sm text-white dark:bg-white dark:text-stone-900">◉</span>
+            <span className="text-lg font-bold tracking-tight">{BRAND.name}</span>
           </button>
-          <Btn variant="primary" onClick={poll} disabled={polling}>
-            <Spinner spinning={polling} /> {polling ? 'Polling…' : 'Poll Live News Now'}
-          </Btn>
-          <Btn variant="outline" onClick={() => setModal('health')} title="Source health">
-            <span className={degraded ? 'text-rose-500' : 'text-emerald-500'}>●</span> Sources
-          </Btn>
-          <Btn variant="outline" onClick={() => setModal('vault')} title="API Vault">
-            🔐 Vault <span className="rounded bg-indigo-500/15 px-1.5 text-[11px] font-bold text-indigo-600 dark:text-indigo-300">{keys}</span>
-          </Btn>
-          <Btn variant="outline" onClick={() => setUser((u) => ({ ...u, theme: u.theme === 'dark' ? 'light' : 'dark' }))} aria-label="Toggle theme">
-            {user.theme === 'dark' ? '☀' : '☾'}
-          </Btn>
+          <nav className="hidden gap-1 text-[15px] md:flex" aria-label="Primary">
+            {NAV.map((n) => (
+              <button
+                key={n.key}
+                onClick={() => go({ name: n.key } as View)}
+                className={cx(
+                  'rounded-full px-4 py-1.5 font-medium transition',
+                  active === n.key ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : 'text-stone-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800',
+                )}
+              >
+                {n.label}
+              </button>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-center gap-1 text-stone-500 dark:text-stone-400">
+            <span className="mr-2 hidden text-sm lg:inline" data-testid="header-time">
+              {headerStamp(now, user.timezone)}
+            </span>
+            <IconBtn label="Search" onClick={() => setSearchOpen((o) => !o)}>⌕</IconBtn>
+            <IconBtn label="Refresh news" onClick={poll} disabled={polling}>
+              <span className={cx('inline-block', polling && 'animate-spin')}>⟳</span>
+            </IconBtn>
+            <IconBtn label="Switch light / dark" onClick={() => setUser((u) => ({ ...u, theme: u.theme === 'dark' ? 'light' : 'dark' }))}>
+              {user.theme === 'dark' ? '☀' : '☾'}
+            </IconBtn>
+            <div className="relative">
+              <IconBtn label="More" onClick={() => setMenu((m) => !m)}>⋯</IconBtn>
+              {menu && <Menu onClose={() => setMenu(false)} />}
+            </div>
+          </div>
         </div>
-      </div>
-      <NavStrip />
-    </header>
+        {(searchOpen || search) && (
+          <div className="mx-auto max-w-6xl px-4 pb-3 sm:px-5">
+            <input
+              autoFocus
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search news, jobs, opportunities…"
+              aria-label="Search"
+              className="w-full rounded-full bg-stone-100 px-4 py-2.5 text-[15px] outline-none ring-stone-300 focus:ring-2 dark:bg-stone-900 dark:ring-stone-700"
+            />
+          </div>
+        )}
+        {polling && (
+          <div className="mx-auto max-w-6xl px-4 pb-2 text-xs text-stone-500 sm:px-5">
+            Getting the latest news… {done} of {total} sources done. Stories appear as they arrive.
+          </div>
+        )}
+      </header>
+
+      {/* phone bottom bar */}
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex justify-around border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] pt-1.5 backdrop-blur dark:border-stone-800 dark:bg-stone-950/95 md:hidden" aria-label="Bottom">
+        {NAV.map((n) => (
+          <button
+            key={n.key}
+            onClick={() => go({ name: n.key } as View)}
+            className={cx('flex w-16 flex-col items-center py-1 text-[11px]', active === n.key ? 'font-bold text-stone-900 dark:text-white' : 'text-stone-400')}
+          >
+            <span className="text-lg leading-5">{n.icon}</span>
+            {n.short}
+          </button>
+        ))}
+      </nav>
+    </>
   );
 }
 
-function NavStrip() {
-  const { view, go, todayStories, user, allOpps, now, stories } = useApp();
-  const unread = stories.filter((s) => !user.readMap[s.id]).length;
-  const items: { key: string; label: string; count?: number; onClick: () => void; active: boolean }[] = [
-    { key: 'today', label: '🏠 Today’s Intelligence', count: todayStories.length, onClick: () => go({ name: 'today' }), active: view.name === 'today' },
-    ...(['india', 'world', 'markets', 'ai-tech', 'startups'] as const).map((c) => ({
-      key: c,
-      label: { india: '🇮🇳 India', world: '🌍 World', markets: '📈 Markets & Economy', 'ai-tech': '🤖 AI & Tech', startups: '🚀 Startups' }[c],
-      count: todayStories.filter((s) => s.category === c).length,
-      onClick: () => go({ name: 'category', cat: c }),
-      active: view.name === 'category' && view.cat === c,
-    })),
-    { key: 'gaps', label: '💡 Market Gaps', onClick: () => go({ name: 'gaps' }), active: view.name === 'gaps' },
-    { key: 'opps', label: '🎯 Global Opportunity Engine', count: activeOpportunities(allOpps, now).length, onClick: () => go({ name: 'opps' }), active: view.name === 'opps' },
-    { key: 'saved', label: '🔖 Saved', count: user.savedStories.length + user.savedOpps.length, onClick: () => go({ name: 'saved' }), active: view.name === 'saved' },
-    { key: 'knowledge', label: '🧠 My Knowledge & Tracker', count: unread, onClick: () => go({ name: 'knowledge' }), active: view.name === 'knowledge' },
-  ];
+function IconBtn({ children, label, onClick, disabled }: { children: React.ReactNode; label: string; onClick: () => void; disabled?: boolean }) {
   return (
-    <nav className="mx-auto flex max-w-[1400px] gap-1 overflow-x-auto px-3 pb-2 sm:px-5" aria-label="Primary">
-      {items.map((i) => (
-        <button
-          key={i.key}
-          onClick={i.onClick}
-          className={cx(
-            'shrink-0 rounded-xl px-3 py-1.5 text-[13px] font-semibold transition',
-            i.active ? 'bg-indigo-600 text-white shadow' : 'text-slate-600 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800',
-          )}
-        >
-          {i.label}
-          {i.count !== undefined && <span className={cx('ml-1.5 rounded-md px-1.5 text-[11px] tabular-nums', i.active ? 'bg-white/20' : 'bg-slate-500/15')}>{i.count}</span>}
-        </button>
-      ))}
-    </nav>
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      title={label}
+      className="grid h-9 w-9 place-items-center rounded-full text-lg hover:bg-stone-100 disabled:opacity-60 dark:hover:bg-stone-800"
+    >
+      {children}
+    </button>
+  );
+}
+
+function Menu({ onClose }: { onClose: () => void }) {
+  const { setModal, go, user, setUser, health } = useApp();
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const h = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && onClose();
+    setTimeout(() => document.addEventListener('mousedown', h));
+    return () => document.removeEventListener('mousedown', h);
+  }, [onClose]);
+  const down = health.filter((h) => h.status === 'DEGRADED').length;
+  const item = (label: string, sub: string, fn: () => void) => (
+    <button
+      role="menuitem"
+      onClick={() => {
+        fn();
+        onClose();
+      }}
+      className="block w-full rounded-xl px-3 py-2 text-left hover:bg-stone-100 dark:hover:bg-stone-800"
+    >
+      <div className="text-[15px] font-medium text-stone-900 dark:text-stone-100">{label}</div>
+      <div className="text-xs text-stone-500">{sub}</div>
+    </button>
+  );
+  return (
+    <div ref={ref} role="menu" className="absolute right-0 top-11 z-40 w-72 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-stone-200 dark:bg-stone-900 dark:ring-stone-700">
+      {item(user.tone === 'genz' ? 'Writing: Simple ✓' : 'Writing: Expert ✓', user.tone === 'genz' ? 'Tap for formal, exam-style writing' : 'Tap for simple, friendly writing', () =>
+        setUser((u) => ({ ...u, tone: u.tone === 'genz' ? 'analyst' : 'genz' })),
+      )}
+      {item('My learning & tracker', 'Read history, terms you learned, applications', () => go({ name: 'knowledge' }))}
+      {item('Business ideas', 'Real business gaps, with proof', () => go({ name: 'gaps' }))}
+      {item('AI & keys', 'Add a free Groq or Gemini key for AI answers', () => setModal('vault'))}
+      {item('News sources', down ? `${down} source(s) not responding` : 'All sources and their status', () => setModal('health'))}
+    </div>
   );
 }

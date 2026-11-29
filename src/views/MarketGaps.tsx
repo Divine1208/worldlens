@@ -73,13 +73,13 @@ export function MarketGaps() {
                 ] as [string, string][]
               ).map(([k, v]) => (
                 <div key={k}>
-                  <dt className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">{k}</dt>
+                  <dt className="text-[10.5px] font-bold uppercase tracking-wider text-stone-400">{k}</dt>
                   <dd>{v || '—'}</dd>
                 </div>
               ))}
             </dl>
             <Inset className="space-y-1.5 p-3 text-sm">
-              <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Real-world evidence</div>
+              <div className="text-[10.5px] font-bold uppercase tracking-wider text-stone-400">Real-world evidence</div>
               {m.evidence.map((e, i) => (
                 <div key={i} className="flex gap-2">
                   <Badge tone={KTONE[e.kind]}>{e.kind}</Badge>

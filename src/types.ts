@@ -219,7 +219,12 @@ export interface UserState {
   followedTopics: string[];
   disabledAdapters: string[];
   notificationPrefs: { deadlines: boolean; newGrants: boolean; breaking: boolean };
+  savedJobs: string[];
+  jobStatus: Record<string, JobStatus>;
+  uiVersion: number;
 }
+
+export type JobStatus = 'Interested' | 'Applied' | 'Admit card' | 'Exam done' | 'Selected';
 
 export interface Vault {
   gemini?: string;

@@ -1,5 +1,7 @@
 # WorldLens — Personal Intelligence Desk
 
+**v2 (29 Nov 2026):** a simpler, calmer design with plain times ("7:30 pm", "Yesterday") and a new **Govt Jobs** tab. That tab lists open jobs for graduates with official apply links, a status tracker, the next round of the big exams, and fresh job news. News now appears source by source instead of all at once, and Groq is the default AI because it is the fastest free option.
+
 A real-time, hour-by-hour IST news briefing with plain-English deep dives, a concept decoder, market-gap discovery, and a global opportunity engine with an application tracker. It is built with React, TypeScript, Tailwind and Vite, and it installs as a PWA.
 
 > The brand name lives in `src/config.ts` (`BRAND`). Change it there to rebrand everything.

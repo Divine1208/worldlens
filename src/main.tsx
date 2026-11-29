@@ -12,6 +12,4 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   </React.StrictMode>,
 );
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => undefined));
-}
+// Service worker is registered by the inline script in index.html (public/sw.js — network-first, so news is never stale).

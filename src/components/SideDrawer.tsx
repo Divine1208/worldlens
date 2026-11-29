@@ -17,21 +17,21 @@ export function SideDrawer() {
   }, [drawer.open, closeDrawer]);
   return (
     <>
-      <div className={cx('fixed inset-0 z-40 bg-slate-950/50 transition-opacity', drawer.open ? 'opacity-100' : 'pointer-events-none opacity-0')} onClick={closeDrawer} />
+      <div className={cx('fixed inset-0 z-40 bg-stone-950/50 transition-opacity', drawer.open ? 'opacity-100' : 'pointer-events-none opacity-0')} onClick={closeDrawer} />
       <aside
         className={cx(
-          'fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-2xl transition-transform duration-300 dark:border-slate-800 dark:bg-slate-900',
+          'fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-stone-200 bg-white shadow-2xl transition-transform duration-300 dark:border-stone-800 dark:bg-stone-900',
           drawer.open ? 'translate-x-0' : 'translate-x-full',
         )}
         aria-hidden={!drawer.open}
         aria-label="Research drawer"
       >
-        <div className="flex items-center gap-1 border-b border-slate-200 p-2 dark:border-slate-800">
+        <div className="flex items-center gap-1 border-b border-stone-200 p-2 dark:border-stone-800">
           {(['term', 'chat'] as const).map((tb) => (
             <button
               key={tb}
               onClick={() => openDrawer({ ...drawer, tab: tb })}
-              className={cx('rounded-lg px-3 py-1.5 text-sm font-bold', drawer.tab === tb ? 'bg-indigo-600 text-white' : 'text-slate-500')}
+              className={cx('rounded-lg px-3 py-1.5 text-sm font-bold', drawer.tab === tb ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : 'text-stone-500')}
             >
               {tb === 'term' ? '📖 Term Decoder' : '✦ Story AI Research Chat'}
             </button>
@@ -58,7 +58,7 @@ function TermPanel() {
   }, [c?.term]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!c)
     return (
-      <div className="text-sm text-slate-500">
+      <div className="text-sm text-stone-500">
         {drawer.term ? `“${drawer.term}” isn’t in the built-in decoder yet — ask the AI tab.` : 'Tap any dotted-underlined term to decode it.'}
       </div>
     );
@@ -84,7 +84,7 @@ function TermPanel() {
       )}
       {c.related.length > 0 && (
         <div>
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Related terms</div>
+          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-stone-400">Related terms</div>
           <div className="flex flex-wrap gap-1.5">
             {c.related.map((r) => (
               <button key={r} onClick={() => openDrawer({ tab: 'term', term: r, storyId: drawer.storyId })} className="rounded-full border border-sky-500/40 px-2.5 py-1 text-xs text-sky-700 dark:text-sky-300">
@@ -115,7 +115,7 @@ function TermPanel() {
       {ex && (
         <Inset className="p-3">
           <p>{ex.text}</p>
-          <p className="mt-1 text-[11px] text-slate-500">Answered by {ex.provider}</p>
+          <p className="mt-1 text-[11px] text-stone-500">Answered by {ex.provider}</p>
         </Inset>
       )}
     </div>
@@ -124,8 +124,8 @@ function TermPanel() {
 
 function Block({ title, children, tone }: { title: string; children: React.ReactNode; tone?: 'amber' }) {
   return (
-    <div className={cx('rounded-xl border p-3', tone === 'amber' ? 'border-amber-500/30 bg-amber-500/5' : 'border-slate-200 dark:border-slate-800')}>
-      <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">{title}</div>
+    <div className={cx('rounded-xl border p-3', tone === 'amber' ? 'border-amber-500/30 bg-amber-500/5' : 'border-stone-200 dark:border-stone-800')}>
+      <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-stone-400">{title}</div>
       <div>{children}</div>
     </div>
   );
@@ -159,7 +159,7 @@ function ChatPanel() {
   return (
     <div className="flex h-full flex-col gap-3 text-sm">
       <Inset className="p-2.5 text-xs">
-        <div className="font-bold uppercase tracking-wider text-slate-400">Context</div>
+        <div className="font-bold uppercase tracking-wider text-stone-400">Context</div>
         {story ? story.title : 'No story selected — general research mode.'}
       </Inset>
       {!hasAI(vault) && (
@@ -179,9 +179,9 @@ function ChatPanel() {
         {msgs.map((m, i) => (
           <div key={i} className="space-y-1.5">
             <div className="ml-8 rounded-2xl rounded-tr-sm bg-indigo-600 px-3 py-2 text-white">{m.q}</div>
-            <div className="mr-4 whitespace-pre-wrap rounded-2xl rounded-tl-sm border border-slate-200 px-3 py-2 dark:border-slate-800">
+            <div className="mr-4 whitespace-pre-wrap rounded-2xl rounded-tl-sm border border-stone-200 px-3 py-2 dark:border-stone-800">
               {m.a}
-              <div className="mt-1.5 text-[10.5px] text-slate-500">Answered by {m.provider}</div>
+              <div className="mt-1.5 text-[10.5px] text-stone-500">Answered by {m.provider}</div>
               {m.note && <div className="mt-1 text-[10.5px] text-amber-600 dark:text-amber-300">{m.note}</div>}
             </div>
           </div>
@@ -194,9 +194,9 @@ function ChatPanel() {
           e.preventDefault();
           ask(q);
         }}
-        className="sticky bottom-0 flex gap-2 bg-white pt-2 dark:bg-slate-900"
+        className="sticky bottom-0 flex gap-2 bg-white pt-2 dark:bg-stone-900"
       >
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask a follow-up…" className="flex-1 rounded-xl border border-slate-300 bg-transparent px-3 py-2 dark:border-slate-700" aria-label="Ask a question" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask a follow-up…" className="flex-1 rounded-xl border border-stone-300 bg-transparent px-3 py-2 dark:border-stone-700" aria-label="Ask a question" />
         <Btn variant="primary" disabled={busy || !hasAI(vault)}>Ask</Btn>
       </form>
     </div>

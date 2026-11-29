@@ -5,7 +5,7 @@ import { OriginBadge, TimestampReceipt } from '../components/StoryCard';
 import { ConceptText } from '../components/ConceptText';
 import { deepDive, hasAI, reframe, FRAME_PRESETS, type DeepDive } from '../ai/router';
 import { t, CATEGORY_META } from '../lib/copy';
-import { formatDateTime } from '../lib/time';
+import { friendlyWhen } from '../lib/time';
 import { jaccard } from '../lib/cluster';
 import type { SearchHit } from '../ai/providers';
 
@@ -39,7 +39,7 @@ export function StoryReader({ id }: { id: string }) {
   }, [s?.id, s?.sources.length, tone, vault]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!app.loaded) return <Empty>Loading archive…</Empty>;
-  if (!s) return <Empty>Story not found in your archive. <Btn onClick={() => go({ name: 'today' })}>← Back</Btn></Empty>;
+  if (!s) return <Empty>Story not found in your archive. <Btn onClick={() => go({ name: 'news' })}>← Back</Btn></Empty>;
 
   const read = !!user.readMap[s.id];
   const saved = user.savedStories.includes(s.id);
@@ -54,45 +54,41 @@ export function StoryReader({ id }: { id: string }) {
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
-      <div className="sticky top-2 z-20 flex flex-wrap items-center gap-1.5 rounded-2xl border border-slate-200 bg-white/90 p-2 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90 sm:top-[112px]">
-        <Btn onClick={() => history.length > 1 ? history.back() : go({ name: 'today' })}>← Back to Intelligence Feed</Btn>
-        <Btn onClick={() => setRead(s.id, !read)}>{read ? '✓ Read — mark unread' : '● Mark read'}</Btn>
-        <Btn variant="outline" onClick={() => openDrawer({ tab: 'chat', storyId: s.id })}>✦ Ask AI about this story</Btn>
-        <Btn onClick={() => toggleSaveStory(s.id)}>{saved ? '🔖 Saved' : 'Save story'}</Btn>
+      <div className="flex flex-wrap items-center gap-2">
+        <Btn variant="ghost" className="-ml-3" onClick={() => (history.length > 1 ? history.back() : go({ name: 'news' }))}>← Back</Btn>
         <div className="ml-auto flex items-center gap-1">
-          {(['S', 'M', 'L'] as const).map((f) => (
-            <button key={f} onClick={() => setUser((u) => ({ ...u, fontSize: f }))} className={cx('h-7 w-7 rounded-lg text-xs font-bold', user.fontSize === f ? 'bg-indigo-600 text-white' : 'hover:bg-slate-200 dark:hover:bg-slate-800')}>
-              {f}
-            </button>
-          ))}
-          <button
-            onClick={() => setUser((u) => ({ ...u, tone: u.tone === 'genz' ? 'analyst' : 'genz' }))}
-            className={cx('ml-1 rounded-lg px-2 py-1 text-xs font-bold', tone === 'genz' ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300' : 'bg-slate-500/15')}
-          >
-            {tone === 'genz' ? 'Simple' : 'Analyst'}
-          </button>
+          <Btn variant="ghost" onClick={() => toggleSaveStory(s.id)} aria-label={saved ? 'Unsave story' : 'Save story'}>{saved ? '★ Saved' : '☆ Save'}</Btn>
+          <Btn variant="ghost" onClick={() => setRead(s.id, !read)}>{read ? 'Mark unread' : 'Mark read'}</Btn>
+          <div className="flex items-center rounded-full ring-1 ring-stone-200 dark:ring-stone-700" aria-label="Text size">
+            {(['S', 'M', 'L'] as const).map((f) => (
+              <button key={f} onClick={() => setUser((u) => ({ ...u, fontSize: f }))} className={cx('h-8 w-8 rounded-full text-xs font-bold', user.fontSize === f ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : '')} aria-label={`Text size ${f}`}>
+                {f === 'S' ? 'A' : f === 'M' ? 'A+' : 'A++'}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      <Card className="p-5 sm:p-7">
-        <div className="mb-3 flex flex-wrap gap-1.5">
-          <OriginBadge s={s} />
-          <Badge tone="indigo">{CATEGORY_META[s.category].emoji} {CATEGORY_META[s.category].label}</Badge>
-          <Badge tone={s.confidence === 'VERIFIED' ? 'emerald' : s.confidence === 'DEVELOPING' ? 'amber' : 'rose'}>{s.confidence}</Badge>
-          <Badge tone="sky">{s.sources.length} source{s.sources.length > 1 ? 's' : ''} clustered</Badge>
-          <Badge tone="amber">Impact {s.importance}/100</Badge>
+      <article className="rounded-2xl bg-white p-5 ring-1 ring-stone-200 dark:bg-stone-900 dark:ring-stone-800 sm:p-8">
+        <div className="text-sm text-stone-500">
+          {CATEGORY_META[s.category].emoji} {CATEGORY_META[s.category].label} · {friendlyWhen(s.publishedAt, user.timezone, app.now)} · {s.sources[0] && [...s.sources].sort((a, b) => a.credibilityTier - b.credibilityTier)[0].publisher}
+          {s.sources.length > 1 && ` + ${s.sources.length - 1} more`}
+          {s.confidence === 'VERIFIED' ? ' · ✓ Confirmed by several sources' : s.sources.length === 1 ? ' · Single source so far' : ''}
         </div>
-        <h1 className="mb-4 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{s.title}</h1>
-        <TimestampReceipt s={{ ...s, eventDate: dd?.data.eventDate ?? s.eventDate }} cols={4} />
+        <h1 className="mb-5 mt-2 text-2xl font-bold leading-tight tracking-tight sm:text-[32px]">{s.title}</h1>
+        <div className="mb-6 flex flex-wrap gap-2">
+          <Btn variant="primary" onClick={() => openDrawer({ tab: 'chat', storyId: s.id })}>✦ Ask AI about this</Btn>
+          <a href={[...s.sources].sort((a, b) => a.credibilityTier - b.credibilityTier)[0].url} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-stone-300 hover:bg-stone-100 dark:ring-stone-700 dark:hover:bg-stone-800">Read original ↗</a>
+        </div>
 
         <div className={cx('mt-5 space-y-6 leading-relaxed', size)}>
-          {busy && <div className="animate-pulse rounded-xl bg-sky-500/10 p-4 text-sm text-sky-700 dark:text-sky-300">Reading every source + today’s live web, then writing the breakdown…</div>}
+          {busy && <div className="animate-pulse rounded-xl bg-sky-500/10 p-4 text-sm text-sky-700 dark:text-sky-300">Reading the sources and writing a simple explanation…</div>}
           {err && <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-600 dark:text-rose-300">AI analysis failed: {err}. The verified source material is still below — nothing is lost.</div>}
           {!hasAI(vault) && (
             <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
               {t('noAI', tone)}{' '}
               <button className="font-bold underline" onClick={() => app.setModal('vault')}>
-                Open API Vault
+                Add a free key
               </button>
             </div>
           )}
@@ -104,12 +100,12 @@ export function StoryReader({ id }: { id: string }) {
               <div className="space-y-3">
                 {s.sources.map((src) => (
                   <Inset key={src.id} className="p-3">
-                    <div className="text-xs text-slate-500">
-                      {src.publisher} • {src.timestampKind === 'first-seen' ? 'first seen' : 'published'} {formatDateTime(src.publicationDate, user.timezone)}
+                    <div className="text-xs text-stone-500">
+                      {src.publisher} • {src.timestampKind === 'first-seen' ? 'first seen' : 'published'} {friendlyWhen(src.publicationDate, user.timezone, app.now)}
                     </div>
                     <div className="font-semibold">{src.title}</div>
                     {src.summary && (
-                      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                      <p className="mt-1 text-sm text-stone-600 dark:text-stone-300">
                         <ConceptText text={src.summary} storyId={s.id} />
                       </p>
                     )}
@@ -122,7 +118,7 @@ export function StoryReader({ id }: { id: string }) {
           <FrameStudio storyId={s.id} />
 
           {terms.length > 0 && (
-            <Section title="Key terms">
+            <Section title="Words to know">
               <div className="flex flex-wrap gap-1.5">
                 {terms.map((c) => (
                   <button
@@ -141,13 +137,13 @@ export function StoryReader({ id }: { id: string }) {
           )}
 
           {related.length > 0 && (
-            <Section title="Related developments">
+            <Section title="Related stories">
               <ul className="space-y-1 text-sm">
                 {related.map(({ x }) => (
                   <li key={x.id}>
                     <button className="text-left hover:text-sky-600" onClick={() => go({ name: 'story', id: x.id })}>
                       <Badge tone="indigo">{CATEGORY_META[x.category].label}</Badge> {x.title}{' '}
-                      <span className="text-xs text-slate-500">({formatDateTime(x.publishedAt, user.timezone)})</span>
+                      <span className="text-xs text-stone-500">({friendlyWhen(x.publishedAt, user.timezone, app.now)})</span>
                     </button>
                   </li>
                 ))}
@@ -155,10 +151,13 @@ export function StoryReader({ id }: { id: string }) {
             </Section>
           )}
 
-          <Section title="Primary & verified sources">
+          <details className="rounded-2xl bg-stone-50 p-4 dark:bg-stone-800/40">
+            <summary className="cursor-pointer select-none font-semibold">Where this came from ({s.sources.length} source{s.sources.length > 1 ? 's' : ''})</summary>
+            <div className="mt-3"><TimestampReceipt s={{ ...s, eventDate: dd?.data.eventDate ?? s.eventDate }} /></div>
+          <Section title="Sources">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="text-[10.5px] uppercase tracking-wider text-slate-400">
+                <thead className="text-[10.5px] uppercase tracking-wider text-stone-400">
                   <tr>
                     <th className="py-1 pr-3">Source</th>
                     <th className="py-1 pr-3">Type</th>
@@ -169,20 +168,20 @@ export function StoryReader({ id }: { id: string }) {
                 </thead>
                 <tbody>
                   {s.sources.map((src) => (
-                    <tr key={src.id} className="border-t border-slate-200 dark:border-slate-800">
+                    <tr key={src.id} className="border-t border-stone-200 dark:border-stone-800">
                       <td className="py-1.5 pr-3">
                         <a href={src.url} target="_blank" rel="noreferrer" className="font-semibold text-sky-600 hover:underline dark:text-sky-300">
                           {src.publisher} ↗
                         </a>
                       </td>
                       <td className="pr-3 text-xs">{src.sourceType} · tier {src.credibilityTier}</td>
-                      <td className="pr-3 font-mono text-xs">{formatDateTime(src.publicationDate, user.timezone)}{src.timestampKind === 'first-seen' && ' (first seen)'}</td>
-                      <td className="pr-3 font-mono text-xs">{formatDateTime(src.retrievedAt, user.timezone)}</td>
+                      <td className="pr-3 font-mono text-xs">{friendlyWhen(src.publicationDate, user.timezone, app.now)}{src.timestampKind === 'first-seen' && ' (first seen)'}</td>
+                      <td className="pr-3 font-mono text-xs">{friendlyWhen(src.retrievedAt, user.timezone, app.now)}</td>
                       <td className="text-xs">{src.title}</td>
                     </tr>
                   ))}
                   {dd?.web.map((w) => (
-                    <tr key={w.url} className="border-t border-slate-200 dark:border-slate-800">
+                    <tr key={w.url} className="border-t border-stone-200 dark:border-stone-800">
                       <td className="py-1.5 pr-3">
                         <a href={w.url} target="_blank" rel="noreferrer" className="font-semibold text-sky-600 hover:underline dark:text-sky-300">
                           {new URL(w.url).hostname.replace('www.', '')} ↗
@@ -198,8 +197,9 @@ export function StoryReader({ id }: { id: string }) {
               </table>
             </div>
           </Section>
+          </details>
         </div>
-      </Card>
+      </article>
     </div>
   );
 }
@@ -207,14 +207,14 @@ export function StoryReader({ id }: { id: string }) {
 function Section({ title, children, tone }: { title: string; children: React.ReactNode; tone?: 'amber' | 'purple' }) {
   return (
     <section className={cx(tone === 'amber' && 'rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4', tone === 'purple' && 'rounded-2xl border border-purple-500/30 bg-purple-500/5 p-4')}>
-      <h2 className="mb-2 text-[13px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">{title}</h2>
+      <h2 className="mb-2 text-lg font-bold">{title}</h2>
       {children}
     </section>
   );
 }
 
 function P({ text, storyId }: { text?: string; storyId: string }) {
-  if (!text) return <p className="italic text-slate-400">Not stated in the sources yet.</p>;
+  if (!text) return <p className="italic text-stone-400">Not stated in the sources yet.</p>;
   return (
     <p>
       <ConceptText text={text} storyId={storyId} />
@@ -227,7 +227,7 @@ function DeepDiveBody({ d, storyId, tone, provider }: { d: DeepDive; storyId: st
     <>
       <div className="rounded-2xl border border-sky-500/30 bg-sky-500/5 p-4">
         <div className="mb-1 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">
-          {tone === 'genz' ? '✦ Plain-English TL;DR' : 'Executive summary'} <span className="font-normal normal-case text-slate-500">· written by {provider}</span>
+          {tone === 'genz' ? '✦ Plain-English TL;DR' : 'Executive summary'} <span className="font-normal normal-case text-stone-500">· written by {provider}</span>
         </div>
         <P text={d.tldr} storyId={storyId} />
       </div>
@@ -244,13 +244,13 @@ function DeepDiveBody({ d, storyId, tone, provider }: { d: DeepDive; storyId: st
         )}
       </Section>
       {d.evidence?.length > 0 && (
-        <Section title="Evidence check: fact vs claim vs analysis">
+        <Section title="What’s confirmed vs claimed">
           <ul className="space-y-1.5">
             {d.evidence.map((e, i) => (
               <li key={i} className="flex gap-2">
                 <Badge tone={LABEL_TONE[e.label] ?? 'slate'}>{e.label}</Badge>
                 <span>
-                  {e.point} {e.source && <span className="text-xs text-slate-500">[{e.source}]</span>}
+                  {e.point} {e.source && <span className="text-xs text-stone-500">[{e.source}]</span>}
                 </span>
               </li>
             ))}
@@ -267,7 +267,7 @@ function DeepDiveBody({ d, storyId, tone, provider }: { d: DeepDive; storyId: st
           </div>
         </Section>
       )}
-      <Section title="Background & why it happened">
+      <Section title="Why it happened">
         <P text={d.background} storyId={storyId} />
       </Section>
       {d.whoIsInvolved?.length > 0 && (
@@ -276,12 +276,12 @@ function DeepDiveBody({ d, storyId, tone, provider }: { d: DeepDive; storyId: st
         </Section>
       )}
       {d.timeline?.length > 0 && (
-        <Section title="Verified timeline">
+        <Section title="Timeline">
           <ol className="relative ml-2 border-l-2 border-sky-500/40 pl-4">
             {d.timeline.map((e, i) => (
               <li key={i} className="mb-3">
                 <span className="absolute -left-[7px] mt-1.5 h-3 w-3 rounded-full bg-sky-500" />
-                <div className="font-mono text-xs text-slate-500">{e.date} {e.source && `· ${e.source}`}</div>
+                <div className="font-mono text-xs text-stone-500">{e.date} {e.source && `· ${e.source}`}</div>
                 <div>{e.event}</div>
               </li>
             ))}
@@ -290,7 +290,7 @@ function DeepDiveBody({ d, storyId, tone, provider }: { d: DeepDive; storyId: st
       )}
       <Section title="Why does it matter?"><P text={d.whyItMatters} storyId={storyId} /></Section>
       <Section title="Impact on India"><P text={d.impactIndia} storyId={storyId} /></Section>
-      <Section title="Economic & business impact"><P text={d.economicImpact} storyId={storyId} /></Section>
+      <Section title="Money & business impact"><P text={d.economicImpact} storyId={storyId} /></Section>
       {d.entrepreneurLens && (
         <Section title={t('lens', tone)} tone="amber">
           <dl className="grid gap-2 text-sm sm:grid-cols-2">
@@ -303,7 +303,7 @@ function DeepDiveBody({ d, storyId, tone, provider }: { d: DeepDive; storyId: st
         </Section>
       )}
       <div className="grid gap-4 sm:grid-cols-2">
-        <Section title="What remains unclear?">
+        <Section title="Still unclear">
           <ul className="list-disc space-y-1 pl-5">{(d.unclear?.length ? d.unclear : ['Nothing flagged.']).map((u, i) => <li key={i}>{u}</li>)}</ul>
         </Section>
         <Section title="What to watch next">
@@ -342,23 +342,23 @@ function FrameStudio({ storyId }: { storyId: string }) {
     setMsg('Saved to My Knowledge ✓');
   };
   return (
-    <Section title="✎ Frame It My Way studio" tone="purple">
+    <Section title="✎ Write it in my words" tone="purple">
       <div className="mb-2 flex flex-wrap gap-1.5">
         {[...Object.keys(FRAME_PRESETS), 'Custom'].map((p) => (
-          <button key={p} onClick={() => setPreset(p)} className={cx('rounded-full border px-2.5 py-1 text-xs font-semibold', preset === p ? 'border-purple-500 bg-purple-500/15 text-purple-700 dark:text-purple-300' : 'border-slate-300 dark:border-slate-700')}>
+          <button key={p} onClick={() => setPreset(p)} className={cx('rounded-full border px-2.5 py-1 text-xs font-semibold', preset === p ? 'border-purple-500 bg-purple-500/15 text-purple-700 dark:text-purple-300' : 'border-stone-300 dark:border-stone-700')}>
             {p}
           </button>
         ))}
       </div>
       {preset === 'Custom' && (
-        <input value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="e.g. Explain it like a cricket commentary, keep all numbers" className="mb-2 w-full rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700" />
+        <input value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="e.g. Explain it like a cricket commentary, keep all numbers" className="mb-2 w-full rounded-xl border border-stone-300 bg-transparent px-3 py-2 text-sm dark:border-stone-700" />
       )}
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={6}
         placeholder="Write this story in your own words, or generate a draft with AI and edit it."
-        className="w-full rounded-xl border border-slate-300 bg-white/50 p-3 text-sm dark:border-slate-700 dark:bg-slate-950/50"
+        className="w-full rounded-xl border border-stone-300 bg-white/50 p-3 text-sm dark:border-stone-700 dark:bg-stone-950/50"
         aria-label="My framing"
       />
       <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -368,7 +368,7 @@ function FrameStudio({ storyId }: { storyId: string }) {
         <Btn variant="primary" className="bg-purple-600 hover:bg-purple-500" onClick={save} disabled={!text.trim()}>
           Save my framing
         </Btn>
-        {msg && <span className="text-xs text-slate-500">{msg}</span>}
+        {msg && <span className="text-xs text-stone-500">{msg}</span>}
       </div>
     </Section>
   );

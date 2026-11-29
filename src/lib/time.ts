@@ -118,3 +118,63 @@ export function relativeAgo(iso: string, now = new Date()): string {
   if (h < 24) return `${h} hr ago`;
   return `${Math.round(h / 24)} d ago`;
 }
+
+/* ---------- Friendly, human formats (no timezone codes) ---------- */
+
+/** "7:30 pm" (drops ":00" → "7 pm") */
+export function friendlyTime(d: Date | string | number, tz: string): string {
+  const s = new Intl.DateTimeFormat('en-IN', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true })
+    .format(new Date(d))
+    .replace(/\s?(am|pm)/i, (m) => ' ' + m.trim().toLowerCase())
+    .replace(':00 ', ' ');
+  return s;
+}
+
+/** "29 Nov" or "29 Nov 2025" when not this year */
+export function friendlyDate(d: Date | string | number, tz: string, now: Date = new Date()): string {
+  const date = typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(d + 'T12:00:00Z') : new Date(d);
+  const sameYear = dateKey(date, tz).slice(0, 4) === dateKey(now, tz).slice(0, 4);
+  return new Intl.DateTimeFormat('en-IN', { timeZone: tz, day: 'numeric', month: 'short', ...(sameYear ? {} : { year: 'numeric' }) }).format(date);
+}
+
+/** "7:30 pm" today · "Yesterday, 7:30 pm" · "28 Nov, 7:30 pm" */
+export function friendlyWhen(d: Date | string | number | null | undefined, tz: string, now: Date = new Date()): string {
+  if (d === null || d === undefined || d === '') return '—';
+  const date = new Date(d);
+  if (isNaN(date.getTime())) return '—';
+  const k = dateKey(date, tz);
+  const today = dateKey(now, tz);
+  const y = dateKey(new Date(now.getTime() - 86400000), tz);
+  if (k === today) return friendlyTime(date, tz);
+  if (k === y) return `Yesterday, ${friendlyTime(date, tz)}`;
+  return `${friendlyDate(date, tz, now)}, ${friendlyTime(date, tz)}`;
+}
+
+/** Hour heading for the hourly feed: "7 pm", "12 am" */
+export function hourHeading(h: number): string {
+  const hh = h % 12 === 0 ? 12 : h % 12;
+  return `${hh} ${h < 12 ? 'am' : 'pm'}`;
+}
+
+/** "Sun, 29 Nov · 7:54 pm" */
+export function headerStamp(d: Date, tz: string): string {
+  const day = new Intl.DateTimeFormat('en-IN', { timeZone: tz, weekday: 'short', day: 'numeric', month: 'short' }).format(d);
+  return `${day} · ${friendlyTime(d, tz)}`;
+}
+
+export function greeting(d: Date, tz: string): string {
+  const h = hourOf(d, tz);
+  if (h < 5) return 'Up late';
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  return 'Good evening';
+}
+
+/** Days left phrase */
+export function daysLeftText(n: number | null): string {
+  if (n === null) return 'No date yet';
+  if (n < 0) return 'Closed';
+  if (n === 0) return 'Last day today';
+  if (n === 1) return '1 day left';
+  return `${n} days left`;
+}

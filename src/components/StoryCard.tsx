@@ -1,108 +1,81 @@
 import type { NewsStory } from '../types';
 import { useApp } from '../store/AppContext';
-import { Badge, Btn, Card, Inset, cx } from './ui';
-import { formatDateTime } from '../lib/time';
-import { ConceptText } from './ConceptText';
+import { Badge, Inset, cx } from './ui';
+import { friendlyWhen } from '../lib/time';
 import { CATEGORY_META } from '../lib/copy';
 
-const STATUS_TONE = { NEW: 'sky', UPDATED: 'indigo', DEVELOPING: 'amber', ONGOING: 'slate' } as const;
+const CAT_BG: Record<NewsStory['category'], string> = {
+  india: 'bg-orange-100 dark:bg-orange-500/15',
+  world: 'bg-sky-100 dark:bg-sky-500/15',
+  markets: 'bg-emerald-100 dark:bg-emerald-500/15',
+  'ai-tech': 'bg-indigo-100 dark:bg-indigo-500/15',
+  startups: 'bg-violet-100 dark:bg-violet-500/15',
+};
+
+export function primarySource(s: NewsStory) {
+  return [...s.sources].sort((a, b) => a.credibilityTier - b.credibilityTier)[0];
+}
 
 export function OriginBadge({ s }: { s: NewsStory }) {
-  return s.origin === 'LIVE_WEB' ? (
-    <Badge tone="emerald">🟢 Live web</Badge>
-  ) : s.origin === 'ARCHIVE_RECORD' ? (
-    <Badge tone="amber">📁 Archive record</Badge>
-  ) : (
-    <Badge tone="rose">Demo data</Badge>
+  return s.origin === 'LIVE_WEB' ? <Badge tone="emerald">Live</Badge> : s.origin === 'ARCHIVE_RECORD' ? <Badge tone="amber">From an earlier day</Badge> : <Badge tone="rose">Demo data</Badge>;
+}
+
+/** One calm list row: icon · headline · "7:30 pm · Mint + 2 more" */
+export function StoryRow({ s }: { s: NewsStory }) {
+  const { user, go, toggleSaveStory, now } = useApp();
+  const read = !!user.readMap[s.id];
+  const saved = user.savedStories.includes(s.id);
+  const p = primarySource(s);
+  const others = new Set(s.sources.map((x) => x.publisher)).size - 1;
+  const discoveryOnly = s.sources.every((x) => x.sourceType === 'community');
+  return (
+    <article className={cx('group flex items-start gap-4 p-4 transition hover:bg-stone-50 dark:hover:bg-stone-800/40', read && 'opacity-55')}>
+      <div className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-xl text-xl', CAT_BG[s.category])} aria-hidden>
+        {CATEGORY_META[s.category].emoji}
+      </div>
+      <button className="min-w-0 flex-1 text-left" onClick={() => go({ name: 'story', id: s.id })}>
+        <h3 className="font-semibold leading-snug text-stone-900 dark:text-stone-100">{s.title}</h3>
+        <p className="mt-0.5 text-sm text-stone-500">
+          {friendlyWhen(s.publishedAt, user.timezone, now)} · {p.publisher}
+          {others > 0 && ` + ${others} more`}
+          {read && ' · Read'}
+          {discoveryOnly && ' · community post'}
+        </p>
+      </button>
+      <button
+        onClick={() => toggleSaveStory(s.id)}
+        aria-label={saved ? 'Unsave story' : 'Save story'}
+        className={cx('self-center rounded-full p-1.5 text-lg', saved ? 'text-amber-500' : 'text-stone-300 opacity-0 group-hover:opacity-100 focus:opacity-100 dark:text-stone-600')}
+      >
+        {saved ? '★' : '☆'}
+      </button>
+    </article>
   );
 }
 
-export function TimestampReceipt({ s, cols = 2 }: { s: NewsStory; cols?: 2 | 4 }) {
-  const { user } = useApp();
+export function StoryList({ stories }: { stories: NewsStory[] }) {
+  return <div className="divide-y divide-stone-200 overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200 dark:divide-stone-800 dark:bg-stone-900 dark:ring-stone-800">{stories.map((s) => <StoryRow key={s.id} s={s} />)}</div>;
+}
+
+/** "Where this came from" — the four timestamps, in plain words. */
+export function TimestampReceipt({ s }: { s: NewsStory }) {
+  const { user, now } = useApp();
   const tz = user.timezone;
   const firstSeen = s.sources.every((x) => x.timestampKind === 'first-seen');
-  const cells = [
-    [firstSeen ? 'First seen online' : 'Published', formatDateTime(s.publishedAt, tz)],
-    ['Last updated / verified', formatDateTime(s.updatedAt, tz)],
-    ['Collected by app', formatDateTime(s.collectedAt, tz)],
-    ['Event date', `${s.eventDate ? formatDateTime(s.eventDate, tz).split(',')[0] : 'Same as publication (not separately stated)'} • ${s.sources.length} source${s.sources.length > 1 ? 's' : ''}`],
+  const cells: [string, string][] = [
+    [firstSeen ? 'First seen online' : 'Published', friendlyWhen(s.publishedAt, tz, now)],
+    ['Last updated', friendlyWhen(s.updatedAt, tz, now)],
+    ['Picked up by WorldLens', friendlyWhen(s.collectedAt, tz, now)],
+    ['When it happened', s.eventDate ? friendlyWhen(s.eventDate, tz, now) : 'Same day as reported'],
   ];
   return (
-    <Inset className={cx('grid gap-x-3 gap-y-1.5 px-3 py-2', cols === 4 ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-2')}>
+    <Inset className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-4">
       {cells.map(([k, v]) => (
-        <div key={k} className="min-w-0">
-          <div className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">{k}</div>
-          <div className="truncate font-mono text-[11.5px] tabular-nums text-slate-700 dark:text-slate-300" title={v}>
-            {v}
-          </div>
+        <div key={k}>
+          <div className="text-xs text-stone-500">{k}</div>
+          <div className="text-sm font-medium">{v}</div>
         </div>
       ))}
     </Inset>
-  );
-}
-
-export function StoryCard({ s }: { s: NewsStory }) {
-  const { user, setRead, toggleSaveStory, go, openDrawer } = useApp();
-  const read = !!user.readMap[s.id];
-  const saved = user.savedStories.includes(s.id);
-  const framed = !!user.framings[s.id];
-  const open = () => go({ name: 'story', id: s.id });
-  const primary = [...s.sources].sort((a, b) => a.credibilityTier - b.credibilityTier)[0];
-  return (
-    <Card className={cx('flex flex-col gap-2.5 p-4 transition hover:border-sky-500/40', read && 'opacity-75')}>
-      <div className="flex flex-wrap items-center gap-1.5">
-        <Badge tone={read ? 'slate' : 'sky'} onClick={() => setRead(s.id, !read)} title="Toggle read state">
-          {read ? '✓ Read' : '● Unread'}
-        </Badge>
-        <OriginBadge s={s} />
-        <Badge tone={STATUS_TONE[s.status]}>{s.status}</Badge>
-        <Badge tone="indigo">
-          {CATEGORY_META[s.category].emoji} {CATEGORY_META[s.category].label}
-        </Badge>
-        {s.confidence === 'VERIFIED' && <Badge tone="emerald">Verified</Badge>}
-        {s.sources.every((x) => x.sourceType === 'community') && <Badge tone="rose">Discovery signal only</Badge>}
-        {framed && <Badge tone="purple">✎ Framed in my words</Badge>}
-        <Badge tone="amber" className="ml-auto" title="Heuristic: sources × credibility × signal words × recency">
-          Impact {s.importance}/100
-        </Badge>
-      </div>
-      <TimestampReceipt s={s} />
-      <div>
-        <button onClick={open} className="text-left text-[15.5px] font-extrabold leading-snug hover:text-sky-600 dark:hover:text-sky-300">
-          {s.title}
-        </button>
-        {s.summary && (
-          <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            <ConceptText text={s.summary} storyId={s.id} />
-          </p>
-        )}
-        {!s.summary && s.concepts.length > 0 && (
-          <p className="mt-1 text-xs text-slate-500">
-            Key terms: <ConceptText text={s.concepts.join(', ')} storyId={s.id} />
-          </p>
-        )}
-        <p className="mt-1 text-xs text-slate-500">
-          {primary.publisher}
-          {s.sources.length > 1 && ` + ${s.sources.length - 1} more source${s.sources.length > 2 ? 's' : ''} clustered`}
-        </p>
-      </div>
-      <div className="mt-auto flex flex-wrap gap-1.5 border-t border-slate-200 pt-2.5 dark:border-slate-800">
-        <Btn variant="primary" className="text-xs" onClick={open}>
-          Full Deep Dive
-        </Btn>
-        <Btn variant="outline" className="text-xs" onClick={() => openDrawer({ tab: 'chat', storyId: s.id })}>
-          ✦ Ask AI
-        </Btn>
-        <a href={primary.url} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">
-          Source ↗
-        </a>
-        <Btn className="text-xs" onClick={() => setRead(s.id, !read)}>
-          {read ? 'Mark unread' : 'Mark read'}
-        </Btn>
-        <Btn className="text-xs" onClick={() => toggleSaveStory(s.id)}>
-          {saved ? '🔖 Saved' : 'Save'}
-        </Btn>
-      </div>
-    </Card>
   );
 }

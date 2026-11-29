@@ -12,7 +12,7 @@ import {
   type OppFilters,
 } from '../lib/opportunities';
 import { HUNTING_GROUNDS, UNCOMMON_TRIGGERS } from '../data/opportunities';
-import { Badge, Btn, Card, Empty, Inset, Modal, SectionTitle, cx } from '../components/ui';
+import { Badge, Btn, Card, Chips, DaysPill, Empty, Inset, Modal, SectionTitle, cx } from '../components/ui';
 import { t } from '../lib/copy';
 import { formatDateOnly, formatDateTime } from '../lib/time';
 import { hasAI, hasSearch, huntOpportunities, type WebLead } from '../ai/router';
@@ -31,7 +31,7 @@ export function Countdown({ o }: { o: GlobalOpportunity }) {
   const { now, user } = useApp();
   const d = daysRemaining(o.deadlineISO, now, user.timezone);
   if (o.rolling && d === null) return <span className="text-emerald-600 dark:text-emerald-300">Rolling — apply any time</span>;
-  if (d === null) return <span className="text-slate-500">The official source has not published a deadline yet.</span>;
+  if (d === null) return <span className="text-stone-500">The official source has not published a deadline yet.</span>;
   return (
     <span className={cx('font-mono font-bold tabular-nums', d <= DEFAULTS.urgentDays ? 'text-rose-500' : 'text-amber-600 dark:text-amber-300')}>
       {d === 0 ? 'Closes today' : `${d} day${d === 1 ? '' : 's'} left`} · {formatDateTime(o.deadlineISO, user.timezone)}
@@ -40,69 +40,45 @@ export function Countdown({ o }: { o: GlobalOpportunity }) {
 }
 
 export function OppCard({ o, onInspect }: { o: GlobalOpportunity; onInspect: () => void }) {
-  const { user, now, toggleSaveOpp, updateTracker } = useApp();
+  const { user, now, toggleSaveOpp } = useApp();
   const st = computeStatus(o, now);
-  const tr = user.tracker[o.id];
   const saved = user.savedOpps.includes(o.id);
+  const d = daysRemaining(o.deadlineISO, now, user.timezone);
+  const tr = user.tracker[o.id];
   const done = tr ? o.submission.filter((x) => tr.checked[x.id]).length : 0;
   return (
-    <Card className="flex flex-col gap-3 p-4">
-      <div className="flex flex-wrap items-center gap-1.5">
-        <StatusBadge s={st} />
-        <Badge tone="indigo">{OPP_CATEGORY_LABEL[o.category]}</Badge>
-        {o.origin === 'LIVE_WEB' && <Badge tone="emerald">🟢 Live web</Badge>}
-        {!o.verified && <Badge tone="rose" title={o.verificationNote}>Unverified</Badge>}
-        {o.takesEquity && <Badge tone="rose">⚠ Takes equity</Badge>}
-        <Badge tone="amber" className="ml-auto" title="Value, non-dilutive, idea-stage access, India eligibility, friction, urgency, upside">
-          Rank {discoveryScore(o, now, user.timezone)}
-        </Badge>
-      </div>
-      <div>
-        <h3 className="text-[16px] font-extrabold leading-snug">{o.name}</h3>
-        <p className="text-xs text-slate-500">{o.organization} · {o.country}</p>
-      </div>
-      <Inset className="grid grid-cols-2 gap-2 p-3 text-sm">
-        <div className="col-span-2">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">{t('bag', user.tone)}</div>
-          <div className="font-bold text-emerald-700 dark:text-emerald-300">{o.bag}</div>
-          <div className="text-xs text-slate-500">{o.fundingType}</div>
+    <Card className="flex flex-col p-4 sm:p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="text-xs font-semibold text-stone-500">{o.organization}</div>
+          <h3 className="text-lg font-bold leading-snug">{o.name}</h3>
         </div>
-        <div className="col-span-2">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">{t('clock', user.tone)}</div>
-          <div className="text-sm"><Countdown o={o} /></div>
-        </div>
-      </Inset>
-      <div className="flex flex-wrap gap-1.5 text-[11px]">
-        <Badge tone={o.individualsCanApply === 'Yes' ? 'emerald' : 'slate'}>Solo: {o.individualsCanApply}</Badge>
-        <Badge tone={o.studentsCanApply === 'Yes' ? 'emerald' : 'slate'}>Student: {o.studentsCanApply}</Badge>
-        <Badge tone={o.indiansEligible === 'Yes' ? 'emerald' : o.indiansEligible === 'Unclear' ? 'amber' : 'rose'}>India 🇮🇳: {o.indiansEligible}</Badge>
-        <Badge tone="slate">Age: {o.minAge ? `${o.minAge}+` : 'no minimum listed'}</Badge>
-        <Badge tone="slate">Stage: {o.stage}</Badge>
+        {o.rolling && d === null ? <span className="whitespace-nowrap rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">Open anytime</span> : st === 'WATCH' ? <span className="whitespace-nowrap rounded-full bg-sky-100 px-2.5 py-1 text-xs font-bold text-sky-800 dark:bg-sky-500/15 dark:text-sky-300">Opens later</span> : <DaysPill days={d} />}
       </div>
-      <div className="text-sm">
-        <b>{t('vibe', user.tone)}:</b> {o.vibe}
+      <div className="mt-3 rounded-xl bg-emerald-50 p-3 dark:bg-emerald-500/10">
+        <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">{t('bag', user.tone)}</div>
+        <div className="font-bold text-emerald-900 dark:text-emerald-200">{o.bag}</div>
       </div>
-      <div className="text-sm text-slate-600 dark:text-slate-300">
-        <b>{t('worth', user.tone)}:</b> {o.whyWorthIt}
+      <p className="mt-3 text-sm text-stone-600 dark:text-stone-300">{o.vibe}</p>
+      <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
+        {o.individualsCanApply === 'Yes' && <Badge tone="slate">Solo OK</Badge>}
+        {o.studentsCanApply === 'Yes' && <Badge tone="slate">Students OK</Badge>}
+        <Badge tone={o.indiansEligible === 'Yes' ? 'emerald' : 'amber'}>{o.indiansEligible === 'Yes' ? '🇮🇳 India OK' : '🇮🇳 Check country'}</Badge>
+        {o.stage === 'Idea' && <Badge tone="slate">Just an idea is fine</Badge>}
+        {o.takesEquity && <Badge tone="rose">Takes a share of your company</Badge>}
+        {!o.verified && <Badge tone="rose" title={o.verificationNote}>Not fully verified</Badge>}
+        {o.origin === 'LIVE_WEB' && <Badge tone="emerald">Live</Badge>}
       </div>
-      <div className="mt-auto flex flex-wrap items-center gap-1.5 border-t border-slate-200 pt-3 dark:border-slate-800">
-        <select
-          value={tr?.stage ?? 'Not Started'}
-          onChange={(e) => updateTracker(o.id, { stage: e.target.value as PipelineStage })}
-          className="rounded-lg border border-purple-500/40 bg-transparent px-2 py-1.5 text-xs font-semibold text-purple-700 dark:bg-slate-900 dark:text-purple-300"
-          aria-label={`Pipeline stage for ${o.name}`}
-        >
-          {STAGES.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-        <Btn className="text-xs" onClick={() => toggleSaveOpp(o.id)}>{saved ? '🔖 Tracking' : 'Save / Track'}</Btn>
-        <a href={o.officialUrl} target="_blank" rel="noreferrer" className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">
-          Official link ↗
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <a href={o.officialUrl} target="_blank" rel="noreferrer" className="flex-1 rounded-full bg-stone-900 py-2.5 text-center text-sm font-semibold text-white hover:bg-stone-700 dark:bg-white dark:text-stone-900">
+          Official site ↗
         </a>
-        <Btn variant="primary" className="ml-auto bg-purple-600 text-xs hover:bg-purple-500" onClick={onInspect}>
-          📋 21-Point Sheet {tr && `(${done}/${o.submission.length})`}
-        </Btn>
+        <button onClick={onInspect} className="rounded-full px-4 py-2.5 text-sm font-semibold ring-1 ring-stone-300 hover:bg-stone-100 dark:ring-stone-700 dark:hover:bg-stone-800">
+          Full details{tr ? ` · ${done}/${o.submission.length}` : ''}
+        </button>
+        <button onClick={() => toggleSaveOpp(o.id)} aria-label={saved ? 'Stop tracking' : 'Save / Track'} className={cx('h-10 w-10 rounded-full text-lg ring-1 ring-stone-300 dark:ring-stone-700', saved && 'text-amber-500')}>
+          {saved ? '★' : '☆'}
+        </button>
       </div>
     </Card>
   );
@@ -128,7 +104,7 @@ export function Inspector({ o, onClose }: { o: GlobalOpportunity | null; onClose
     ['10 · Minimum age', o.minAge ? `${o.minAge}+` : 'No minimum published'],
     ['11 · Required startup stage', o.stage === 'Idea' ? 'Idea-stage OK (no company/prototype needed)' : `${o.stage}-stage required`],
     ['12 · Application opening date', o.openingDate ? formatDateOnly(o.openingDate, tz) : o.rolling ? 'Rolling / always open' : 'Not published'],
-    [`13 · Exact deadline (${t('clock', user.tone)})`, <span key="13"><Countdown o={o} />{o.deadlineNote && <div className="text-xs text-slate-500">{o.deadlineNote}</div>}</span>],
+    [`13 · Exact deadline (${t('clock', user.tone)})`, <span key="13"><Countdown o={o} />{o.deadlineNote && <div className="text-xs text-stone-500">{o.deadlineNote}</div>}</span>],
     [`14 · Funding / prize amount (${t('bag', user.tone)})`, o.bag],
     ['15 · Funding type', <span key="15">{o.fundingType}{o.takesEquity && <b className="text-rose-500"> — takes equity, this is not free money</b>}</span>],
     ['16 · What winners receive', o.winnersReceive],
@@ -141,8 +117,8 @@ export function Inspector({ o, onClose }: { o: GlobalOpportunity | null; onClose
     <Modal open={!!o} onClose={onClose} title={<span>📋 21-Point Sheet — {o.name} <StatusBadge s={computeStatus(o, now)} /></span>} wide>
       <div className="grid gap-x-6 gap-y-3 md:grid-cols-2">
         {rows.map(([k, v]) => (
-          <div key={k} className="border-b border-slate-200 pb-2 text-sm dark:border-slate-800">
-            <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">{k}</div>
+          <div key={k} className="border-b border-stone-200 pb-2 text-sm dark:border-stone-800">
+            <div className="text-[10.5px] font-bold uppercase tracking-wider text-stone-400">{k}</div>
             <div>{v}</div>
           </div>
         ))}
@@ -153,7 +129,7 @@ export function Inspector({ o, onClose }: { o: GlobalOpportunity | null; onClose
           <select
             value={tr?.stage ?? 'Not Started'}
             onChange={(e) => updateTracker(o.id, { stage: e.target.value as PipelineStage })}
-            className="rounded-lg border border-purple-500/40 bg-transparent px-2 py-1 text-xs dark:bg-slate-900"
+            className="rounded-lg border border-purple-500/40 bg-transparent px-2 py-1 text-xs dark:bg-stone-900"
             aria-label="Tracker stage"
           >
             {STAGES.map((s) => <option key={s}>{s}</option>)}
@@ -168,8 +144,8 @@ export function Inspector({ o, onClose }: { o: GlobalOpportunity | null; onClose
           ))}
         </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          <input defaultValue={tr?.draftUrl ?? ''} onBlur={(e) => updateTracker(o.id, { draftUrl: e.target.value })} placeholder="Draft / submission link (Google Doc, Loom, GitHub…)" className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700" aria-label="Draft link" />
-          <textarea defaultValue={tr?.notes ?? ''} onBlur={(e) => updateTracker(o.id, { notes: e.target.value })} placeholder="Personal application notes" rows={2} className="rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700" aria-label="Application notes" />
+          <input defaultValue={tr?.draftUrl ?? ''} onBlur={(e) => updateTracker(o.id, { draftUrl: e.target.value })} placeholder="Draft / submission link (Google Doc, Loom, GitHub…)" className="rounded-xl border border-stone-300 bg-transparent px-3 py-2 text-sm dark:border-stone-700" aria-label="Draft link" />
+          <textarea defaultValue={tr?.notes ?? ''} onBlur={(e) => updateTracker(o.id, { notes: e.target.value })} placeholder="Personal application notes" rows={2} className="rounded-xl border border-stone-300 bg-transparent px-3 py-2 text-sm dark:border-stone-700" aria-label="Application notes" />
         </div>
       </div>
     </Modal>
@@ -181,13 +157,18 @@ export function Opportunities() {
   const tz = user.timezone;
   const [f, setF] = useState<OppFilters>(EMPTY_FILTERS);
   const [inspect, setInspect] = useState<GlobalOpportunity | null>(null);
+  const [quick, setQuick] = useState<'all' | 'free' | 'idea' | 'india' | 'student' | 'soon'>('all');
+  const [showFilters, setShowFilters] = useState(false);
+  const [showMore, setShowMore] = useState(false);
   const [idea, setIdea] = useState('');
   const [ideaRes, setIdeaRes] = useState<ReturnType<typeof matchIdea> | null>(null);
   const [hunt, setHunt] = useState<{ q: string; leads: WebLead[]; provider: string; busy: boolean; err?: string }>({ q: '', leads: [], provider: '', busy: false });
   const filters = { ...f, q: [f.q, search].filter(Boolean).join(' ') };
-  const list = useMemo(() => filterOpportunities(allOpps, filters, now, tz), [allOpps, filters.q, f, now, tz]); // eslint-disable-line react-hooks/exhaustive-deps
+  const quickF: Partial<OppFilters> =
+    quick === 'free' ? { nonDilutiveOnly: true } : quick === 'idea' ? { stage: 'Idea' } : quick === 'india' ? { eligibility: 'india' } : quick === 'student' ? { eligibility: 'student' } : quick === 'soon' ? { deadlineWithin: 30 } : {};
+  const list = useMemo(() => filterOpportunities(allOpps, { ...filters, ...quickF }, now, tz), [allOpps, filters.q, f, quick, now, tz]); // eslint-disable-line react-hooks/exhaustive-deps
   const set = (p: Partial<OppFilters>) => setF((x) => ({ ...x, ...p }));
-  const sel = 'rounded-lg border border-slate-300 bg-transparent px-2 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900';
+  const sel = 'rounded-lg border border-stone-300 bg-transparent px-2 py-1.5 text-xs dark:border-stone-700 dark:bg-stone-900';
   const countries = Array.from(new Set(allOpps.map((o) => o.country.split(' (')[0])));
   const sectors = Array.from(new Set(allOpps.flatMap((o) => o.sector))).slice(0, 30);
 
@@ -202,82 +183,28 @@ export function Opportunities() {
   };
 
   return (
-    <div className="space-y-4">
-      <SectionTitle sub="Grants, prizes, fellowships, commissions, hackathons and incubators. Closed programs are never shown. Unverified items are labelled.">
-        🎯 Global Opportunity Engine
-      </SectionTitle>
-
-      <Card className="space-y-3 p-4">
-        <div>
-          <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">9 hunting grounds — open a live search on each portal</div>
-          <div className="flex flex-wrap gap-1.5">
-            {HUNTING_GROUNDS.map((h) => (
-              <a key={h.name} href={h.url(f.q || 'grant')} target="_blank" rel="noreferrer" className="rounded-xl border border-slate-300 px-2.5 py-1 text-xs font-semibold hover:border-sky-500 dark:border-slate-700">
-                {h.name} ↗
-              </a>
-            ))}
-          </div>
+    <div className="space-y-6">
+      <SectionTitle sub="Grants, prizes, fellowships, competitions and hackathons you can apply to. Closed ones are hidden.">Opportunities</SectionTitle>
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-0 flex-1">
+          <Chips
+            items={[
+              { v: 'all', label: 'All' },
+              { v: 'free', label: 'Free money (no equity)' },
+              { v: 'idea', label: 'Just an idea' },
+              { v: 'india', label: 'India-eligible' },
+              { v: 'student', label: 'Students' },
+              { v: 'soon', label: 'Closing in 30 days' },
+            ]}
+            value={quick}
+            onChange={setQuick}
+          />
         </div>
-        <div>
-          <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            Uncommon opportunity triggers {hasSearch(vault) && hasAI(vault) ? '— AI web hunt (results are unverified leads)' : '— needs a search key (Tavily/Serper) + AI key in the Vault'}
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {UNCOMMON_TRIGGERS.map((k) => (
-              <Btn key={k} variant="outline" className="text-xs" disabled={!hasSearch(vault) || !hasAI(vault) || hunt.busy} onClick={() => runHunt(`${k} India eligible`)}>
-                {k}
-              </Btn>
-            ))}
-          </div>
-          {(hunt.busy || hunt.leads.length > 0 || hunt.err) && (
-            <Inset className="mt-2 space-y-2 p-3 text-sm">
-              {hunt.busy && <div className="animate-pulse text-sky-500">Hunting “{hunt.q}” across the live web…</div>}
-              {hunt.err && <div className="text-rose-500">{hunt.err}</div>}
-              {hunt.leads.map((l, i) => (
-                <div key={i} className="border-b border-slate-200 pb-2 last:border-0 dark:border-slate-800">
-                  <Badge tone="rose">Unverified lead</Badge> <b>{l.name}</b> — {l.organization}{' '}
-                  <a href={l.url} target="_blank" rel="noreferrer" className="text-sky-600 hover:underline dark:text-sky-300">open ↗</a>
-                  <div className="text-xs text-slate-500">
-                    Deadline: {l.deadline ?? 'not stated in the result'} · Prize: {l.prize ?? 'not stated'} · {l.eligibility}
-                  </div>
-                </div>
-              ))}
-              {hunt.leads.length > 0 && <div className="text-[11px] text-slate-500">Extracted by {hunt.provider}. Verify each on the organisation’s official page before applying — these are not added to the ranked list.</div>}
-            </Inset>
-          )}
-        </div>
-      </Card>
-
-      <Card className="p-4">
-        <h3 className="mb-1 font-extrabold">💭 Idea → Opportunity Matcher</h3>
-        <p className="mb-2 text-xs text-slate-500">Type any raw idea — no company, team or prototype needed.</p>
-        <form
-          className="flex gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setIdeaRes(matchIdea(idea, allOpps, now, tz));
-          }}
-        >
-          <input value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="e.g. a 5-minute AI short film about monsoon farmers" className="flex-1 rounded-xl border border-slate-300 bg-transparent px-3 py-2 text-sm dark:border-slate-700" aria-label="Your idea" />
-          <Btn variant="primary">Match</Btn>
-        </form>
-        {ideaRes && (
-          <div className="mt-3 space-y-1.5 text-sm">
-            {ideaRes.slice(0, 6).map(({ o }) => (
-              <button key={o.id} onClick={() => setInspect(o)} className="flex w-full items-start gap-2 rounded-lg p-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800">
-                <StatusBadge s={computeStatus(o, now)} />
-                <span>
-                  <b>{o.name}</b> — <span className="text-slate-500">pitch angle: frame your idea around “{o.sector.filter((s) => s !== 'Any').slice(0, 2).join(' / ') || o.category}” and show {o.stage === 'Idea' ? 'why you are the person to build it' : `a working ${o.stage.toLowerCase()}`}.</span>
-                </span>
-              </button>
-            ))}
-            {!ideaRes.length && <p className="text-xs text-slate-500">No strong matches in the current verified list. Try the hunting grounds above.</p>}
-          </div>
-        )}
-      </Card>
-
-      <Card className="flex flex-wrap items-center gap-2 p-3">
-        <input value={f.q} onChange={(e) => set({ q: e.target.value })} placeholder="Search opportunities" className="min-w-[160px] flex-1 rounded-lg border border-slate-300 bg-transparent px-2 py-1.5 text-xs dark:border-slate-700" aria-label="Opportunity search" />
+        <button onClick={() => setShowFilters((x) => !x)} className="text-sm font-semibold text-stone-600 hover:underline dark:text-stone-300">{showFilters ? 'Hide filters' : 'More filters'}</button>
+      </div>
+      {showFilters && (
+        <Card className="flex flex-wrap items-center gap-2 p-3">
+        <input value={f.q} onChange={(e) => set({ q: e.target.value })} placeholder="Search opportunities" className="min-w-[160px] flex-1 rounded-lg border border-stone-300 bg-transparent px-2 py-1.5 text-xs dark:border-stone-700" aria-label="Opportunity search" />
         <select className={sel} value={f.country} onChange={(e) => set({ country: e.target.value })} aria-label="Country">
           <option value="">Any country</option>
           {countries.map((c) => <option key={c}>{c}</option>)}
@@ -332,13 +259,88 @@ export function Opportunities() {
           <option value="Offline">Offline</option>
         </select>
         <Btn className="text-xs" onClick={() => setF(EMPTY_FILTERS)}>Reset</Btn>
-      </Card>
-
-      <div className="text-xs text-slate-500">{list.length} active opportunities (closed ones excluded) · ranked by discovery score</div>
+        </Card>
+      )}
+      <div className="text-sm text-stone-500">{list.length} open · best matches first</div>
       <div className="grid gap-4 lg:grid-cols-2">
         {list.map((o) => <OppCard key={o.id} o={o} onInspect={() => setInspect(o)} />)}
       </div>
-      {!list.length && <Empty>No active opportunities match these filters.</Empty>}
+      {!list.length && <Empty>No open opportunities match. Try another filter.</Empty>}
+
+      <section className="space-y-4">
+        <button onClick={() => setShowMore((x) => !x)} className="text-lg font-bold hover:underline">{showMore ? '▾' : '▸'} Find more opportunities</button>
+        {showMore && (
+          <>
+      <Card className="p-4">
+        <h3 className="mb-1 font-extrabold">Got an idea? Find where to pitch it</h3>
+        <p className="mb-2 text-xs text-stone-500">Type any raw idea — no company, team or prototype needed.</p>
+        <form
+          className="flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setIdeaRes(matchIdea(idea, allOpps, now, tz));
+          }}
+        >
+          <input value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="e.g. a 5-minute AI short film about monsoon farmers" className="flex-1 rounded-xl border border-stone-300 bg-transparent px-3 py-2 text-sm dark:border-stone-700" aria-label="Your idea" />
+          <Btn variant="primary">Match</Btn>
+        </form>
+        {ideaRes && (
+          <div className="mt-3 space-y-1.5 text-sm">
+            {ideaRes.slice(0, 6).map(({ o }) => (
+              <button key={o.id} onClick={() => setInspect(o)} className="flex w-full items-start gap-2 rounded-lg p-2 text-left hover:bg-stone-100 dark:hover:bg-stone-800">
+                <StatusBadge s={computeStatus(o, now)} />
+                <span>
+                  <b>{o.name}</b> — <span className="text-stone-500">pitch angle: frame your idea around “{o.sector.filter((s) => s !== 'Any').slice(0, 2).join(' / ') || o.category}” and show {o.stage === 'Idea' ? 'why you are the person to build it' : `a working ${o.stage.toLowerCase()}`}.</span>
+                </span>
+              </button>
+            ))}
+            {!ideaRes.length && <p className="text-xs text-stone-500">No strong matches in the current verified list. Try the hunting grounds above.</p>}
+          </div>
+        )}
+      </Card>
+      <Card className="space-y-3 p-4">
+        <div>
+          <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-400">Search these sites directly</div>
+          <div className="flex flex-wrap gap-1.5">
+            {HUNTING_GROUNDS.map((h) => (
+              <a key={h.name} href={h.url(f.q || 'grant')} target="_blank" rel="noreferrer" className="rounded-xl border border-stone-300 px-2.5 py-1 text-xs font-semibold hover:border-sky-500 dark:border-stone-700">
+                {h.name} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-400">
+            Uncommon opportunity triggers {hasSearch(vault) && hasAI(vault) ? '— AI web hunt (results are unverified leads)' : '— needs a search key (Tavily/Serper) + AI key in the Vault'}
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {UNCOMMON_TRIGGERS.map((k) => (
+              <Btn key={k} variant="outline" className="text-xs" disabled={!hasSearch(vault) || !hasAI(vault) || hunt.busy} onClick={() => runHunt(`${k} India eligible`)}>
+                {k}
+              </Btn>
+            ))}
+          </div>
+          {(hunt.busy || hunt.leads.length > 0 || hunt.err) && (
+            <Inset className="mt-2 space-y-2 p-3 text-sm">
+              {hunt.busy && <div className="animate-pulse text-sky-500">Hunting “{hunt.q}” across the live web…</div>}
+              {hunt.err && <div className="text-rose-500">{hunt.err}</div>}
+              {hunt.leads.map((l, i) => (
+                <div key={i} className="border-b border-stone-200 pb-2 last:border-0 dark:border-stone-800">
+                  <Badge tone="rose">Unverified lead</Badge> <b>{l.name}</b> — {l.organization}{' '}
+                  <a href={l.url} target="_blank" rel="noreferrer" className="text-sky-600 hover:underline dark:text-sky-300">open ↗</a>
+                  <div className="text-xs text-stone-500">
+                    Deadline: {l.deadline ?? 'not stated in the result'} · Prize: {l.prize ?? 'not stated'} · {l.eligibility}
+                  </div>
+                </div>
+              ))}
+              {hunt.leads.length > 0 && <div className="text-[11px] text-stone-500">Extracted by {hunt.provider}. Verify each on the organisation’s official page before applying — these are not added to the ranked list.</div>}
+            </Inset>
+          )}
+        </div>
+      </Card>
+          </>
+        )}
+      </section>
       <Inspector o={inspect} onClose={() => setInspect(null)} />
     </div>
   );

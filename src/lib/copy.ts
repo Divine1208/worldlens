@@ -16,8 +16,8 @@ const COPY: Record<string, { genz: string; analyst: string }> = {
     analyst: 'No verified stories were collected in this hour window. No placeholder content is shown.',
   },
   noAI: {
-    genz: 'Plug in a free AI key (Gemini / Groq / OpenRouter) in the API Vault to unlock the full plain-English breakdown. Until then you get the raw receipts below — straight from the sources.',
-    analyst: 'Configure an AI provider in the API Vault to generate the structured analysis. Primary source material is shown below.',
+    genz: 'Want this explained simply — why it happened, what it means for you? Add a free AI key (Groq is the fastest, takes a minute). For now, here’s exactly what the sources say.',
+    analyst: 'Add an AI key to generate the full structured analysis. The source material is shown below.',
   },
 };
 

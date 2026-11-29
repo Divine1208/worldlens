@@ -19,26 +19,26 @@ function mount() {
 beforeEach(() => {
   localStorage.clear();
   clearHttpCache();
-  history.replaceState(null, '', '/#today');
+  history.replaceState(null, '', '/#home');
   window.scrollTo = () => undefined;
   Element.prototype.scrollIntoView = () => undefined;
 });
 
 describe('E2E primary user journey', () => {
-  it('open → hourly briefing → deep dive (auto-read) → term → AI follow-up → frame it → source → archive → opportunities → checklist → knowledge hub', async () => {
-    localStorage.setItem(STORAGE_KEYS.vault, JSON.stringify({ ...DEFAULT_VAULT, gemini: 'test-key' }));
+  it('home → story (auto-read) → term → AI follow-up → my words → source → earlier day → opportunities → checklist → govt job → my tracker', async () => {
+    localStorage.setItem(STORAGE_KEYS.vault, JSON.stringify({ ...DEFAULT_VAULT, gemini: 'test-key', routerOrder: ['gemini', 'groq', 'openrouter'] }));
     installFetchMock();
     const user = userEvent.setup();
     mount();
 
-    // 1. Live hourly IST briefing
-    await user.click(screen.getByRole('button', { name: /Poll Live News Now/i }));
+    // 1. Home: refresh, top story appears with a simple time (no IST/UTC)
+    await user.click(screen.getByRole('button', { name: 'Refresh news' }));
     const headline = await screen.findByRole('button', { name: /^RBI keeps repo rate unchanged/ }, { timeout: 4000 });
-    expect(screen.getByText(/10:00–10:59 AM IST/)).toBeInTheDocument();
-    expect(screen.getAllByText(/No verified stories collected in this hour window/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Live web/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Top story/i)).toBeInTheDocument();
+    expect(screen.queryByText(/\bIST\b/)).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^Good (morning|afternoon|evening)|Up late/ })).toBeInTheDocument();
 
-    // 2. Deep story — auto-marks read
+    // 2. Story — auto-marks read
     await user.click(headline);
     expect(await screen.findByText(/Plain-English TL;DR/i, {}, { timeout: 4000 })).toBeInTheDocument();
     await waitFor(() => {
@@ -46,88 +46,88 @@ describe('E2E primary user journey', () => {
       expect(Object.keys(u.readMap)).toHaveLength(1);
     });
     expect(screen.getByText(/written by Gemini/)).toBeInTheDocument();
-    expect(screen.getByText(/Entrepreneur’s Lens/)).toBeInTheDocument();
 
-    // 3. Interactive term
-    const termBtn = screen.getAllByRole('button', { name: /^repo rate$/i })[0];
-    await user.click(termBtn);
+    // 3. Tap a term
+    await user.click(screen.getAllByRole('button', { name: /^repo rate$/i })[0]);
     const drawer = screen.getByRole('complementary', { name: /Research drawer/i });
     expect(await within(drawer).findByText(/17yo everyday analogy/i)).toBeInTheDocument();
 
-    // 4. Contextual AI follow-up
+    // 4. Ask AI
     await user.click(within(drawer).getByRole('button', { name: /Story AI Research Chat/i }));
     await user.click(within(drawer).getByRole('button', { name: /Who benefits most\?/i }));
     expect(await within(drawer).findByText(/Borrowers and banks benefit most/)).toBeInTheDocument();
-    expect(within(drawer).getByText(/Answered by Gemini/)).toBeInTheDocument();
     await user.click(within(drawer).getByRole('button', { name: /Close drawer/i }));
 
-    // 5. Frame it my way
+    // 5. Write it in my words
     await user.type(screen.getByLabelText('My framing'), 'RBI chilled on rates. EMIs same for now.');
     await user.click(screen.getByRole('button', { name: /Save my framing/i }));
     expect(screen.getByText(/Saved to My Knowledge/)).toBeInTheDocument();
 
-    // 6. Source link verification
-    const src = screen.getByRole('link', { name: /Reserve Bank of India ↗/ });
-    expect(src).toHaveAttribute('href', 'https://www.rbi.org.in/pr/1');
+    // 6. Source link
+    expect(screen.getByRole('link', { name: /Read original/ })).toHaveAttribute('href', 'https://www.rbi.org.in/pr/1');
 
-    // 7. Historical archive (yesterday's story lives here, not in today)
-    await user.click(screen.getByRole('button', { name: /Back to Intelligence Feed/i }));
-    await user.click(await screen.findByRole('button', { name: /Historical Archive/i }));
+    // 7. News → earlier day (archive)
+    await user.click(screen.getAllByRole('button', { name: /^News$/ })[0]);
+    const daySel = await screen.findByLabelText('Pick a day');
+    await user.selectOptions(daySel, (daySel as HTMLSelectElement).options[1].value);
     expect(await screen.findByText(/GST council meeting outcome/)).toBeInTheDocument();
-    expect(screen.getAllByText(/Archive record/i).length).toBeGreaterThan(0);
 
-    // 8. Global opportunity engine — idea-stage + India-eligible
-    await user.click(screen.getByRole('button', { name: /Global Opportunity Engine/ }));
+    // 8. Opportunities — idea-stage + India-eligible
+    await user.click(screen.getAllByRole('button', { name: /^Opportunities$/ })[0]);
+    await user.click(screen.getByRole('button', { name: 'More filters' }));
     await user.selectOptions(screen.getByLabelText('Stage'), 'Idea');
     await user.selectOptions(screen.getByLabelText('Eligibility'), 'india');
     expect(screen.queryByText('D-Prize Global Competition 2026/27')).toBeInTheDocument();
-    expect(screen.queryByText('L’Oréal Brandstorm 2027')).not.toBeInTheDocument(); // India eligibility unclear → filtered
+    expect(screen.queryByText('L’Oréal Brandstorm 2027')).not.toBeInTheDocument();
     const thielCard = screen.getByText('Thiel Fellowship').closest('div.rounded-2xl') as HTMLElement;
-    await user.click(within(thielCard).getByRole('button', { name: /21-Point Sheet/ }));
+    await user.click(within(thielCard).getByRole('button', { name: /Full details/ }));
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByText(/21 · /)).toBeInTheDocument();
-    expect(within(dialog).getByText('$200,000 spread over two years')).toBeInTheDocument();
-
-    // 9. Check off submission items + update stage
     await user.click(within(dialog).getByLabelText(/Online application/));
     await user.selectOptions(within(dialog).getByLabelText('Tracker stage'), 'Drafting Application');
     expect(within(dialog).getByText(/1\/3 Done/)).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'Escape' });
 
-    // 10. Verify in My Knowledge hub
-    await user.click(screen.getByRole('button', { name: /My Knowledge & Tracker/ }));
-    expect(await screen.findByText(/Opportunity Application Tracker/)).toBeInTheDocument();
+    // 9. Govt jobs — official apply link + my status
+    await user.click(screen.getAllByRole('button', { name: /^Govt Jobs$/ })[0]);
+    expect(await screen.findByRole('heading', { name: 'Government Jobs' })).toBeInTheDocument();
+    const exim = screen.getByText('Management Trainee & Manager').closest('div.rounded-2xl') as HTMLElement;
+    expect(within(exim).getByRole('link', { name: /Apply on official site/ })).toHaveAttribute('href', 'https://www.eximbankindia.in/careers');
+    await user.selectOptions(within(exim).getByLabelText(/My status for/), 'Applied');
+
+    // 10. My learning & tracker
+    await user.click(screen.getByRole('button', { name: 'More' }));
+    await user.click(screen.getByRole('menuitem', { name: /My learning & tracker/ }));
+    expect(await screen.findByText(/My opportunity applications/)).toBeInTheDocument();
     const row = screen.getAllByText('Thiel Fellowship').map((n) => n.closest('tr')).find(Boolean)!;
     expect(within(row).getByText('1/3 Done')).toBeInTheDocument();
-    expect((within(row).getByRole('combobox') as HTMLSelectElement).value).toBe('Drafting Application');
     expect(screen.getByText(/RBI chilled on rates/)).toBeInTheDocument();
-    expect(screen.getAllByText(/RBI keeps repo rate unchanged/).length).toBeGreaterThan(0); // read history
-  }, 20000);
+    expect(screen.getByText('Applied')).toBeInTheDocument();
+  }, 25000);
 
   it('read/unread and application checklist state persist across reloads', async () => {
     installFetchMock();
     const user = userEvent.setup();
     const { unmount } = mount();
-    await user.click(screen.getByRole('button', { name: /Poll Live News Now/i }));
-    await screen.findByRole('button', { name: /^Sensex climbs/ }, { timeout: 4000 });
-    const unreadBadges = screen.getAllByRole('button', { name: /● Unread/ });
-    await user.click(unreadBadges[0]);
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 50));
-    });
-    // tick a checklist item on an opportunity
-    await user.click(screen.getByRole('button', { name: /Global Opportunity Engine/ }));
+    await user.click(screen.getByRole('button', { name: 'Refresh news' }));
+    await screen.findByRole('button', { name: /^RBI keeps repo rate unchanged/ }, { timeout: 4000 });
+    await user.click(screen.getAllByRole('button', { name: /^News$/ })[0]);
+    const btn = await screen.findByRole('button', { name: /^Sensex climbs/ });
+    await user.click(btn); // opening marks read
+    await user.click(screen.getAllByRole('button', { name: /^Opportunities$/ })[0]);
     const card = screen.getByText('Emergent Ventures India').closest('div.rounded-2xl') as HTMLElement;
-    await user.click(within(card).getByRole('button', { name: /21-Point Sheet/ }));
+    await user.click(within(card).getByRole('button', { name: /Full details/ }));
     await user.click(within(screen.getByRole('dialog')).getByLabelText(/EV online application/));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 50));
     });
     unmount();
-    history.replaceState(null, '', '/#today');
+    history.replaceState(null, '', '/#news');
     const second = mount();
-    expect(await screen.findAllByRole('button', { name: /✓ Read/ }, { timeout: 4000 })).toHaveLength(1);
-    await user.click(screen.getByRole('button', { name: /My Knowledge & Tracker/ }));
+    expect(await screen.findByText(/Sensex climbs.*/, {}, { timeout: 4000 })).toBeInTheDocument();
+    expect(screen.getByText(/· Read/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'More' }));
+    await user.click(screen.getByRole('menuitem', { name: /My learning & tracker/ }));
     const row = (await screen.findAllByText('Emergent Ventures India')).map((n) => n.closest('tr')).find(Boolean)!;
     expect(within(row).getByText('1/3 Done')).toBeInTheDocument();
     second.unmount();
