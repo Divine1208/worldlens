@@ -44,7 +44,7 @@ interface DevpostHackathon {
 
 export function parseDevpost(data: unknown, now: Date): GlobalOpportunity[] {
   const list = ((data as { hackathons?: DevpostHackathon[] })?.hackathons ?? []).filter((h) => h.open_state !== 'ended' && !h.invite_only);
-  return list.map((h) => {
+  const items = list.map((h) => {
     const { start, end } = parseDevpostRange(h.submission_period_dates ?? '');
     const prizeText = stripHtml(h.prize_amount ?? '');
     const usd = Number((prizeText.match(/\$\s?([\d,]+)/)?.[1] ?? '').replace(/,/g, '')) || undefined;
@@ -90,4 +90,6 @@ export function parseDevpost(data: unknown, now: Date): GlobalOpportunity[] {
       prizeUSD: usd,
     } satisfies GlobalOpportunity;
   });
+  // Ended or undated hackathons are dropped — only ones you can still enter are shown.
+  return items.filter((o) => o.deadlineISO && new Date(o.deadlineISO).getTime() >= now.getTime());
 }

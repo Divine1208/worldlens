@@ -105,7 +105,8 @@ export type OppCategory =
   | 'intl-mega'
   | 'corporate'
   | 'digital-bounties'
-  | 'awards';
+  | 'awards'
+  | 'case';
 
 export type FundingType = 'Grant' | 'Prize' | 'Equity' | 'Debt' | 'Credit' | 'Fellowship' | 'Convertible Grant' | 'Mixed';
 export type OppStatus = 'APPLY_NOW' | 'PREPARE_NOW' | 'WATCH' | 'CLOSED';

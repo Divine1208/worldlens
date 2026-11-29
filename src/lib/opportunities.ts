@@ -13,6 +13,7 @@ export const OPP_CATEGORY_LABEL: Record<OppCategory, string> = {
   corporate: 'Business & Corporate',
   'digital-bounties': 'Digital & Emerging Tech Bounties',
   awards: 'Awards & Recognition',
+  case: 'Case Competitions',
 };
 
 /**

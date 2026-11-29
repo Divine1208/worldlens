@@ -4,6 +4,7 @@ import { parseFeed, stripHtml } from './rss';
 import { validateArticleTimestamp } from '../lib/timestamps';
 import { mergeArticles, type AcceptedArticle } from '../lib/cluster';
 import { parseDevpost } from './devpost';
+import { fetchUnstop } from './unstop';
 
 export interface AdapterContext {
   vault: Vault;
@@ -286,18 +287,29 @@ export async function runIngestion(
   push('info', `Clustered: ${merged.added} new stories, ${merged.updated} sources joined existing stories, ${merged.duplicates} exact duplicates skipped.`);
 
   let liveOpps: GlobalOpportunity[] | undefined;
-  if (!disabled.includes('devpost')) {
-    try {
-      const r = await DEVPOST_ADAPTER.fetch(now);
-      liveOpps = r.items;
-      push('info', `✓ Devpost: ${r.items.length} open hackathons via ${r.route}`);
-      health.push({ adapter: 'devpost', label: DEVPOST_ADAPTER.label, status: 'HEALTHY', fetched: r.items.length, accepted: r.items.length, rejected: 0, route: r.route, checkedAt: now.toISOString() });
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      push('error', `✗ Devpost: ${msg}`);
-      health.push({ adapter: 'devpost', label: DEVPOST_ADAPTER.label, status: 'DEGRADED', fetched: 0, accepted: 0, rejected: 0, error: msg, checkedAt: now.toISOString() });
-    }
-  }
+  const live: GlobalOpportunity[] = [];
+  let liveOk = false;
+  const liveSources: { id: string; label: string; run: () => Promise<{ items: GlobalOpportunity[]; route: string }> }[] = [
+    { id: 'devpost', label: DEVPOST_ADAPTER.label, run: () => DEVPOST_ADAPTER.fetch(now) },
+    { id: 'unstop', label: 'Unstop — competitions, case studies & hackathons', run: () => fetchUnstop(now) },
+  ];
+  await Promise.all(
+    liveSources.map(async (src) => {
+      if (disabled.includes(src.id)) return;
+      try {
+        const r = await src.run();
+        live.push(...r.items);
+        liveOk = true;
+        push('info', `✓ ${src.label}: ${r.items.length} open via ${r.route}`);
+        health.push({ adapter: src.id, label: src.label, status: 'HEALTHY', fetched: r.items.length, accepted: r.items.length, rejected: 0, route: r.route, checkedAt: now.toISOString() });
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        push('error', `✗ ${src.label}: ${msg}`);
+        health.push({ adapter: src.id, label: src.label, status: 'DEGRADED', fetched: 0, accepted: 0, rejected: 0, error: msg, checkedAt: now.toISOString() });
+      }
+    }),
+  );
+  if (liveOk) liveOpps = live;
 
   health.sort((a, b) => a.label.localeCompare(b.label));
   return { stories: merged.stories, health, rejected, log, added: merged.added, updated: merged.updated, liveOpps };

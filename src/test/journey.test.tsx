@@ -94,6 +94,9 @@ describe('E2E primary user journey', () => {
     const exim = screen.getByText('Management Trainee & Manager').closest('div.rounded-2xl') as HTMLElement;
     expect(within(exim).getByRole('link', { name: /Apply on official site/ })).toHaveAttribute('href', 'https://www.eximbankindia.in/careers');
     await user.selectOptions(within(exim).getByLabelText(/My status for/), 'Applied');
+    // full live list of graduate jobs (10th/12th-only and expired rows are filtered out)
+    expect(await screen.findByText('Member (Water Supply)', {}, { timeout: 4000 })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Details & apply/ })).toHaveAttribute('href', 'https://djb.example/notice.pdf');
 
     // 10. My learning & tracker
     await user.click(screen.getByRole('button', { name: 'More' }));

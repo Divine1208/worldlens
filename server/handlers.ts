@@ -17,6 +17,8 @@ const ALLOW = [
   'hn.algolia.com',
   'content.guardianapis.com',
   'newsdata.io',
+  'govtjobguru.in',
+  'unstop.com',
 ];
 
 const hits = new Map<string, { n: number; t: number }>();

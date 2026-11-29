@@ -21,7 +21,7 @@ export function HealthModal() {
   const tz = user.timezone;
   const toggle = (id: string) =>
     setUser((u) => ({ ...u, disabledAdapters: u.disabledAdapters.includes(id) ? u.disabledAdapters.filter((x) => x !== id) : [...u.disabledAdapters, id] }));
-  const all = [...NEWS_ADAPTERS.map((a) => ({ id: a.id, label: a.label, tier: a.tier })), { id: 'devpost', label: 'Devpost — open hackathons', tier: 'Free public API' }];
+  const all = [...NEWS_ADAPTERS.map((a) => ({ id: a.id, label: a.label, tier: a.tier })), { id: 'devpost', label: 'Devpost — open hackathons', tier: 'Free public API' }, { id: 'unstop', label: 'Unstop — competitions, case studies & hackathons', tier: 'Free public listing' }];
   return (
     <Modal open={modal === 'health'} onClose={() => setModal(null)} title="Source Health & News API Research Matrix" wide>
       <div className="mb-3 flex items-center justify-between">

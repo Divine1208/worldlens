@@ -7,7 +7,7 @@ import { Countdown, Inspector, StatusBadge, STAGES, OppCard } from './Opportunit
 import { computeStatus } from '../lib/opportunities';
 import { StoryList } from '../components/StoryCard';
 import { OPEN_JOBS } from '../data/govtJobs';
-import { JobCard } from './Jobs';
+import { JobCard, useLiveJobs } from './Jobs';
 import type { GlobalOpportunity, PipelineStage } from '../types';
 
 export function Knowledge() {
@@ -165,6 +165,7 @@ export function Saved() {
   const ss = stories.filter((s) => user.savedStories.includes(s.id));
   const os = allOpps.filter((o) => user.savedOpps.includes(o.id));
   const js = OPEN_JOBS.filter((j) => user.savedJobs.includes(j.id) || user.jobStatus[j.id]);
+  const live = useLiveJobs().jobs.filter((j) => user.savedJobs.includes(j.id) || user.jobStatus[j.id]);
   return (
     <div className="space-y-4">
       <SectionTitle sub="Everything you starred, in one place.">Saved</SectionTitle>
@@ -173,7 +174,17 @@ export function Saved() {
       {!ss.length && <Empty>No saved stories yet. Tap ☆ on any story.</Empty>}
       <h3 className="font-bold">Govt jobs ({js.length})</h3>
       <div className="grid gap-3 lg:grid-cols-2">{js.map((j) => <JobCard key={j.id} j={j} />)}</div>
-      {!js.length && <Empty>No saved jobs yet. Tap ☆ on a job.</Empty>}
+      {live.length > 0 && (
+        <ul className="divide-y divide-stone-200 rounded-2xl bg-white ring-1 ring-stone-200 dark:divide-stone-800 dark:bg-stone-900 dark:ring-stone-800">
+          {live.map((j) => (
+            <li key={j.id} className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm">
+              <span><b>{j.post}</b> <span className="text-stone-500">· {j.org} · last date {j.lastDateISO.slice(0, 10)}</span></span>
+              <a className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400" href={j.url} target="_blank" rel="noreferrer">Details & apply ↗</a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!js.length && !live.length && <Empty>No saved jobs yet. Tap ☆ on a job.</Empty>}
       <h3 className="font-bold">Opportunities ({os.length})</h3>
       <div className="grid gap-3 lg:grid-cols-2">{os.map((o) => <OppCard key={o.id} o={o} onInspect={() => setInspect(o)} />)}</div>
       {!os.length && <Empty>No tracked opportunities yet.</Empty>}

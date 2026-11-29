@@ -25,7 +25,7 @@ function useNow(ms = 15000) {
 export function usePollProgress() {
   const { log, polling, user } = useApp();
   const total = NEWS_ADAPTERS.filter((a) => !user.disabledAdapters.includes(a.id)).length;
-  const done = log.filter((l) => /^[✓✗]/.test(l.msg) && !l.msg.includes('Devpost')).length;
+  const done = log.filter((l) => /^[✓✗]/.test(l.msg) && !/Devpost|Unstop/.test(l.msg)).length;
   return { polling, done: Math.min(done, total), total };
 }
 

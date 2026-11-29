@@ -157,7 +157,7 @@ export function Opportunities() {
   const tz = user.timezone;
   const [f, setF] = useState<OppFilters>(EMPTY_FILTERS);
   const [inspect, setInspect] = useState<GlobalOpportunity | null>(null);
-  const [quick, setQuick] = useState<'all' | 'free' | 'idea' | 'india' | 'student' | 'soon'>('all');
+  const [quick, setQuick] = useState<'all' | 'case' | 'hack' | 'grants' | 'free' | 'idea' | 'india' | 'student' | 'soon'>('all');
   const [showFilters, setShowFilters] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const [idea, setIdea] = useState('');
@@ -165,7 +165,7 @@ export function Opportunities() {
   const [hunt, setHunt] = useState<{ q: string; leads: WebLead[]; provider: string; busy: boolean; err?: string }>({ q: '', leads: [], provider: '', busy: false });
   const filters = { ...f, q: [f.q, search].filter(Boolean).join(' ') };
   const quickF: Partial<OppFilters> =
-    quick === 'free' ? { nonDilutiveOnly: true } : quick === 'idea' ? { stage: 'Idea' } : quick === 'india' ? { eligibility: 'india' } : quick === 'student' ? { eligibility: 'student' } : quick === 'soon' ? { deadlineWithin: 30 } : {};
+    quick === 'case' ? { category: 'case' } : quick === 'hack' ? { category: 'digital-bounties' } : quick === 'grants' ? { category: 'grants' } : quick === 'free' ? { nonDilutiveOnly: true } : quick === 'idea' ? { stage: 'Idea' } : quick === 'india' ? { eligibility: 'india' } : quick === 'student' ? { eligibility: 'student' } : quick === 'soon' ? { deadlineWithin: 30 } : {};
   const list = useMemo(() => filterOpportunities(allOpps, { ...filters, ...quickF }, now, tz), [allOpps, filters.q, f, quick, now, tz]); // eslint-disable-line react-hooks/exhaustive-deps
   const set = (p: Partial<OppFilters>) => setF((x) => ({ ...x, ...p }));
   const sel = 'rounded-lg border border-stone-300 bg-transparent px-2 py-1.5 text-xs dark:border-stone-700 dark:bg-stone-900';
@@ -184,12 +184,15 @@ export function Opportunities() {
 
   return (
     <div className="space-y-6">
-      <SectionTitle sub="Grants, prizes, fellowships, competitions and hackathons you can apply to. Closed ones are hidden.">Opportunities</SectionTitle>
+      <SectionTitle sub="Case competitions, hackathons, grants and fellowships you can still enter. Anything past its deadline is removed automatically.">Opportunities</SectionTitle>
       <div className="flex flex-wrap items-center gap-2">
         <div className="min-w-0 flex-1">
           <Chips
             items={[
               { v: 'all', label: 'All' },
+              { v: 'case', label: 'Case competitions' },
+              { v: 'hack', label: 'Hackathons' },
+              { v: 'grants', label: 'Grants' },
               { v: 'free', label: 'Free money (no equity)' },
               { v: 'idea', label: 'Just an idea' },
               { v: 'india', label: 'India-eligible' },
