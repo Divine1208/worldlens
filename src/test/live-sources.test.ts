@@ -52,6 +52,33 @@ describe('live govt jobs table', () => {
   });
 });
 
+describe('live govt jobs — list/div layout fallback', () => {
+  const COLS = `<html><body><ul class="jobs">
+<li><span>Organization</span><span>Posts</span><span>Post Name</span><span>Qualification</span><span>Deadline(DD-MM-YY)</span><span>Details</span></li>
+<li><span><a href="/jobs/kea-lecturer/">KEA</a></span><span>778</span><span>Lecturer</span><span>B.Ed, M.Sc</span><span>25-12-26 (25 days left)</span><span><a href="/jobs/kea-lecturer/">Detail</a></span></li>
+<li><span><a href="/jobs/rcf/">RCF</a></span><span>81</span><span>Junior Fireman</span><span>10th Pass, ITI</span><span>19-12-26</span><span><a href="/jobs/rcf/">Detail</a></span></li>
+</ul></body></html>`;
+  const FLAT = `<html><body><ul>
+<li>Organization Posts Post Name Qualification Deadline(DD-MM-YY) Details</li>
+<li><a href="/jobs/gcc-nurse/">Greater Chennai Corporation</a> 130 Staff Nurse GNM / B.Sc. Nursing 07-12-26 (7 days left) <a href="/jobs/gcc-nurse/">Detail</a></li>
+<li><a href="/jobs/old/">Old Board</a> 5 Clerk Graduate 01-11-26 <a href="/jobs/old/">Detail</a></li>
+</ul></body></html>`;
+  const base = 'https://govtjobguru.in/jobs-by-qualification/jobs-for-graduate/';
+  it('reads one-element-per-column list rows', () => {
+    const jobs = parseJobsTable(COLS, base, 'test', NOW);
+    expect(jobs.map((j) => j.org)).toEqual(['KEA']);
+    expect(jobs[0].posts).toBe('778');
+    expect(jobs[0].lastDateISO).toBe('2026-12-25T23:59:00+05:30');
+    expect(jobs[0].url).toBe('https://govtjobguru.in/jobs/kea-lecturer/');
+  });
+  it('reads flat-text list rows and drops expired ones', () => {
+    const jobs = parseJobsTable(FLAT, base, 'test', NOW);
+    expect(jobs.map((j) => j.org)).toEqual(['Greater Chennai Corporation']);
+    expect(jobs[0].posts).toBe('130');
+    expect(jobs[0].group).toBe('Health');
+  });
+});
+
 describe('Unstop competitions & hackathons', () => {
   const sample = {
     data: {

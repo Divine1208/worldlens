@@ -90,17 +90,72 @@ function clean(s: string | null | undefined) {
   return (s ?? '').replace(/\s+/g, ' ').trim();
 }
 
-/** Parse every job row of an aggregator HTML table. Column order is detected from the header row. */
-export function parseJobsTable(html: string, baseUrl: string, source: string, now: Date): LiveJob[] {
-  const doc = new DOMParser().parseFromString(html, 'text/html');
-  const out: LiveJob[] = [];
-  const seen = new Set<string>();
+interface RawRow {
+  cells: string[];
+  href: string;
+}
+
+/** Row groups from real <table>s: each table → its rows of cells. */
+function tableRowGroups(doc: Document): RawRow[][] {
+  const groups: RawRow[][] = [];
   for (const table of Array.from(doc.querySelectorAll('table'))) {
     const rows = Array.from(table.querySelectorAll('tr'));
     if (rows.length < 2) continue;
-    // header detection
-    const head = rows.find((r) => r.querySelector('th')) ?? rows[0];
-    const labels = Array.from(head.querySelectorAll('th,td')).map((c) => clean(c.textContent).toLowerCase());
+    groups.push(
+      rows.map((r) => ({
+        cells: Array.from(r.querySelectorAll('th,td')).map((c) => clean(c.textContent)),
+        href: (r.querySelector('a[href]') as HTMLAnchorElement | null)?.getAttribute('href') ?? '',
+      })),
+    );
+  }
+  return groups;
+}
+
+const DATE_RE = /\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}/;
+
+/**
+ * Fallback for div/list layouts (rows rendered as <li> or <div> with one child element per column).
+ * The header row is the one whose text contains both "organi[sz]ation" and "deadline/last date".
+ */
+function listRowGroups(doc: Document): RawRow[][] {
+  const candidates = Array.from(doc.querySelectorAll('li, [role="row"], .row, .tr, .job-row'));
+  const header = candidates.find((el) => {
+    const t = clean(el.textContent).toLowerCase();
+    return /organi[sz]ation/.test(t) && /deadline|last date/.test(t) && t.length < 200;
+  });
+  const parent = header?.parentElement;
+  const pool = parent ? Array.from(parent.children) : candidates;
+  const rows: RawRow[] = [];
+  for (const el of pool) {
+    const kids = Array.from(el.children).filter((k) => clean(k.textContent));
+    const href = (el.querySelector('a[href]') as HTMLAnchorElement | null)?.getAttribute('href') ?? '';
+    if (kids.length >= 5) {
+      rows.push({ cells: kids.map((k) => clean(k.textContent)), href });
+      continue;
+    }
+    // Flat text row: "<Org link> 130 Staff Nurse GNM / B.Sc. Nursing 07-12-26 (7 days left) Detail"
+    const text = clean(el.textContent);
+    const date = text.match(DATE_RE);
+    const orgText = clean(el.querySelector('a')?.textContent);
+    if (!date || !orgText || !text.startsWith(orgText)) continue;
+    const middle = text.slice(orgText.length, date.index).trim();
+    const pm = middle.match(/^([\d,]+)\s+(.*)$/);
+    const posts = pm ? pm[1] : '';
+    const rest = pm ? pm[2] : middle;
+    rows.push({ cells: [orgText, posts, rest, rest, date[0]], href });
+  }
+  if (!rows.length) return [];
+  const headRow: RawRow = header
+    ? { cells: Array.from(header.children).map((c) => clean(c.textContent)), href: '' }
+    : { cells: [], href: '' };
+  return [[headRow.cells.length >= 5 ? headRow : { cells: ['organization', 'posts', 'post name', 'qualification', 'deadline'], href: '' }, ...rows]];
+}
+
+function parseRowGroups(groups: RawRow[][], baseUrl: string, source: string, now: Date, seen: Set<string>): LiveJob[] {
+  const out: LiveJob[] = [];
+  for (const rows of groups) {
+    const head = rows.find((r) => /organi[sz]ation|deadline|last date/i.test(r.cells.join(' ')) && !DATE_RE.test(r.cells.join(' '))) ?? rows[0];
+    const labels = head.cells.map((l) => l.toLowerCase());
     const idx = (re: RegExp, fallback: number) => {
       const i = labels.findIndex((l) => re.test(l));
       return i >= 0 ? i : fallback;
@@ -112,19 +167,17 @@ export function parseJobsTable(html: string, baseUrl: string, source: string, no
     const iDate = idx(/deadline|last date|closing/, 4);
     for (const r of rows) {
       if (r === head) continue;
-      const cells = Array.from(r.querySelectorAll('td'));
-      if (cells.length < 4) continue;
-      const text = cells.map((c) => clean(c.textContent));
-      const dateCell = text[iDate] ?? text.find((t) => /\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}/.test(t)) ?? '';
+      const text = r.cells;
+      if (text.length < 4) continue;
+      const dateCell = text[iDate] ?? text.find((t) => DATE_RE.test(t)) ?? '';
       const lastDateISO = parseDdMmYy(dateCell);
       if (!lastDateISO) continue;
       if (new Date(lastDateISO).getTime() < now.getTime()) continue; // expired → drop
       const qualification = text[iQual] ?? '';
       if (!isGraduateLevel(qualification)) continue; // 10th/12th/ITI/diploma-only → drop
-      const a = (r.querySelector('a[href]') as HTMLAnchorElement | null)?.getAttribute('href') ?? '';
       let url = '';
       try {
-        url = a ? new URL(a, baseUrl).toString() : baseUrl;
+        url = r.href ? new URL(r.href, baseUrl).toString() : baseUrl;
       } catch {
         url = baseUrl;
       }
@@ -148,6 +201,18 @@ export function parseJobsTable(html: string, baseUrl: string, source: string, no
     }
   }
   return out;
+}
+
+/**
+ * Parse every job row of an aggregator page. Real HTML tables are read first (column order from the header row);
+ * if the page has no usable table, a list/div layout with the same columns is tried.
+ */
+export function parseJobsTable(html: string, baseUrl: string, source: string, now: Date): LiveJob[] {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const seen = new Set<string>();
+  const fromTables = parseRowGroups(tableRowGroups(doc), baseUrl, source, now, seen);
+  if (fromTables.length) return fromTables;
+  return parseRowGroups(listRowGroups(doc), baseUrl, source, now, seen);
 }
 
 export async function fetchLiveJobs(now: Date = new Date()): Promise<{ jobs: LiveJob[]; route: string; errors: string[] }> {
