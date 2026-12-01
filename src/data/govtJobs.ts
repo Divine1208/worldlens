@@ -1,5 +1,6 @@
 /**
- * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026.
+ * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026,
+ * entries marked CHECKED_DEC1 added on 1 Dec 2026.
  * Details were cross-checked across job-news sites (named in `sources`) because most official
  * recruitment pages are PDFs that could not be opened from our build machine. Every card therefore
  * says "Confirm on the official site" and links the official apply page. Nothing is invented:
@@ -29,6 +30,7 @@ export interface GovtJob {
 
 const CHECKED = '2026-11-29';
 const CHECKED_TODAY = '2026-11-30';
+const CHECKED_DEC1 = '2026-12-01';
 
 export const OPEN_JOBS: GovtJob[] = [
   {
@@ -242,6 +244,72 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED,
   },
   {
+    id: 'psb-so-171-2026',
+    title: 'Specialist Officers — Manager, Senior Manager, Chief Manager (171 posts)',
+    org: 'Punjab & Sind Bank',
+    group: 'Banking',
+    posts: '171 (155 Manager incl. 46 IT, 40 Forex, 30 Credit; 10 Senior Manager; 6 Chief Manager)',
+    qualification: 'Depends on the post. Manager – Credit and Forex, Senior Manager – Forex and Chief Manager – Risk accept a degree in any subject (60%, 55% for reserved categories), but Forex also needs the IIBF forex certificate and Risk needs FRM/PRM. IT, Agriculture, CA, CS posts need that specific degree. Every post needs 3–8 years’ work experience',
+    anyGraduate: true,
+    age: 'Manager 25–35 · Senior Manager 26–38 · Chief Manager 30–45 (as on 1 Dec 2026)',
+    lastDateISO: '2026-12-15T23:59:00+05:30',
+    lastDateNote: 'Applications opened 1 Dec. Closing time not stated in the summaries we checked — apply early. Experienced candidates only; freshers not eligible.',
+    fee: '₹850 (₹100 for SC/ST/PwBD)',
+    location: 'All India',
+    applyUrl: 'https://punjabandsind.bank.in',
+    infoUrl: 'https://punjabandsind.bank.in/system/uploads/recruitment/7932_2026113023010497554.pdf',
+    whatYouDo: 'Specialist officer jobs at a public sector bank — lending, foreign exchange, IT, risk, treasury and more.',
+    sources: [
+      { label: 'FreeJobAlert summary (post-wise numbers, qualifications)', url: 'https://www.freejobalert.com/articles/psb-recruitment-2026-manager-senior-manager-3086094' },
+      { label: 'BankersAdda summary (dates, fee, age)', url: 'https://www.bankersadda.com/punjab-sind-bank-so-recruitment-2026/' },
+    ],
+    checked: CHECKED_DEC1,
+  },
+  {
+    id: 'itpo-46-2026',
+    title: 'Junior Assistant, Junior Stenographer, Assistant (Accounts) & Senior Assistant',
+    org: 'India Trade Promotion Organisation (ITPO) — F.No.4-ITPO(3)/E-I/2026',
+    group: 'PSU',
+    posts: '46 (19 Junior Assistant, 5 Junior Stenographer, 10 Assistant (Accounts), 12 Senior Assistant)',
+    qualification: 'Junior Assistant and Junior Stenographer: a bachelor’s degree (no subject named) plus typing/shorthand. Assistant (Accounts): B.Com. Senior Assistant: civil/electrical/architecture degree or diploma. Note: selection is by your marks in SSC CGL-2024, SSC JE-2024 or SSC Stenographer-2024 (GATE for architecture) — you must have taken that exam',
+    anyGraduate: true,
+    age: 'Up to 27 (Junior Assistant, Junior Stenographer) or 28 (other posts); summaries differ on the cut-off date',
+    lastDateISO: '2026-12-16T23:59:00+05:30',
+    lastDateNote: 'Extended from 13 Nov to 16 Dec by an ITPO notice dated 30 Nov. Closing time not stated — apply early. Junior Assistant also needs 2 years’ experience.',
+    fee: '₹1,000 (Nil for SC/ST/PwBD/ex-servicemen)',
+    location: 'New Delhi (can be posted anywhere in India)',
+    applyUrl: 'https://jobapply.in/itpo2026/',
+    infoUrl: 'https://www.itpo.gov.in',
+    whatYouDo: 'Office, accounts and engineering-support jobs at the government trade-fair company that runs Bharat Mandapam.',
+    sources: [
+      { label: 'FreeJobAlert summary (extended date)', url: 'https://www.freejobalert.com/articles/itpo-recruitment-2026-apply-online-for-46-junior-steno-assistant-and-more-posts-3074441' },
+      { label: 'GovtJobGuru summary (posts, qualifications)', url: 'https://govtjobguru.in/jobs/itpo-recruitment-2026/' },
+    ],
+    checked: CHECKED_DEC1,
+  },
+  {
+    id: 'asrb-t3-t4-1393-2026',
+    title: 'Technical Assistant (T-3) & Senior Technical Assistant (T-4) — 1,393 posts',
+    org: 'Agricultural Scientists Recruitment Board (ICAR) — Centralized Combined Examination 2026',
+    group: 'Central Govt',
+    posts: '1,393 (1,254 Technical Assistant at ICAR institutes + 139 Senior Technical Assistant at Krishi Vigyan Kendras)',
+    qualification: 'Bachelor’s degree in the subject of the post — agriculture & allied, home/community science, B.V.Sc, B.F.Sc, library science, computer science/IT, or engineering (some workshop posts also accept a 3-year diploma). Not any degree',
+    anyGraduate: false,
+    age: '21–30 (as on 17 Dec 2026); 5 years’ relaxation SC/ST, 3 OBC, 10 PwBD',
+    lastDateISO: '2026-12-17T23:59:00+05:30',
+    lastDateNote: 'Correction window 18–20 Dec. Preliminary computer test tentatively in February 2027.',
+    fee: 'UR ₹300 for one post, ₹600 for both · EWS/OBC ₹150/₹300 · Nil for SC/ST/PwBD/women/ex-servicemen',
+    location: 'ICAR institutes & KVKs across India',
+    applyUrl: 'https://apps.cbexams.com/AsrbT3T4jkljReg2026/Default.aspx',
+    infoUrl: 'https://www.asrb.org.in',
+    whatYouDo: 'Permanent field, lab, workshop, library and IT technician jobs in India’s national farm-research network.',
+    sources: [
+      { label: 'SarkariJobs summary (posts, fee, age, apply link)', url: 'https://www.sarkarijobs.com/asrb-recruitment-2026-announced-for-1393-technical-assistant-and-senior-technical-assistant-posts-apply-by-17-december/' },
+      { label: 'CareerIndia summary (posts, dates)', url: 'https://www.careerindia.com/tips/icar-asrb-technical-assistant-recruitment-2026-1393-vacancies-eligibility-dates-011-68603.html' },
+    ],
+    checked: CHECKED_DEC1,
+  },
+  {
     id: 'cdb-35-posts-2026',
     title: 'Officers, Field Officer, Clerk & more (35 posts)',
     org: 'Coconut Development Board (Ministry of Agriculture)',
@@ -262,6 +330,28 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED,
   },
   {
+    id: 'rbi-grade-a-2026',
+    title: 'Officer in Grade A (General) — 40 posts',
+    org: 'Reserve Bank of India (RBI Services Board, Advt. RBISB/BA/03/2026-27)',
+    group: 'Banking',
+    posts: '40',
+    qualification: 'See notification — the detailed advertisement with eligibility comes out on 4 Dec 2026',
+    anyGraduate: false,
+    age: 'See notification',
+    lastDateISO: '2026-12-24T18:00:00+05:30',
+    lastDateNote: 'Online form opens 4 Dec and closes 24 Dec, 6 pm. Online exam on 18 Jan 2027 (may change), then interview.',
+    fee: 'See notification',
+    location: 'RBI offices (see notification)',
+    applyUrl: 'https://opportunities.rbi.org.in',
+    infoUrl: 'https://www.rbi.org.in',
+    whatYouDo: 'Entry-level officer at India’s central bank — regulation, supervision, currency and policy work.',
+    sources: [
+      { label: 'FreeJobAlert summary of the short notice', url: 'https://www.freejobalert.com/articles/rbi-grade-a-recruitment-notification-2026-3086126' },
+      { label: 'BankersAdda summary (dates, exam date)', url: 'https://www.bankersadda.com/rbi-grade-a-notification-2026/' },
+    ],
+    checked: CHECKED_DEC1,
+  },
+  {
     id: 'kea-pu-lecturer-2026',
     title: 'Pre-University (PU) College Lecturer',
     org: 'Karnataka Examinations Authority for the Dept. of Pre-University Education',
@@ -278,6 +368,27 @@ export const OPEN_JOBS: GovtJob[] = [
     whatYouDo: 'Permanent teaching job in Karnataka government PU colleges (classes 11–12).',
     sources: [{ label: 'GovtJobGuru summary', url: 'https://govtjobguru.in/jobs/kea-lecturer-recruitment-2026/' }],
     checked: CHECKED_TODAY,
+  },
+  {
+    id: 'nhpc-trainee-engineer-2026-dec',
+    title: 'Trainee Engineer & Trainee Officer (through GATE)',
+    org: 'NHPC Ltd (Advt. NH/Talent Acquisition/07/2026 and 09/2026)',
+    group: 'PSU',
+    posts: '250 (Civil 64, Electrical 88, Mechanical 53 + 45 in E&C, Environment, IT, Geology, Geophysics)',
+    qualification: 'Full-time engineering degree in the branch (M.Sc/M.Tech for Geology/Geophysics/Environment) + valid GATE score (2025 or 2026 for Civil/Electrical/Mechanical)',
+    anyGraduate: false,
+    age: 'Up to 30 (as on 26 Dec 2026); usual relaxation for reserved categories',
+    lastDateISO: '2026-12-26T17:00:00+05:30',
+    lastDateNote: 'No written exam — GATE score 75%, group discussion 5%, interview 20%. Service bond applies.',
+    fee: '₹708 (Nil for SC/ST/PwBD/ex-servicemen/women)',
+    location: 'NHPC projects across India',
+    applyUrl: 'https://www.nhpcindia.com',
+    whatYouDo: 'Entry-level engineer (E2 grade, ₹50,000–1,60,000) at the central hydropower PSU.',
+    sources: [
+      { label: 'Adda247 summary (posts, dates, fee)', url: 'https://www.adda247.com/engineering-jobs/nhpc-trainee-engineer-recruitment-2026/' },
+      { label: 'FreeJobAlert listing (205 posts, last date 26 Dec)', url: 'https://www.freejobalert.com/latest-notifications/' },
+    ],
+    checked: CHECKED_DEC1,
   },
 ];
 
