@@ -1,6 +1,6 @@
 /**
  * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026,
- * entries marked CHECKED_DEC1 added on 1 Dec 2026.
+ * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026.
  * Details were cross-checked across job-news sites (named in `sources`) because most official
  * recruitment pages are PDFs that could not be opened from our build machine. Every card therefore
  * says "Confirm on the official site" and links the official apply page. Nothing is invented:
@@ -31,6 +31,7 @@ export interface GovtJob {
 const CHECKED = '2026-11-29';
 const CHECKED_TODAY = '2026-11-30';
 const CHECKED_DEC1 = '2026-12-01';
+const CHECKED_DEC2 = '2026-12-02';
 
 export const OPEN_JOBS: GovtJob[] = [
   {
@@ -244,6 +245,27 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED,
   },
   {
+    id: 'wbsetcl-rec-2026-04',
+    title: 'Office Executive, Junior Engineer, Special Technical Assistant, Linesman & Junior Surveyor (202 posts)',
+    org: 'West Bengal State Electricity Transmission Company Ltd (WBSETCL) — Notification REC/2026/04',
+    group: 'PSU',
+    posts: '202 (20 Office Executive, 100 Junior Engineer (Electrical), 40 Special Technical Assistant, 40 Linesman, 2 Junior Surveyor)',
+    qualification: 'Office Executive: graduate in any subject with at least 50% marks plus the prescribed computer qualification (BBA/BCA/B.Sc Hons routes also listed). JE, Technical Assistant and Surveyor need a 3-year engineering diploma; Linesman needs 10th + ITI',
+    anyGraduate: true,
+    age: '18–37 (as on 1 Jan 2026); 5 years’ relaxation SC/ST, 3 OBC',
+    lastDateISO: '2026-12-15T23:55:00+05:30',
+    lastDateNote: 'One summary’s introduction says 17 Dec, but its own dates table and other sites say 15 Dec, 11:55 pm — apply by the 15th. Only the 20 Office Executive posts are for graduates.',
+    fee: 'Nil for all categories',
+    location: 'West Bengal',
+    applyUrl: 'https://www.wbsetcl.in/',
+    whatYouDo: 'Office and engineering jobs at West Bengal’s state power transmission company.',
+    sources: [
+      { label: 'Adda247 summary (posts, Office Executive qualification, dates)', url: 'https://www.adda247.com/engineering-jobs/wbsetcl-je-recruitment-out/' },
+      { label: 'Juunl summary (notification no., age, fee)', url: 'https://www.juunl.co.in/wbsetcl-recruitment-2026/' },
+    ],
+    checked: CHECKED_DEC2,
+  },
+  {
     id: 'psb-so-171-2026',
     title: 'Specialist Officers — Manager, Senior Manager, Chief Manager (171 posts)',
     org: 'Punjab & Sind Bank',
@@ -264,6 +286,27 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'BankersAdda summary (dates, fee, age)', url: 'https://www.bankersadda.com/punjab-sind-bank-so-recruitment-2026/' },
     ],
     checked: CHECKED_DEC1,
+  },
+  {
+    id: 'ap-police-si-2026',
+    title: 'Sub-Inspector of Police — Civil, Armed Reserve & SPF (378 posts)',
+    org: 'Andhra Pradesh State Level Police Recruitment Board (SLPRB)',
+    group: 'State',
+    posts: '378 (253 Civil SI, 116 Reserve SI (AR), 9 SI in SPF) — part of a 2,197-post drive that also has constable, fireman and warder posts for 12th pass',
+    qualification: 'Bachelor’s degree in any subject from a recognised university (SC/ST candidates studying for a degree may apply with Intermediate, per the FAQ). Physical tests apply',
+    anyGraduate: true,
+    age: '21–27 (as on 1 Jul 2026); up to 5 years’ relaxation SC/ST/BC/EWS',
+    lastDateISO: '2026-12-16T17:00:00+05:30',
+    lastDateNote: 'Online form opened 27 Nov, 5 pm and closes 16 Dec, 5 pm. SI Communications/PTO and some other posts get separate dates later.',
+    fee: '₹600 (₹300 for AP-local SC/ST)',
+    location: 'Andhra Pradesh',
+    applyUrl: 'https://slprb.ap.gov.in/',
+    whatYouDo: 'Permanent police officer job in Andhra Pradesh — station duty, investigation, armed reserve and special protection.',
+    sources: [
+      { label: 'Adda247 summary (SI posts, dates, fee)', url: 'https://www.adda247.com/exams/andhra-pradesh/ap-police-si-notification-2026/' },
+      { label: 'FreeJobAlert summary (all posts, age, schedule note of 26 Nov)', url: 'https://www.freejobalert.com/articles/slprb-ap-police-recruitment-2026-apply-online-for-2050-constbale-si-driver-and-more-posts-3067847' },
+    ],
+    checked: CHECKED_DEC2,
   },
   {
     id: 'itpo-46-2026',
@@ -310,6 +353,27 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC1,
   },
   {
+    id: 'sbi-rajbhasha-adhikari-2026',
+    title: 'Rajbhasha Adhikari (Official Language Officer) — 21 posts',
+    org: 'State Bank of India',
+    group: 'Banking',
+    posts: '21',
+    qualification: 'Master’s degree (both listings show “Master’s degree”) — check the advertisement for the subjects needed (Hindi/English)',
+    anyGraduate: false,
+    age: 'See notification',
+    lastDateISO: '2026-12-20T23:59:00+05:30',
+    lastDateNote: 'Closing time not stated in the listings we checked — apply early on SBI’s current-openings page.',
+    fee: 'See notification',
+    location: 'All India',
+    applyUrl: 'https://sbi.bank.in/web/careers/current-openings',
+    whatYouDo: 'Officer who handles Hindi translation and official-language work at India’s largest bank.',
+    sources: [
+      { label: 'GovtJobGuru bank-jobs table (21 posts, master’s, 20-12-26)', url: 'https://govtjobguru.in/government-jobs-openings/' },
+      { label: 'FreeJobAlert listing (21 posts, last date 20-12-2026)', url: 'https://www.freejobalert.com/latest-notifications/' },
+    ],
+    checked: CHECKED_DEC2,
+  },
+  {
     id: 'cdb-35-posts-2026',
     title: 'Officers, Field Officer, Clerk & more (35 posts)',
     org: 'Coconut Development Board (Ministry of Agriculture)',
@@ -328,6 +392,28 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'BankersAdda summary', url: 'https://www.bankersadda.com/cdb-recruitment-2026-notification-out/' },
     ],
     checked: CHECKED,
+  },
+  {
+    id: 'uppsc-civil-judge-2026',
+    title: 'Civil Judge (Junior Division) — U.P. Judicial Service (PCS-J) 2026',
+    org: 'Uttar Pradesh Public Service Commission (Advt. A-6/E-1/2026)',
+    group: 'State',
+    posts: '365 (UR 148, SC 76, ST 7, OBC 98, EWS 36)',
+    qualification: 'LLB + enrolled as an advocate with at least 1 year of practice (a transitional rule counts time since passing LLB up to 21 Aug 2026) — not any degree',
+    anyGraduate: false,
+    age: '22–35 (as on 1 Jul 2027 — born 2 Jul 1992 to 1 Jul 2005); relaxation for reserved categories',
+    lastDateISO: '2026-12-21T23:59:00+05:30',
+    lastDateNote: 'Last date to apply and pay the fee. Corrections until 28 Dec. You need a UPPSC OTR number first.',
+    fee: '₹125 UR/OBC/EWS · ₹65 SC/ST/ex-servicemen · ₹25 PwD',
+    location: 'Uttar Pradesh',
+    applyUrl: 'https://uppsc.up.nic.in/CandidatePages/Notifications.aspx',
+    infoUrl: 'https://uppsc.up.nic.in',
+    whatYouDo: 'Permanent judge job in Uttar Pradesh’s district courts.',
+    sources: [
+      { label: 'Adda247 summary (advt no., posts, dates, fee)', url: 'https://www.adda247.com/exams/up/uppsc-pcs-recruitment-2026/' },
+      { label: 'PW summary (posts, dates, practice rule)', url: 'https://www.pw.live/judiciary/exams/up-pcs-j-notification' },
+    ],
+    checked: CHECKED_DEC2,
   },
   {
     id: 'rbi-grade-a-2026',
@@ -390,6 +476,48 @@ export const OPEN_JOBS: GovtJob[] = [
     ],
     checked: CHECKED_DEC1,
   },
+  {
+    id: 'kerala-hc-assistant-2026',
+    title: 'Assistant — High Court of Kerala (Recruitment No. 16/2026)',
+    org: 'High Court of Kerala',
+    group: 'State',
+    posts: '59 (anticipated vacancies)',
+    qualification: 'Bachelor’s degree — FreeJobAlert lists it as “Graduate”. The previous round also accepted a master’s or law degree and needed 50% marks; check the 2026 notification for the exact rule',
+    anyGraduate: true,
+    age: 'See notification',
+    lastDateISO: '2026-12-26T23:59:00+05:30',
+    lastDateNote: 'Online applications open 4 Dec. 26 Dec is the last date for online fee payment; offline fee payment (bank challan) runs 30 Dec – 6 Jan 2027.',
+    fee: 'See notification',
+    location: 'Kochi (Kerala High Court)',
+    applyUrl: 'https://hckrecruitment.keralacourts.in/hckrecruitment/',
+    whatYouDo: 'Permanent office job at the Kerala High Court — case files, court records and administration.',
+    sources: [
+      { label: 'FreeJobAlert listing (59 posts, graduate, last date 26-12-2026)', url: 'https://www.freejobalert.com/articles/kerala-high-court-assistant-recruitment-2026-3085938' },
+      { label: 'CompetitiveCracker news (Recruitment No. 16/2026, dates)', url: 'https://competitivecracker.com/news/kerala-high-court-assistant-notification-2026-out' },
+    ],
+    checked: CHECKED_DEC2,
+  },
+  {
+    id: 'uksssc-graduate-level-2026',
+    title: 'Graduate-level Group C posts — Patwari, Gram Panchayat Development Officer, Supervisor, Office Assistant & more (293 posts)',
+    org: 'Uttarakhand Subordinate Service Selection Commission (Advt. 87/2026)',
+    group: 'State',
+    posts: '293 (91 Gram Panchayat Development Officer, 76 Supervisor (women only), 60 Patwari, 30 Office Assistant III at UJVNL/PTCUL, 18 Asst. Social Welfare Officer, and others)',
+    qualification: 'Bachelor’s degree for every post. Patwari needs just a degree (+ physical standards); others add a computer certificate (CCC), typing speed, or particular subjects (Supervisor: sociology, social work, home science, psychology etc.)',
+    anyGraduate: true,
+    age: '21–42 for most posts (Patwari 21–28, Lekhpal 21–35), as on 1 Jul 2026',
+    lastDateISO: '2027-01-10T23:59:00+05:30',
+    lastDateNote: 'Online form opens 11 Dec 2026 and closes 10 Jan 2027 (closing time not stated). Corrections 13–15 Jan. Written exam tentatively 23 May 2027.',
+    fee: '₹300 General/UK OBC · ₹150 UK SC/ST/EWS/PwD · Nil for orphans',
+    location: 'Uttarakhand',
+    applyUrl: 'https://sssc.uk.gov.in',
+    whatYouDo: 'Permanent state government jobs — village revenue officer (Patwari), panchayat development, welfare and office posts.',
+    sources: [
+      { label: 'FreeJobAlert summary (posts, age, fee, dates)', url: 'https://www.freejobalert.com/articles/uksssc-graduate-level-recruitment-2026-3086414' },
+      { label: 'Adda247 summary (post-wise split, qualifications, exam date)', url: 'https://www.adda247.com/exams/uttarakhand/uksssc-graduate-level-recruitment-2026/' },
+    ],
+    checked: CHECKED_DEC2,
+  },
 ];
 
 /** Big yearly exams whose 2026 window has closed — shown as "next round" so nobody misses the next one. */
@@ -397,7 +525,7 @@ export const NEXT_ROUND: { id: string; title: string; org: string; closed: strin
   { id: 'ssc-cgl', title: 'Combined Graduate Level (CGL)', org: 'Staff Selection Commission', closed: '22 Jun 2026', note: 'Any graduate · 12,256 posts last time. Next notification not announced yet.', url: 'https://ssc.gov.in', source: 'https://business-standard.com/education/news/ssc-cgl-2026-notification-released-for-12-256-vacancies-applications-begin-nc-126052200772_1.html' },
   { id: 'sbi-po', title: 'Probationary Officer (PO)', org: 'State Bank of India', closed: '8 Jul 2026', note: 'Any graduate, 21–30 · 1,500 posts last time.', url: 'https://sbi.bank.in/web/careers', source: 'https://www.businesstoday.in/education/exams/story/sbi-po-2026-notification-out-1500-vacancies-open-check-eligibility-criteria-exam-date-how-to-apply-and-more-538035-2026-06-19' },
   { id: 'ibps-po', title: 'Probationary Officer / Management Trainee', org: 'IBPS (public sector banks)', closed: '21 Jul 2026', note: 'Any graduate · usually notified mid-year.', url: 'https://www.ibps.in', source: 'https://centralstatejobs.in/hi/jobs/ibps-pomt-recruitment-2026-6715-vacancies' },
-  { id: 'rrb-ntpc-grad', title: 'NTPC Graduate posts (CEN 06/2026)', org: 'Railway Recruitment Boards', closed: '6 Nov 2026', note: '3,548 posts · exam expected in the 4th week of Dec 2026.', url: 'https://www.rrbapply.gov.in', source: 'https://testbook.com/news/rrb-ntpc-graduate-level-recruitment-2026-out/' },
+  { id: 'rrb-ntpc-grad', title: 'NTPC Graduate posts (CEN 06/2026)', org: 'Railway Recruitment Boards', closed: '6 Nov 2026', note: '3,548 posts · CBT-1 tentatively 23–31 Dec 2026 (city slip ~10 days, admit card ~4 days before your date).', url: 'https://www.rrbapply.gov.in', source: 'https://www.freejobalert.com/articles/rrb-ntpc-graduate-level-exam-date-2026-3086564' },
 ];
 
 export const JOB_PORTALS: { name: string; url: string; what: string }[] = [
