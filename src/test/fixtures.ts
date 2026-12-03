@@ -61,7 +61,7 @@ export function installFetchMock(opts: { failGdelt?: boolean } = {}) {
     if (url.includes('unstop.com')) return ok(JSON.stringify({ data: { data: [] } }), 'application/json');
     if (url.includes('govtjobguru.in'))
       return ok(
-        `<table><tr><th>Organization</th><th>Posts</th><th>Post Name</th><th>Qualification</th><th>Deadline</th><th>Detail</th></tr><tr><td>Delhi Jal Board</td><td>2</td><td>Member (Water Supply)</td><td>B.Tech / B.E</td><td>02-12-26</td><td><a href="https://djb.example/notice.pdf">Detail</a></td></tr></table>`,
+        `<table><tr><th>Organization</th><th>Posts</th><th>Post Name</th><th>Qualification</th><th>Deadline</th><th>Detail</th></tr><tr><td>Delhi Jal Board</td><td>2</td><td>Member (Water Supply)</td><td>B.Tech / B.E</td><td>31-12-30</td><td><a href="https://djb.example/notice.pdf">Detail</a></td></tr></table>`,
         'text/html',
       );
     // everything else (PIB, SEBI, The Hindu) is "down" to exercise degraded handling

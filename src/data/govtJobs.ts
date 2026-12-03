@@ -1,6 +1,6 @@
 /**
  * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026,
- * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026.
+ * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026.
  * Details were cross-checked across job-news sites (named in `sources`) because most official
  * recruitment pages are PDFs that could not be opened from our build machine. Every card therefore
  * says "Confirm on the official site" and links the official apply page. Nothing is invented:
@@ -32,25 +32,9 @@ const CHECKED = '2026-11-29';
 const CHECKED_TODAY = '2026-11-30';
 const CHECKED_DEC1 = '2026-12-01';
 const CHECKED_DEC2 = '2026-12-02';
+const CHECKED_DEC3 = '2026-12-03';
 
 export const OPEN_JOBS: GovtJob[] = [
-  {
-    id: 'gbpnihe-field-assistant-2026',
-    title: 'Field Assistant (project post)',
-    org: 'G.B. Pant National Institute of Himalayan Environment',
-    group: 'Central Govt',
-    posts: '1',
-    qualification: 'Graduate in any subject',
-    anyGraduate: true,
-    age: 'Up to 50',
-    lastDateISO: '2026-12-02T23:59:00+05:30',
-    lastDateNote: 'Walk-in interview on 4 Dec, 10 am at Kosi-Katarmal, Almora. Temporary, project-based post · ₹18,000/month.',
-    location: 'Almora, Uttarakhand',
-    applyUrl: 'https://gbpihed.gov.in/vacancy.php',
-    whatYouDo: 'Help with field data collection in the Himalayas. Computer skills and soil/water/air monitoring experience are a plus, not a must.',
-    sources: [{ label: 'FreeJobAlert summary of the notice', url: 'https://www.freejobalert.com/articles/gbpnihe-field-assistant-recruitment-2026-3085373' }],
-    checked: CHECKED,
-  },
   {
     id: 'cspc-1501-ae-je-deo-2026',
     title: 'Assistant Engineer, Junior Engineer, Data Entry Operator & more (1,501 posts)',
@@ -416,6 +400,29 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC2,
   },
   {
+    id: 'upsc-cds-1-2027',
+    title: 'Combined Defence Services (CDS) I 2027 — Army, Navy & Air Force officer entry (451 posts)',
+    org: 'UPSC (for IMA Dehradun, INA Ezhimala, AFA Hyderabad, OTA Chennai)',
+    group: 'UPSC',
+    posts: '451 (IMA 100, INA 26, AFA 32, OTA men 275, OTA women 18) — tentative',
+    qualification: 'IMA and OTA: graduate in any subject. Navy: engineering degree (or B.Sc with Physics + Physics/Maths in 12th, per one summary). Air Force: degree with Physics and Maths in 12th, or engineering degree',
+    anyGraduate: true,
+    age: 'Unmarried. IMA/INA 19–24 (born 1 Jan 2004 – 1 Jan 2009) · AFA 20–24 · OTA 19–25 (born 1 Jan 2003 – 1 Jan 2009)',
+    lastDateISO: '2026-12-22T18:00:00+05:30',
+    lastDateNote: 'Notified 2 Dec 2026. Apply on UPSC’s online portal before 6 pm. Written exam 11 Apr 2027. Final-year students can usually apply too — check the notification.',
+    fee: '₹200 (free for women and SC/ST)',
+    location: 'All India (training at the academies)',
+    applyUrl: 'https://upsconline.nic.in',
+    infoUrl: 'https://www.upsc.gov.in',
+    whatYouDo: 'Train at a defence academy and become a commissioned officer in the Army, Navy or Air Force (OTA = Short Service Commission).',
+    sources: [
+      { label: 'FreeJobAlert summary (posts, age, fee, dates)', url: 'https://www.freejobalert.com/articles/upsc-cds-1-2027-notification-3086932' },
+      { label: 'ResultBharat summary (academy-wise posts, 6 pm closing)', url: 'https://resultbharat.com/UPSC-CDS-I-2027.html' },
+      { label: 'PW news (2 Dec start, 22 Dec close, exam 11 Apr)', url: 'https://www.pw.live/news/upsc-cds-1-2027-notification-date-application-form-exam-date' },
+    ],
+    checked: CHECKED_DEC3,
+  },
+  {
     id: 'rbi-grade-a-2026',
     title: 'Officer in Grade A (General) — 40 posts',
     org: 'Reserve Bank of India (RBI Services Board, Advt. RBISB/BA/03/2026-27)',
@@ -498,6 +505,49 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC2,
   },
   {
+    id: 'bpsc-aedo-935-2026',
+    title: 'Assistant Education Development Officer (AEDO) — 935 posts',
+    org: 'Bihar Public Service Commission (Advt. 16/2026)',
+    group: 'State',
+    posts: '935 (319 reserved for women)',
+    qualification: 'Graduate in any subject from a recognised university',
+    anyGraduate: true,
+    age: 'At least 21 · upper limit 37 (UR men), 40 (UR women, BC/EBC), 42 (SC/ST). Summaries differ on the reference date (1 Aug 2025 vs 2026) — check the notice',
+    lastDateISO: '2026-12-31T23:59:00+05:30',
+    lastDateNote: 'Online form 1–31 Dec 2026; fee must be paid by 30 Dec. Closing time not stated in the summaries we checked. The earlier AEDO advertisement was cancelled and replaced by this one.',
+    fee: '₹100 for everyone (+₹200 biometric fee if you do not give Aadhaar)',
+    location: 'Bihar',
+    applyUrl: 'https://bpsconline.bihar.gov.in',
+    infoUrl: 'https://bpsc.bihar.gov.in',
+    whatYouDo: 'Permanent Bihar education department officer — supervise and support government schools at block level.',
+    sources: [
+      { label: 'Adda247 summary (advt no., posts, age, fee, dates)', url: 'https://www.adda247.com/exams/bihar/bpsc-aedo-recruitment-2026/' },
+      { label: 'Ummid news (registration 1–31 Dec, old advt cancelled)', url: 'https://ummid.com/news/2026/11/26/bpsc-aedo-recruitment-2026-notification-out-registration-starts-dec-01.html' },
+    ],
+    checked: CHECKED_DEC3,
+  },
+  {
+    id: 'uksssc-si-200-2026',
+    title: 'Sub-Inspector (Civil & Intelligence), Platoon Commander, Fire Second Officer — 200 posts',
+    org: 'Uttarakhand Subordinate Service Selection Commission (Advt. 85/2026)',
+    group: 'State',
+    posts: '200 (SI Civil Police 93, SI Intelligence 19, Platoon Commander 81, Fire Station Second Officer 5, Excise Sub-Inspector 2)',
+    qualification: 'Bachelor’s degree in any subject for SI and Platoon Commander; B.Sc for Fire Second Officer (per FreeJobAlert); Excise SI needs only 12th. Physical standards and a physical test apply',
+    anyGraduate: true,
+    age: '21–35 (Excise SI 21–42), as on 1 Jul 2026',
+    lastDateISO: '2026-12-31T23:59:00+05:30',
+    lastDateNote: 'Online form 1–31 Dec 2026 (closing time not stated). Corrections 4–6 Jan 2027. Written exam tentatively 18 Apr 2027.',
+    fee: '₹300 General/UK OBC · ₹150 UK SC/ST/EWS · Nil for orphans',
+    location: 'Uttarakhand',
+    applyUrl: 'https://sssc.uk.gov.in',
+    whatYouDo: 'Permanent police officer jobs (Level 7, ₹44,900–1,42,400) in Uttarakhand Police, PAC/IRB and Fire Service.',
+    sources: [
+      { label: 'Adda247 summary (posts, pay, physical standards, dates)', url: 'https://www.adda247.com/exams/uttarakhand/uksssc-police-si-recruitment-2026/' },
+      { label: 'FreeJobAlert summary (fee, qualification, dates)', url: 'https://www.freejobalert.com/articles/uksssc-sub-inspector-recruitment-2026-3084641' },
+    ],
+    checked: CHECKED_DEC3,
+  },
+  {
     id: 'uksssc-graduate-level-2026',
     title: 'Graduate-level Group C posts — Patwari, Gram Panchayat Development Officer, Supervisor, Office Assistant & more (293 posts)',
     org: 'Uttarakhand Subordinate Service Selection Commission (Advt. 87/2026)',
@@ -517,6 +567,28 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'Adda247 summary (post-wise split, qualifications, exam date)', url: 'https://www.adda247.com/exams/uttarakhand/uksssc-graduate-level-recruitment-2026/' },
     ],
     checked: CHECKED_DEC2,
+  },
+  {
+    id: 'bpsc-agriculture-ad-147-2026',
+    title: 'Assistant Director (Agri Engineering, Statistics, Chemistry, Plant Protection) & Assistant Controller (Weights & Measures) — 147 posts',
+    org: 'Bihar Public Service Commission (Advt. 17/2026 to 21/2026, Agriculture Dept.)',
+    group: 'State',
+    posts: '147 (Agri Engineering 50, Statistics 36, Weights & Measures 26, Chemistry 21, Plant Protection 14)',
+    qualification: 'Subject-specific bachelor’s degree — agricultural engineering; statistics/maths/agri statistics; science with physics or engineering; agriculture with plant protection. For Chemistry the two summaries differ (PG in chemistry vs B.Sc Agriculture with chemistry) — check the notice',
+    anyGraduate: false,
+    age: '21 to 37 (UR men), 40 (UR women, BC/EBC), 42 (SC/ST), as on 1 Aug 2026',
+    lastDateISO: '2027-01-12T23:59:00+05:30',
+    lastDateNote: 'Online form opens 15 Dec 2026; fee by 11 Jan, final submission by 12 Jan 2027 (closing time not stated). Paying the fee alone does not complete the form.',
+    fee: '₹100 (+₹200 biometric fee without Aadhaar)',
+    location: 'Bihar',
+    applyUrl: 'https://bpsconline.bihar.gov.in',
+    infoUrl: 'https://bpsc.bihar.gov.in',
+    whatYouDo: 'Permanent gazetted officer posts in the Bihar agriculture department.',
+    sources: [
+      { label: 'Adda247 summary (advt nos., posts, age, dates)', url: 'https://www.adda247.com/exams/agriculture/bpsc-agriculture-department-recruitment-2026/' },
+      { label: 'FreeJobAlert summary (qualifications, fee, dates)', url: 'https://www.freejobalert.com/articles/bpsc-agriculture-department-recruitment-2026-3084978' },
+    ],
+    checked: CHECKED_DEC3,
   },
 ];
 
