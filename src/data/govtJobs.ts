@@ -1,6 +1,6 @@
 /**
  * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026,
- * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026.
+ * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026.
  * Details were cross-checked across job-news sites (named in `sources`) because most official
  * recruitment pages are PDFs that could not be opened from our build machine. Every card therefore
  * says "Confirm on the official site" and links the official apply page. Nothing is invented:
@@ -33,29 +33,9 @@ const CHECKED_TODAY = '2026-11-30';
 const CHECKED_DEC1 = '2026-12-01';
 const CHECKED_DEC2 = '2026-12-02';
 const CHECKED_DEC3 = '2026-12-03';
+const CHECKED_DEC4 = '2026-12-04';
 
 export const OPEN_JOBS: GovtJob[] = [
-  {
-    id: 'cspc-1501-ae-je-deo-2026',
-    title: 'Assistant Engineer, Junior Engineer, Data Entry Operator & more (1,501 posts)',
-    org: 'Chhattisgarh power companies — CSPGCL, CSPDCL, CSPTCL (Advt. 1/2026 & 2/2026)',
-    group: 'PSU',
-    posts: '1,501 (195 Class II + 1,306 Class III/IV)',
-    qualification: 'Depends on the post — AE needs an engineering degree, JE a diploma/degree, DEO a CS/IT degree or any degree plus a computer qualification; Attendant posts need only 10th + ITI',
-    anyGraduate: false,
-    age: '18/21 to 40 (UR male, CG domicile) or 45 (women, SC/ST/OBC) — as on 1 Jan 2026; fire posts lower',
-    lastDateISO: '2026-12-03T23:55:00+05:30',
-    lastDateNote: 'Extended from 26 Nov to 3 Dec, 11:55 pm. Some summaries still show the old fee date — pay with the form.',
-    fee: 'AE/JE/officer posts ₹800 UR · ₹700 OBC · ₹600 SC/ST; DEO/attendant posts ₹400/300/200',
-    location: 'Chhattisgarh',
-    applyUrl: 'https://www.cspc.co.in',
-    whatYouDo: 'Engineer, office and plant jobs at the state electricity generation, distribution and transmission companies.',
-    sources: [
-      { label: 'FreeJobAlert summary (extended date)', url: 'https://www.freejobalert.com/articles/csptcl-recruitment-2026-apply-online-for-1501-ae-je-deo-attendant-and-more-posts-3079324' },
-      { label: 'Adda247 summary (company-wise split)', url: 'https://www.adda247.com/engineering-jobs/cs-power-transmission-recruitment-2026/' },
-    ],
-    checked: CHECKED_TODAY,
-  },
   {
     id: 'upsc-advt-12-2026',
     title: 'Dental Surgeon, Ayurveda / Homeopathy Physician, Scientist ‘B’',
@@ -76,6 +56,27 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'MySarkariNaukri summary', url: 'https://www.mysarkarinaukri.com/upsc-jobs/168808/' },
     ],
     checked: CHECKED,
+  },
+  {
+    id: 'rrb-cen-09-2026-isolated',
+    title: 'Isolated Categories — Staff & Welfare Inspector, Public Prosecutor, Senior Publicity Inspector, Junior Translator & more (191 posts)',
+    org: 'Railway Recruitment Boards (CEN 09/2026)',
+    group: 'Railways',
+    posts: '191 (Junior Translator Hindi 79, Lab Assistant 36, Staff & Welfare Inspector 27, Public Prosecutor 21, Chief Law Assistant 17, Senior Publicity Inspector 8, Scientific Assistant 3) — one summary says 195',
+    qualification: 'Depends on the post — Staff & Welfare Inspector needs a degree plus a labour/social-welfare/HR qualification; Senior Publicity Inspector a degree plus a PR/journalism diploma; Public Prosecutor and Chief Law Assistant a law degree plus court experience; Junior Translator a master’s; Lab Assistant only 12th (Physics & Chemistry)',
+    anyGraduate: false,
+    age: '18 to 30–40 depending on the post (as on 1 Jan 2027)',
+    lastDateISO: '2026-12-04T23:59:00+05:30',
+    lastDateNote: 'Closes TONIGHT, 11:59 pm. Fee can be paid until 6 Dec; corrections 7–16 Dec.',
+    fee: '₹500 (₹400 refunded after the CBT); ₹250 for SC/ST/ex-servicemen/PwBD/women/minorities/EBC (fully refunded after the CBT)',
+    location: 'All India (Indian Railways)',
+    applyUrl: 'https://www.rrbapply.gov.in',
+    whatYouDo: 'Specialist railway jobs — staff welfare, legal cases, publicity, Hindi translation and lab work.',
+    sources: [
+      { label: 'Adda247 summary (post-wise numbers, dates, fee)', url: 'https://www.adda247.com/exams/railway/rrb-isolated-category-notification-2026/' },
+      { label: 'CareerIndia news (191 posts, apply by 4 Dec)', url: 'https://www.careerindia.com/news/rrb-isolated-categories-recruitment-2026-apply-for-191-vacancies-by-december-4-068181.html' },
+    ],
+    checked: CHECKED_DEC4,
   },
   {
     id: 'bob-wms-837-2026',
@@ -134,6 +135,27 @@ export const OPEN_JOBS: GovtJob[] = [
     whatYouDo: 'Permanent teaching and research job at a Delhi state university.',
     sources: [{ label: 'JKAdWorld summary', url: 'https://jkadworld.com/jammu-kashmir-jobs/dtu-recruitment-2026-apply-online-for-219-posts/' }],
     checked: CHECKED_TODAY,
+  },
+  {
+    id: 'iaf-afcat-01-2027',
+    title: 'Air Force officer — AFCAT 01/2027 (Flying, Ground Duty Technical & Non-Technical), plus NCC Special Entry',
+    org: 'Indian Air Force (CBC 10801/11/0018/2627)',
+    group: 'Central Govt',
+    posts: 'Not given in the short notice — see the detailed notification (one summary reports about 379)',
+    qualification: 'Flying: any degree (3-year) or BE/B.Tech, with Physics & Maths in Class 12. Ground Duty (Admin, Logistics, Weapon Systems): graduate in any subject, with conditions. Accounts, Education, Meteorology and Technical branches need specific degrees.',
+    anyGraduate: true,
+    age: 'Flying 20–24 (up to 26 with a commercial pilot licence); Ground Duty 20–26 — as on 1 Jan 2028. Must be unmarried at course start.',
+    lastDateISO: '2026-12-11T23:30:00+05:30',
+    lastDateNote: 'Online exam on 31 Jan 2027; training starts January 2028. One summary prints 11:30 am in a table — apply well before 11 Dec to be safe.',
+    fee: '₹550 + GST for AFCAT; no fee for NCC Special Entry / GATE entry',
+    location: 'All India (Air Force stations)',
+    applyUrl: 'https://afcat.edcil.co.in',
+    whatYouDo: 'Commissioned officer in the Air Force — pilot, engineer, or ground-duty roles such as administration, logistics and accounts.',
+    sources: [
+      { label: 'CareerIndia news (branches, qualification, ages, dates)', url: 'https://www.careerindia.com/news/afcat-01-2027-registration-begins-apply-for-flying-ground-duty-posts-068517.html' },
+      { label: 'EasyApplications summary of the short notice (11:30 pm close, ₹550 fee)', url: 'https://easyapplications.in/all-india-jobs/iaf-afcat-01-2027-notification/' },
+    ],
+    checked: CHECKED_DEC4,
   },
   {
     id: 'exim-mt-manager-2026',
