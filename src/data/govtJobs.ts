@@ -1,6 +1,6 @@
 /**
  * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026,
- * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026.
+ * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026.
  * Details were cross-checked across job-news sites (named in `sources`) because most official
  * recruitment pages are PDFs that could not be opened from our build machine. Every card therefore
  * says "Confirm on the official site" and links the official apply page. Nothing is invented:
@@ -35,6 +35,7 @@ const CHECKED_DEC2 = '2026-12-02';
 const CHECKED_DEC3 = '2026-12-03';
 const CHECKED_DEC4 = '2026-12-04';
 const CHECKED_DEC5 = '2026-12-05';
+const CHECKED_DEC6 = '2026-12-06';
 
 export const OPEN_JOBS: GovtJob[] = [
   {
@@ -169,6 +170,28 @@ export const OPEN_JOBS: GovtJob[] = [
     whatYouDo: 'Officer at the small-industries development bank — lending and development work with MSMEs.',
     sources: [{ label: 'Adda247 summary', url: 'https://www.adda247.com/exams/bank/sidbi-grade-a-and-b-notification/' }],
     checked: CHECKED_TODAY,
+  },
+  {
+    id: 'sbi-security-officer-60-2026',
+    title: 'Manager (Security) & Deputy Manager (Security) — 60 posts for ex-defence / paramilitary officers',
+    org: 'State Bank of India (Advt. CRPD/SCO/2026-27/28)',
+    group: 'Banking',
+    posts: '60 (UR 25, OBC 16, SC 9, EWS 6, ST 4) — Manager and Deputy Manager combined',
+    qualification: 'Graduate in any subject — but you must also be a serving/former commissioned officer: Manager needs Major (or equivalent) with 10+ years’ commissioned service or Deputy Commandant with 10+ years; Deputy Manager needs Captain (or equivalent) with 5+ years or Assistant Commandant with 5+ years. SHAPE-1 medical fitness',
+    anyGraduate: true,
+    age: '25–40 as on 31 Oct 2026; relaxation for reserved categories',
+    lastDateISO: '2026-12-12T23:59:00+05:30',
+    lastDateNote: 'Extended last date (the original window closed earlier; summaries disagree on whether it was 25 Nov or 2 Dec). Closing time not stated for the extension — apply early. Ex-officers only; freshers not eligible.',
+    fee: '₹750 (Nil for SC/ST)',
+    location: 'All India',
+    applyUrl: 'https://ibpsreg.ibps.in/sbirscooct26/',
+    infoUrl: 'https://sbi.bank.in/web/careers/current-openings',
+    whatYouDo: 'Security officer at India’s largest bank — branch and office security, risk and investigations.',
+    sources: [
+      { label: 'FreeJobAlert summary (advt no., experience rules, extended last date 12 Dec)', url: 'https://www.freejobalert.com/articles/sbi-manager-security-deputy-manager-security-recruitment-2026-3078308' },
+      { label: 'GovtJobGuru bank-jobs table (60 posts, any graduate, “Last Date Extended” 12-12-26)', url: 'https://govtjobguru.in/government-jobs-openings/' },
+    ],
+    checked: CHECKED_DEC6,
   },
   {
     id: 'nlc-graduate-executive-2026',
@@ -486,6 +509,27 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC2,
   },
   {
+    id: 'bhel-et-st-415-2026',
+    title: 'Engineer/Executive Trainee & Supervisor Trainee (415 posts)',
+    org: 'Bharat Heavy Electricals Ltd (BHEL)',
+    group: 'PSU',
+    posts: '415 (200 Engineer/Executive Trainee: Mechanical 80, Electrical 30, Electronics 25, Civil 15, HR 20, Finance 20, IT/CS 10 · 215 Supervisor Trainee: Mechanical 103, Electrical 30, Electronics 11, Civil 26, HR 20, Finance 25)',
+    qualification: 'Subject-specific. Engineer Trainee: full-time B.E./B.Tech in the branch. Executive Trainee HR: degree + 2-year PG in HR/personnel/social work (or MBA-HR); Finance: CA or CMA. Supervisor Trainee: engineering diploma, or BBA/BBS/BMS/Social Work degree (HR), or full-time B.Com (Finance). Not any degree',
+    anyGraduate: false,
+    age: 'See notification (not given in the summaries we checked)',
+    lastDateISO: '2026-12-28T23:45:00+05:30',
+    lastDateNote: 'Online form opened 25 Nov 2026 and closes 28 Dec, 11:45 pm. Computer-based exam; date to be announced. Check the detailed notification for marks, age and fee.',
+    fee: 'See notification',
+    location: 'BHEL units across India',
+    applyUrl: 'https://careers.bhel.in',
+    whatYouDo: 'Entry-level engineer, HR, finance or supervisor job at India’s biggest power-equipment PSU.',
+    sources: [
+      { label: 'CareerIndia news (posts, qualifications, dates)', url: 'https://www.careerindia.com/news/bhel-trainee-recruitment-2026-apply-online-for-415-vacancies-069079.html' },
+      { label: 'KollegeApply news (discipline-wise split, 11:45 pm close)', url: 'https://news.kollegeapply.com/news/bhel-trainee-recruitment-2026-for-415-posts' },
+    ],
+    checked: CHECKED_DEC6,
+  },
+  {
     id: 'bpsc-aedo-935-2026',
     title: 'Assistant Education Development Officer (AEDO) — 935 posts',
     org: 'Bihar Public Service Commission (Advt. 16/2026)',
@@ -548,6 +592,28 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'FreeJobAlert summary (posts, qualification, dates)', url: 'https://www.freejobalert.com/articles/up-police-si-recruitment-2026-3087587' },
     ],
     checked: CHECKED_DEC5,
+  },
+  {
+    id: 'tnpsc-ctse-non-interview-ii-2026',
+    title: 'Combined Technical Services (Non-Interview Posts-II) — Assistant Engineer, Tester (Chemical) & more (1,166 posts)',
+    org: 'Tamil Nadu Public Service Commission (Notification 14/2026, Advt. 750)',
+    group: 'State',
+    posts: '1,166 (948 at TNPDCL — the state power distribution company: AE Electrical 539, AE Mechanical 206, AE Civil 108, Tester Chemical 92, Asst. Accounts Officer 3; plus AE posts at Greater Chennai Corporation, TWAD Board (water), TAHDCO, TANSIDCO and a few corporation posts)',
+    qualification: 'Subject-specific: engineering degree in the branch for Assistant Engineer posts; B.Sc Chemistry for Tester (Chemical); degree + CA/CMA final for Asst. Accounts Officer; B.F.Sc for Deputy Manager (Fisheries); B.Sc Geology for Hydro Geologist; master’s/MBA/MSW for Executive (P&A). Tamil knowledge needed for TNPDCL posts. Not any degree',
+    anyGraduate: false,
+    age: 'At least 21 (as on 1 Jul 2026). TNPDCL AE posts: up to 35 general, 37 BC/MBC, 40 SC/ST. Other posts: Adda247 says no upper limit (but under 60), while another summary says 21–35 for all — check the notice for your category',
+    lastDateISO: '2027-01-06T23:59:00+05:30',
+    lastDateNote: 'Notified 4 Dec 2026; online form opens 8 Dec and closes 6 Jan 2027, 11:59 pm. Computer-based exam; date to be announced.',
+    fee: '₹150 one-time registration (if new) + ₹100 exam fee; exemptions as per TNPSC rules',
+    location: 'Tamil Nadu',
+    applyUrl: 'https://www.tnpscexams.in/',
+    infoUrl: 'https://tnpsc.gov.in/document/english/CTS%20-Non%20Interview-II%20English.pdf',
+    whatYouDo: 'Permanent engineer and technical officer jobs, mostly at Tamil Nadu’s electricity distribution company, plus Chennai Corporation and the state water board.',
+    sources: [
+      { label: 'Adda247 summary (post-wise table, qualifications, age, fee, dates)', url: 'https://www.adda247.com/engineering-jobs/tnpsc-cts-notification-2026/' },
+      { label: 'RojgarPulse summary (notification no., dates, apply link, PDF link)', url: 'https://www.rojgarpulse.in/jobs/tnpsc-ctse-non-interview-posts-ii-recruitment-2026' },
+    ],
+    checked: CHECKED_DEC6,
   },
   {
     id: 'nsc-trainee-177-2026',
