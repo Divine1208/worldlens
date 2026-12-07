@@ -1,6 +1,6 @@
 /**
  * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026,
- * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026.
+ * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026.
  * Details were cross-checked across job-news sites (named in `sources`) because most official
  * recruitment pages are PDFs that could not be opened from our build machine. Every card therefore
  * says "Confirm on the official site" and links the official apply page. Nothing is invented:
@@ -36,6 +36,7 @@ const CHECKED_DEC3 = '2026-12-03';
 const CHECKED_DEC4 = '2026-12-04';
 const CHECKED_DEC5 = '2026-12-05';
 const CHECKED_DEC6 = '2026-12-06';
+const CHECKED_DEC7 = '2026-12-07';
 
 export const OPEN_JOBS: GovtJob[] = [
   {
@@ -254,6 +255,27 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC2,
   },
   {
+    id: 'gsssb-lab-technician-227-2026',
+    title: 'Laboratory Technician, Class-3 (227 posts)',
+    org: 'Gujarat Subordinate Service Selection Board (Advt. 472/2026-27, Health & Family Welfare Dept.)',
+    group: 'State',
+    posts: '227 (169 Public Health, 36 Medical Services, 22 ESIS) — UR 110, SEBC 54, ST 30, EWS 21, SC 12',
+    qualification: 'Bachelor’s degree in Chemistry, Microbiology, Biochemistry or Biotechnology, PLUS a laboratory technician / medical lab technician diploma (or one-year medical lab training). Basic computer skills and Gujarati or Hindi. Not any degree',
+    anyGraduate: false,
+    age: '18–36 as on 15 Dec 2026 (higher limits for women, reserved categories and PwD)',
+    lastDateISO: '2026-12-15T23:59:00+05:30',
+    lastDateNote: 'Online form opened 1 Dec 2026 (2 pm) and closes 15 Dec, 11:59 pm. One summary says the fee can be paid until 18 Dec — but submit the form by 15 Dec.',
+    fee: '₹500 (₹400 for women, SEBC, SC, ST, EWS, PwD, ex-servicemen)',
+    location: 'Gujarat',
+    applyUrl: 'https://ojas.gujarat.gov.in',
+    whatYouDo: 'Run tests in government hospital and public-health laboratories in Gujarat. Fixed ₹40,800 a month for the first five years, then the Level-5 pay scale.',
+    sources: [
+      { label: 'FreeJobAlert summary (advt no., office-wise posts, qualification, dates)', url: 'https://www.freejobalert.com/articles/gsssb-recruitment-2026-laboratory-technician-class-3-3085071' },
+      { label: 'GovtJobsAlert summary (category split, age, fee deadline, pay)', url: 'https://govtjobsalert.in/gsssb-laboratory-technician-recruitment-2026/' },
+    ],
+    checked: CHECKED_DEC7,
+  },
+  {
     id: 'psb-so-171-2026',
     title: 'Specialist Officers — Manager, Senior Manager, Chief Manager (171 posts)',
     org: 'Punjab & Sind Bank',
@@ -427,6 +449,27 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC3,
   },
   {
+    id: 'du-technical-assistant-112-2026',
+    title: 'Senior Technical Assistant, Technical Assistant & Laboratory Assistant (112 posts)',
+    org: 'University of Delhi (Advt. R&P/328/2026)',
+    group: 'University',
+    posts: '112 (Senior Technical Assistant 19, Sr. Tech. Asst. (Computers) 3, Technical Assistant 33, Tech. Asst. (Computers) 30, Laboratory Assistant 27)',
+    qualification: 'Bachelor’s degree in the relevant subject PLUS experience — Technical Assistant: 3 years with scientific/computer instruments; Laboratory Assistant: 2 years; Senior Technical Assistant: master’s + 2 years, or first-class bachelor’s + 5 years. Computer posts need CS / computer applications / network management. Freshers not eligible',
+    anyGraduate: false,
+    age: 'Up to 35 (Senior Technical Assistant posts) or 32 (other posts); relaxation for reserved categories',
+    lastDateISO: '2026-12-23T23:59:00+05:30',
+    lastDateNote: 'Last date 23 Dec 2026 or two weeks after the advert appears in Employment News, whichever is later (closing time not stated). Fee and portal opening date not given in the summaries — check the advert.',
+    fee: 'See notification',
+    location: 'Delhi',
+    applyUrl: 'https://www.du.ac.in',
+    whatYouDo: 'Permanent non-teaching technical jobs running labs and computer systems in Delhi University departments (pay Level 4 to 6).',
+    sources: [
+      { label: 'FreeJobAlert summary (advt no., post codes, qualifications, last date)', url: 'https://www.freejobalert.com/articles/du-non-teaching-recruitment-2026-3086916' },
+      { label: 'Adda247 summary (vacancies, age, pay levels)', url: 'https://www.adda247.com/exams/delhi/du-technical-assistant-recruitment-2026/' },
+    ],
+    checked: CHECKED_DEC7,
+  },
+  {
     id: 'rbi-grade-a-2026',
     title: 'Officer in Grade A (General) — 40 posts',
     org: 'Reserve Bank of India (RBI Services Board, Advt. RBISB/BA/03/2026-27)',
@@ -488,6 +531,27 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC1,
   },
   {
+    id: 'meghalaya-psc-steno-18-2026',
+    title: 'Stenographer Grade III (18 posts)',
+    org: 'Meghalaya Public Service Commission (Advt. 02/2026-2027)',
+    group: 'State',
+    posts: '18 (10 in Meghalaya Secretariat, 2 Soil & Water Conservation, 1 each in six other offices)',
+    qualification: 'Graduate in any subject, plus shorthand at 80 words per minute',
+    anyGraduate: true,
+    age: '18–32 as on 1 Jan 2026 (5 years’ relaxation for Meghalaya SC/ST; PwD relaxation)',
+    lastDateISO: '2026-12-26T17:00:00+05:30',
+    lastDateNote: 'Advert dated 26 Nov 2026. Apply online by 26 Dec, 5 pm. Selection by screening test and interview.',
+    fee: '₹320 (half for Meghalaya SC/ST; nil for PwBD)',
+    location: 'Meghalaya',
+    applyUrl: 'https://mpsc.meghalaya.gov.in',
+    whatYouDo: 'Permanent state government stenographer job (pay Level 8) — taking dictation and handling an officer’s correspondence.',
+    sources: [
+      { label: 'GovtJobsAlert summary (advt no., office-wise posts, age, fee, 5 pm close)', url: 'https://govtjobsalert.in/meghalaya-psc-stenographer-grade-iii-recruitment-2026/' },
+      { label: 'KollegeApply news (posts, any-graduate + 80 wpm shorthand, last date)', url: 'https://news.kollegeapply.com/news/meghalaya-mpsc-recruitment-2026-18-stenographer-posts' },
+    ],
+    checked: CHECKED_DEC7,
+  },
+  {
     id: 'kerala-hc-assistant-2026',
     title: 'Assistant — High Court of Kerala (Recruitment No. 16/2026)',
     org: 'High Court of Kerala',
@@ -509,6 +573,28 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC2,
   },
   {
+    id: 'npc-technical-assistant-15-2026',
+    title: 'Technical Assistant & Technical Assistant (Accounts) — 15 posts',
+    org: 'National Productivity Council, DPIIT, Ministry of Commerce & Industry (Advt. NPC/TA/1/2026)',
+    group: 'Central Govt',
+    posts: '15 (10 Technical Assistant (Accounts), 5 Technical Assistant)',
+    qualification: 'Technical Assistant: degree in arts, science, commerce or management; TA (Accounts): commerce degree. BOTH need 5 years’ office/accounts experience in a government body, PSU or autonomous body — private-sector experience alone does not count; freshers not eligible',
+    anyGraduate: false,
+    age: 'Up to 30 as on 28 Dec 2026 (OBC 33, SC 35; PwBD +10)',
+    lastDateISO: '2026-12-28T17:00:00+05:30',
+    lastDateNote: 'Online form opened 28 Nov 2026 and closes 28 Dec, 5 pm (fee too). Phase-I computer test tentatively 24 Jan 2027; no interview.',
+    fee: '₹1,000 per post for UR/OBC/EWS men (₹2,000 for both); nil for women, SC, ST, PwBD',
+    location: 'NPC offices across India',
+    applyUrl: 'https://npcrecruitments.in',
+    infoUrl: 'https://npcindia.gov.in',
+    whatYouDo: 'Permanent Level-6 central government office or accounts job (₹35,400 basic) at the government’s productivity and consulting body.',
+    sources: [
+      { label: 'FreeJobAlert summary (advt no., posts, experience rule, dates, official PDF link)', url: 'https://www.freejobalert.com/articles/npc-recruitment-2026-technical-assistant-3085558' },
+      { label: 'GovtJobsAlert summary (age relaxations, exam pattern, tentative exam dates)', url: 'https://govtjobsalert.in/npc-technical-assistant-recruitment-2026/' },
+    ],
+    checked: CHECKED_DEC7,
+  },
+  {
     id: 'bhel-et-st-415-2026',
     title: 'Engineer/Executive Trainee & Supervisor Trainee (415 posts)',
     org: 'Bharat Heavy Electricals Ltd (BHEL)',
@@ -528,6 +614,27 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'KollegeApply news (discipline-wise split, 11:45 pm close)', url: 'https://news.kollegeapply.com/news/bhel-trainee-recruitment-2026-for-415-posts' },
     ],
     checked: CHECKED_DEC6,
+  },
+  {
+    id: 'appsc-deputy-commissioner-endowments-2026',
+    title: 'Deputy Commissioner of Endowments (6 posts)',
+    org: 'Andhra Pradesh Public Service Commission (Notification 29/2026)',
+    group: 'State',
+    posts: '6 (OC 4, EWS 1, BC-B 1)',
+    qualification: 'Law degree with at least 5 years’ practice as an advocate in the AP High Court or the Supreme Court; must profess the Hindu religion. Not any degree',
+    anyGraduate: false,
+    age: '28–44 as on 1 Jul 2026 (5 years’ relaxation for SC/ST/BC/EWS, 10 for PwBD)',
+    lastDateISO: '2026-12-28T23:59:00+05:30',
+    lastDateNote: 'Online form opened 30 Nov 2026 and closes 28 Dec, 11:59 pm.',
+    fee: '₹250 processing + ₹120 exam fee (exam fee waived for SC/ST/BC/PBD/ex-servicemen)',
+    location: 'Andhra Pradesh',
+    applyUrl: 'https://psc.ap.gov.in',
+    whatYouDo: 'Senior gazetted officer (pay ₹65,360–1,54,980) overseeing Hindu temple endowments and their administration in Andhra Pradesh.',
+    sources: [
+      { label: 'FreeJobAlert summary (notification no., eligibility, age, fee, dates)', url: 'https://www.freejobalert.com/articles/appsc-deputy-commissioner-of-endowments-recruitment-2026-3085489' },
+      { label: 'FreeJobAlert PSC jobs table (APPSC Deputy Commissioner of Endowments, last date 28-12-2026)', url: 'https://www.freejobalert.com/psc-jobs/' },
+    ],
+    checked: CHECKED_DEC7,
   },
   {
     id: 'bpsc-aedo-935-2026',
