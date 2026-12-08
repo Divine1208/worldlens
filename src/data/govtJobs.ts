@@ -1,6 +1,6 @@
 /**
  * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026,
- * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026.
+ * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026, entries marked CHECKED_DEC8 added on 8 Dec 2026.
  * Details were cross-checked across job-news sites (named in `sources`) because most official
  * recruitment pages are PDFs that could not be opened from our build machine. Every card therefore
  * says "Confirm on the official site" and links the official apply page. Nothing is invented:
@@ -37,66 +37,9 @@ const CHECKED_DEC4 = '2026-12-04';
 const CHECKED_DEC5 = '2026-12-05';
 const CHECKED_DEC6 = '2026-12-06';
 const CHECKED_DEC7 = '2026-12-07';
+const CHECKED_DEC8 = '2026-12-08';
 
 export const OPEN_JOBS: GovtJob[] = [
-  {
-    id: 'bob-wms-837-2026',
-    title: 'Senior Relationship Manager & other wealth-management posts',
-    org: 'Bank of Baroda (Advt. BOB/HRM/REC/ADVT/2026/20)',
-    group: 'Banking',
-    posts: '837 (791 Senior Relationship Manager, 35 Territory Head, 8 Group Head, 3 others)',
-    qualification: 'Graduate in any subject — but every post also needs work experience (Senior RM: 3 years as a relationship manager; freshers not eligible) and some need NISM/IRDA certificates',
-    anyGraduate: true,
-    age: 'Senior RM 24–35 · Territory Head 28–42 · Group Head 35–50 (as on 1 Nov 2026)',
-    lastDateISO: '2026-12-07T23:59:00+05:30',
-    lastDateNote: 'Extended from 24 Nov to 7 Dec by a bank notice dated 24 Nov. Contract posts. Experienced candidates only.',
-    fee: '₹850 (₹175 for SC/ST/PwBD/ex-servicemen/women)',
-    location: 'All India',
-    applyUrl: 'https://bankofbaroda.bank.in/career/current-opportunities/wealth-management-services-department-bob-hrm-rec-advt-2026-20',
-    whatYouDo: 'Sell and manage investments for the bank’s wealthy customers; senior posts lead regional teams.',
-    sources: [
-      { label: 'Adda247 summary (extended last date)', url: 'https://www.adda247.com/exams/bank/bank-of-baroda-deputy-manager-recruitment-2026/' },
-      { label: 'Odisha Jobs Desk summary (post-wise numbers)', url: 'https://odishajobsdesk.in/?p=25828' },
-    ],
-    checked: CHECKED_TODAY,
-  },
-  {
-    id: 'nabard-project-associate-2026',
-    title: 'Junior & Senior Project Associate (contract)',
-    org: 'NABARD (Advt. 05)',
-    group: 'Banking',
-    posts: '24 (21 Junior — one per state — and 3 Senior at Mumbai)',
-    qualification: 'Agriculture graduate with 55% + 1–3 years’ experience (Junior) or 3–5 years (Senior)',
-    anyGraduate: false,
-    age: '24–45 (as on 1 Oct 2026)',
-    lastDateISO: '2026-12-07T23:59:00+05:30',
-    lastDateNote: 'Closing time not stated in the summary we checked — apply early on nabard.org (Career Notices → Advt. 05).',
-    fee: '₹850 (₹150 for SC/ST/PwBD)',
-    location: '21 state offices + Mumbai',
-    applyUrl: 'https://www.nabard.org',
-    whatYouDo: 'Help run NABARD’s farm and rural development projects in your state.',
-    sources: [{ label: 'Adda247 summary', url: 'https://www.adda247.com/exams/agriculture/nabard-recruitment-2026/' }],
-    checked: CHECKED_TODAY,
-  },
-  {
-    id: 'dtu-assistant-professor-2026',
-    title: 'Assistant Professor (219 posts)',
-    org: 'Delhi Technological University (Advt. 04/2026)',
-    group: 'University',
-    posts: '219 (incl. 17 PwBD)',
-    qualification: 'Master’s/PhD in the discipline as per UGC/AICTE rules — not any degree',
-    anyGraduate: false,
-    age: 'No upper age limit (per the summary)',
-    lastDateISO: '2026-12-07T17:00:00+05:30',
-    lastDateNote: 'Online form closes 5 pm. Separate fee for each discipline.',
-    fee: '₹2,000 UR/OBC · ₹1,000 EWS/SC/ST · Nil PwBD',
-    location: 'Delhi',
-    applyUrl: 'https://recruitment.dtu.ac.in',
-    infoUrl: 'https://www.dtu.ac.in',
-    whatYouDo: 'Permanent teaching and research job at a Delhi state university.',
-    sources: [{ label: 'JKAdWorld summary', url: 'https://jkadworld.com/jammu-kashmir-jobs/dtu-recruitment-2026-apply-online-for-219-posts/' }],
-    checked: CHECKED_TODAY,
-  },
   {
     id: 'iaf-afcat-01-2027',
     title: 'Air Force officer — AFCAT 01/2027 (Flying, Ground Duty Technical & Non-Technical), plus NCC Special Entry',
@@ -637,6 +580,28 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC7,
   },
   {
+    id: 'bob-ai-engineer-cs-105-2026',
+    title: 'Manager – AI Engineer & Company Secretariat officers (105 posts)',
+    org: 'Bank of Baroda (Advt. BOB/HRM/REC/ADVT/2026/22)',
+    group: 'Banking',
+    posts: '105 (103 Manager – AI Engineer in IT, 1 Officer – Company Secretariat, 1 Manager – Company Secretariat)',
+    qualification: 'Manager – AI Engineer: full-time B.E./B.Tech/M.E./M.Tech in Computer Science, IT, AI, Data Science or Data Engineering, or MCA, plus 3 years’ AI/ML/data experience. Company Secretariat posts: Associate Member of ICSI (ACS) plus 2–3 years in a listed bank or company. Not any degree; freshers not eligible',
+    anyGraduate: false,
+    age: 'AI Engineer 23–33 · Officer (CS) 24–36 · Manager (CS) 25–37 (as on 1 Dec 2026)',
+    lastDateISO: '2026-12-28T23:59:00+05:30',
+    lastDateNote: 'Online form opens 8 Dec and closes 28 Dec 2026 (closing time not stated — apply early). Fee must also be paid by 28 Dec.',
+    fee: '₹850 + gateway charges (₹175 for SC/ST/PwBD/ex-servicemen/women)',
+    location: 'All India',
+    applyUrl: 'https://www.bankofbaroda.bank.in/Career.htm',
+    infoUrl: 'https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-12/Detailed-Advertisement-07-26.pdf',
+    whatYouDo: 'Build and run AI/ML systems for a big public sector bank, or handle board and company-law work in its secretariat.',
+    sources: [
+      { label: 'FreeJobAlert summary (advt no., posts, qualifications, fee, dates, PDF link)', url: 'https://www.freejobalert.com/articles/bob-recruitment-2026-ai-engineer-company-secretariat-officer-3088530' },
+      { label: 'BankersAdda summary (posts, age per post, dates)', url: 'https://www.bankersadda.com/bank-of-baroda-recruitment-2026-out/' },
+    ],
+    checked: CHECKED_DEC8,
+  },
+  {
     id: 'bpsc-aedo-935-2026',
     title: 'Assistant Education Development Officer (AEDO) — 935 posts',
     org: 'Bihar Public Service Commission (Advt. 16/2026)',
@@ -786,6 +751,28 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'FreeJobAlert summary (qualifications, fee, dates)', url: 'https://www.freejobalert.com/articles/bpsc-agriculture-department-recruitment-2026-3084978' },
     ],
     checked: CHECKED_DEC3,
+  },
+  {
+    id: 'barc-oces-dgfs-2027',
+    title: 'Scientific Officer trainee — BARC OCES 2027 (1-year training) & DGFS 2027 (M.Tech fellowship)',
+    org: 'Bhabha Atomic Research Centre (BARC), Department of Atomic Energy',
+    group: 'Central Govt',
+    posts: 'Not stated in the short notice',
+    qualification: 'B.E./B.Tech/B.Sc (Engg) or 5-year integrated M.Tech in Mechanical, Chemical, Metallurgical, Electrical, Electronics, Computer Science, Instrumentation or Civil; or M.Sc/integrated M.Sc in Physics, Chemistry, Biosciences or Geology — with at least 60%, from a regular full-time course. GATE 2025/26/27 score optional (else take BARC’s online exam). Not any degree',
+    anyGraduate: false,
+    age: '18–26 General · 29 OBC (non-creamy) · 31 SC/ST — as on 1 Aug 2027',
+    lastDateISO: '2027-01-12T23:59:00+05:30',
+    lastDateNote: 'Online form opens 15 Dec 2026 (tentative) on barcocesexam.in and closes 12 Jan 2027 (closing time not stated). Online screening exam 13–14 Mar 2027; interviews 11 May – 11 Jun 2027.',
+    fee: '₹500 for General/OBC men; nil for women, transgender, SC/ST, PwBD and DODPKIA',
+    location: 'BARC & other DAE units (training at BARC training schools)',
+    applyUrl: 'https://www.barcocesexam.in/',
+    infoUrl: 'https://www.barc.gov.in',
+    whatYouDo: 'Train for a year (₹74,000/month stipend) and join a nuclear research or engineering unit as a Scientific Officer at Pay Level 10 (₹56,100 basic).',
+    sources: [
+      { label: 'Adda247 summary of the short notice (dates, exam dates, disciplines, age, fee, stipend)', url: 'https://www.adda247.com/engineering-jobs/barc-recruitment-out/' },
+      { label: 'FreeJobAlert summary (qualification, 60% rule, GATE optional, pay)', url: 'https://www.freejobalert.com/articles/barc-oces-dgfs-recruitment-2027-3088340' },
+    ],
+    checked: CHECKED_DEC8,
   },
 ];
 
