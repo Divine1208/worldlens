@@ -1,6 +1,6 @@
 /**
  * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026,
- * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026, entries marked CHECKED_DEC8 added on 8 Dec 2026.
+ * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026, entries marked CHECKED_DEC8 added on 8 Dec 2026, entries marked CHECKED_DEC9 added on 9 Dec 2026.
  * Details were cross-checked across job-news sites (named in `sources`) because most official
  * recruitment pages are PDFs that could not be opened from our build machine. Every card therefore
  * says "Confirm on the official site" and links the official apply page. Nothing is invented:
@@ -38,6 +38,7 @@ const CHECKED_DEC5 = '2026-12-05';
 const CHECKED_DEC6 = '2026-12-06';
 const CHECKED_DEC7 = '2026-12-07';
 const CHECKED_DEC8 = '2026-12-08';
+const CHECKED_DEC9 = '2026-12-09';
 
 export const OPEN_JOBS: GovtJob[] = [
   {
@@ -495,6 +496,28 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC7,
   },
   {
+    id: 'jk-bank-apprentice-614-2026',
+    title: 'Apprentice — Customer Service Associate (614 posts, 1-year paid apprenticeship)',
+    org: 'Jammu & Kashmir Bank (under NAPS)',
+    group: 'Banking',
+    posts: '614 (579 in J&K UT, 35 in Ladakh UT)',
+    qualification: 'Graduation in any discipline (must already be a graduate on the date you apply), plus a J&K or Ladakh domicile certificate',
+    anyGraduate: true,
+    age: '20–28 as on 1 Oct 2026 (up to 35 with relaxation for reserved categories)',
+    lastDateISO: '2026-12-26T23:59:00+05:30',
+    lastDateNote: 'Two steps: register on the Apprenticeship India (NAPS) portal by 21 Dec, then fill the bank’s additional form by 26 Dec 2026 (closing time not stated). This is a 12-month apprenticeship, not a permanent job. District-wise merit list; no written exam mentioned.',
+    fee: 'Not stated in the summaries we checked — see notification',
+    location: 'Jammu & Kashmir and Ladakh',
+    applyUrl: 'https://www.apprenticeshipindia.gov.in/candidate-login',
+    infoUrl: 'https://jkb.bank.in/sites/default/files/2026-12/Annexure-B.pdf',
+    whatYouDo: 'One year of paid on-the-job training at J&K Bank branches (₹12,300 a month plus up to ₹1,250 conveyance), handling customer service and banking operations.',
+    sources: [
+      { label: 'PW summary (posts, qualification, age, stipend, dates, PDF link)', url: 'https://www.pw.live/banking/exams/jk-bank-apprentice-recruitment-2026' },
+      { label: 'CareerPower summary (domicile rule, two-step dates, stipend split)', url: 'https://www.careerpower.in/blog/jk-bank-apprentice-recruitment' },
+    ],
+    checked: CHECKED_DEC9,
+  },
+  {
     id: 'kerala-hc-assistant-2026',
     title: 'Assistant — High Court of Kerala (Recruitment No. 16/2026)',
     org: 'High Court of Kerala',
@@ -580,6 +603,27 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC7,
   },
   {
+    id: 'bob-contract-138-2026',
+    title: 'Deputy Manager, AVP & DVP — digital banking, IT, information security & HR (138 contract posts)',
+    org: 'Bank of Baroda (Advt. BOB/HRM/REC/ADVT/2026/21)',
+    group: 'Banking',
+    posts: '138 across 27 roles (106 in Digital Banking, 15 AVP – AI Engineer, 9 AVP – Acquisition & Relationship Manager, 3 PeopleSoft developers, 5 information security)',
+    qualification: 'Depends on the role: some (e.g. AVP – Acquisition & Relationship Manager, several digital-banking roles) need graduation in any discipline; tech roles need B.E./B.Tech/M.Tech/MCA/M.Sc in CS/IT/electronics/cyber security. All need 3–12 years’ relevant experience; some security roles need CRISC/OSCP/CISSP. Freshers not eligible',
+    anyGraduate: false,
+    age: 'Between 23 and 50 depending on the role (mostly 25–40) — as on 1 Dec 2026',
+    lastDateISO: '2026-12-28T23:59:00+05:30',
+    lastDateNote: 'Online form opens 8 Dec and closes 28 Dec 2026 (closing time not stated — apply early). Fixed-term contract: 5 years (+ up to 5) for Deputy Manager/AVP, 3 years (max 5) for DVP.',
+    fee: '₹850 + gateway charges (₹175 for SC/ST/PwBD/ex-servicemen/women)',
+    location: 'All India',
+    applyUrl: 'https://bankofbaroda.bank.in/career/current-opportunities',
+    whatYouDo: 'Contract specialist roles running the bank’s digital channels, cards, payments, AI, cyber security and HR systems.',
+    sources: [
+      { label: 'CareerPower summary (roles, counts, qualifications, ages, contract terms, dates)', url: 'https://www.careerpower.in/blog/bank-of-baroda-recruitment-2026' },
+      { label: 'FreeJobAlert summary (advt no., 138 posts, fee, dates)', url: 'https://www.freejobalert.com/articles/bob-recruitment-2026-deputy-manager-assistant-vice-president-3088536' },
+    ],
+    checked: CHECKED_DEC9,
+  },
+  {
     id: 'bob-ai-engineer-cs-105-2026',
     title: 'Manager – AI Engineer & Company Secretariat officers (105 posts)',
     org: 'Bank of Baroda (Advt. BOB/HRM/REC/ADVT/2026/22)',
@@ -600,6 +644,27 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'BankersAdda summary (posts, age per post, dates)', url: 'https://www.bankersadda.com/bank-of-baroda-recruitment-2026-out/' },
     ],
     checked: CHECKED_DEC8,
+  },
+  {
+    id: 'wbpsc-veterinary-officer-237-2026',
+    title: 'Veterinary Officer, Block Livestock Development Officer & Assistant Director (237 posts)',
+    org: 'West Bengal Public Service Commission (Advt. 07/2026)',
+    group: 'State',
+    posts: '237 (combined across Veterinary Officer, BLDO and three Assistant Director posts)',
+    qualification: 'B.V.Sc. & A.H. or B.V.Sc. (or another qualification listed under the Indian Veterinary Council Act, 1984), plus registration with the West Bengal Veterinary Council — not any degree',
+    anyGraduate: false,
+    age: 'Up to 41 as on 1 Jan 2026 (relaxation for reserved categories and serving govt/contract veterinary doctors)',
+    lastDateISO: '2026-12-29T15:00:00+05:30',
+    lastDateNote: 'Online form opens 9 Dec and closes 29 Dec 2026 at 3:00 pm.',
+    fee: 'No fee',
+    location: 'West Bengal',
+    applyUrl: 'https://psc.wb.gov.in',
+    whatYouDo: 'Government vet and livestock officer in West Bengal — treating animals, running block livestock programmes and animal-resources research.',
+    sources: [
+      { label: 'PW news summary (advt no., posts, qualification, age, 3 pm close)', url: 'https://www.pw.live/news/wbpsc-veterinary-officer-recruitment-2026' },
+      { label: 'Adda247 summary (237 posts, dates, no fee)', url: 'https://www.adda247.com/exams/west-bengal/wbpsc-veterinary-officer-recruitment-2026/' },
+    ],
+    checked: CHECKED_DEC9,
   },
   {
     id: 'bpsc-aedo-935-2026',
