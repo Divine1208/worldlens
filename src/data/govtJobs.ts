@@ -1,6 +1,6 @@
 /**
  * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026,
- * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026, entries marked CHECKED_DEC8 added on 8 Dec 2026, entries marked CHECKED_DEC9 added on 9 Dec 2026.
+ * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026, entries marked CHECKED_DEC8 added on 8 Dec 2026, entries marked CHECKED_DEC9 added on 9 Dec 2026, entries marked CHECKED_DEC10 added on 10 Dec 2026.
  * Details were cross-checked across job-news sites (named in `sources`) because most official
  * recruitment pages are PDFs that could not be opened from our build machine. Every card therefore
  * says "Confirm on the official site" and links the official apply page. Nothing is invented:
@@ -39,6 +39,7 @@ const CHECKED_DEC6 = '2026-12-06';
 const CHECKED_DEC7 = '2026-12-07';
 const CHECKED_DEC8 = '2026-12-08';
 const CHECKED_DEC9 = '2026-12-09';
+const CHECKED_DEC10 = '2026-12-10';
 
 export const OPEN_JOBS: GovtJob[] = [
   {
@@ -370,6 +371,28 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC2,
   },
   {
+    id: 'wbpsc-audit-accounts-20-2026',
+    title: 'West Bengal Audit & Accounts Service officer (20 posts)',
+    org: 'West Bengal Public Service Commission (Advt. 18/2023 — detailed notice released 2 Dec 2026)',
+    group: 'State',
+    posts: '20 (UR 9, SC 4, EWS 3, OBC 2, ST 2)',
+    qualification: 'Any one of: B.Com degree; membership of ICAI (CA) or ICMAI (CMA); or a 2-year full-time MBA/PGDM in Finance (or equivalent finance PG). Not any degree',
+    anyGraduate: false,
+    age: 'Up to 41 as on 1 Jan 2023 (born on or after 2 Jan 1982) — the old advert date is kept; 5 years’ relaxation WB SC/ST, 3 WB OBC, PwBD up to 45',
+    lastDateISO: '2026-12-22T15:00:00+05:30',
+    lastDateNote: 'Sources disagree on the last date: GovtJobGuru and the Adda247 introduction say 22 Dec 2026, but Adda247’s dates table and CareerPower say 22 Feb 2027 (3 pm), with edits 25–27 Feb. We show the earlier date so you don’t miss it — check psc.wb.gov.in for the real one.',
+    fee: 'Nil per Adda247 (CareerPower is unclear) — check the notice',
+    location: 'West Bengal',
+    applyUrl: 'https://psc.wb.gov.in',
+    whatYouDo: 'Gazetted state finance officer — auditing and keeping the accounts of West Bengal government departments and bodies.',
+    sources: [
+      { label: 'Adda247 summary (posts, qualification, age, fee, conflicting dates)', url: 'https://www.adda247.com/exams/west-bengal/wbpsc-audit-and-accounts-service-recruitment/' },
+      { label: 'CareerPower summary (posts, qualification, 22 Feb 2027 last date)', url: 'https://www.careerpower.in/blog/wbpsc-audit-and-accounts-service-recruitment-2026' },
+      { label: 'GovtJobGuru graduate-jobs table (WBPSC, 20 posts, 22-12-26)', url: 'https://govtjobguru.in/jobs-by-qualification/jobs-for-graduate/' },
+    ],
+    checked: CHECKED_DEC10,
+  },
+  {
     id: 'upsc-cds-1-2027',
     title: 'Combined Defence Services (CDS) I 2027 — Army, Navy & Air Force officer entry (451 posts)',
     org: 'UPSC (for IMA Dehradun, INA Ezhimala, AFA Hyderabad, OTA Chennai)',
@@ -412,6 +435,28 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'Adda247 summary (vacancies, age, pay levels)', url: 'https://www.adda247.com/exams/delhi/du-technical-assistant-recruitment-2026/' },
     ],
     checked: CHECKED_DEC7,
+  },
+  {
+    id: 'cspdcl-graduate-apprentice-73-2026',
+    title: 'Graduate Apprentice (Engineering & Non-Engineering) and Diploma Apprentice — 73 seats, 1-year paid apprenticeship',
+    org: 'Chhattisgarh State Power Distribution Company Ltd (CSPDCL) — Advt. 02-06/TA-GA-27/SE-I/2026-27/789 (revised 27 Nov 2026)',
+    group: 'PSU',
+    posts: '73 in total (split between Graduate Engineering, Graduate Non-Engineering and Diploma not given in the summaries)',
+    qualification: 'Non-Engineering Graduate Apprentice: B.A., B.Sc., B.Com., BBA, BCA or B.Pharm. Engineering Graduate Apprentice: B.E./B.Tech; Diploma Apprentice: engineering diploma. Degree must be no more than 5 years old. You must register on the NATS portal first; a domicile certificate is asked for',
+    anyGraduate: true,
+    age: 'Not stated in the summaries we checked — see notification',
+    lastDateISO: '2026-12-24T17:00:00+05:30',
+    lastDateNote: 'Offline application — the form must REACH CSPDCL, Kota Road, Gudhiyari, Raipur by 24 Dec 2026 (office hours 10 am–5 pm). Write your NATS enrolment ID on the form and envelope. Apprenticeship only — no job guarantee.',
+    fee: 'Not stated in the summaries we checked',
+    location: 'Chhattisgarh (Raipur)',
+    applyUrl: 'https://nats.education.gov.in',
+    infoUrl: 'https://web.cspdcl.co.in/#/FrmViewRecruitment',
+    whatYouDo: 'One year of paid training (₹12,300 a month for graduates, ₹10,800 for diploma holders) at Chhattisgarh’s state electricity distribution company.',
+    sources: [
+      { label: 'FreeJobAlert summary (advt no., 73 posts, degrees accepted, stipend, offline address, 24 Dec)', url: 'https://www.freejobalert.com/articles/cspdcl-recruitment-2026-graduate-apprentice-diploma-apprentice-3085639' },
+      { label: 'JobYaari summary (stipends, NATS step, domicile certificate, 24 Dec)', url: 'https://www.jobyaari.com/blogdetails/cspdcl-apprentice-recruitment-2026-73-graduate-diploma-apprentice-posts' },
+    ],
+    checked: CHECKED_DEC10,
   },
   {
     id: 'rbi-grade-a-2026',
