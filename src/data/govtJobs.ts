@@ -1,6 +1,6 @@
 /**
  * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026,
- * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026, entries marked CHECKED_DEC8 added on 8 Dec 2026, entries marked CHECKED_DEC9 added on 9 Dec 2026, entries marked CHECKED_DEC10 added on 10 Dec 2026.
+ * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026, entries marked CHECKED_DEC8 added on 8 Dec 2026, entries marked CHECKED_DEC9 added on 9 Dec 2026, entries marked CHECKED_DEC10 added on 10 Dec 2026, entries marked CHECKED_DEC11 added on 11 Dec 2026.
  * Details were cross-checked across job-news sites (named in `sources`) because most official
  * recruitment pages are PDFs that could not be opened from our build machine. Every card therefore
  * says "Confirm on the official site" and links the official apply page. Nothing is invented:
@@ -40,6 +40,7 @@ const CHECKED_DEC7 = '2026-12-07';
 const CHECKED_DEC8 = '2026-12-08';
 const CHECKED_DEC9 = '2026-12-09';
 const CHECKED_DEC10 = '2026-12-10';
+const CHECKED_DEC11 = '2026-12-11';
 
 export const OPEN_JOBS: GovtJob[] = [
   {
@@ -308,6 +309,27 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC1,
   },
   {
+    id: 'hurl-e-06-2026',
+    title: 'Engineers, Managers, Junior Engineer Assistants & contract officers (80 posts, experienced candidates)',
+    org: 'Hindustan Urvarak & Rasayan Ltd (HURL) — Advt. E/06/2026',
+    group: 'PSU',
+    posts: '80 (19 regular executive, 40 regular non-executive, 21 fixed-term contract)',
+    qualification: 'Executive posts: full-time B.E./B.Tech (60%) in Chemical, Mechanical, Electrical or Instrumentation, or CS/IT/MCA for SAP posts, or MBA/MSW/PG in HR — plus post-qualification experience. Contract posts: graduate with MBA (CSR, Marketing), ex-commissioned officer or JCO/SNCO (Security), or MBBS. Junior Engineer Assistant posts need a diploma. Not any degree, and not for freshers',
+    anyGraduate: false,
+    age: 'Upper limit 28–55 depending on post, as on 30 Sep 2026 (e.g. Assistant Engineer 28, Engineer 30, Sr Engineer 32); 5 years’ relaxation for PSU/government employees except Security',
+    lastDateISO: '2026-12-18T17:00:00+05:30',
+    lastDateNote: 'Online form opened 1 Dec 2026, 1:00 pm. Fee not stated in the notice — check the form.',
+    location: 'HURL fertiliser plants and offices (posting as per notification)',
+    applyUrl: 'https://hrms.hurl.net.in/jobs',
+    infoUrl: 'https://www.hurl.net.in/careers/',
+    whatYouDo: 'Run and maintain ammonia-urea fertiliser plants, or work in SAP, HR, marketing, CSR, security or medical roles at a Coal India–NTPC–IOCL joint venture.',
+    sources: [
+      { label: 'FreeJobAlert summary (advt no., post split, qualifications, ages, dates, apply link)', url: 'https://www.freejobalert.com/articles/hurl-recruitment-2026-assistant-engineer-engineer-3088319' },
+      { label: 'GovtJobsAlert summary (same post split and dates)', url: 'https://govtjobsalert.in/hurl-engineer-manager-recruitment-2026/' },
+    ],
+    checked: CHECKED_DEC11,
+  },
+  {
     id: 'sbi-rajbhasha-adhikari-2026',
     title: 'Rajbhasha Adhikari (Official Language Officer) — 21 posts',
     org: 'State Bank of India',
@@ -327,6 +349,28 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'FreeJobAlert listing (21 posts, last date 20-12-2026)', url: 'https://www.freejobalert.com/latest-notifications/' },
     ],
     checked: CHECKED_DEC2,
+  },
+  {
+    id: 'bel-ghaziabad-te-to-155-2026',
+    title: 'Trainee Engineer-I & Trainee Officer-I — 155 temporary posts (Ghaziabad unit)',
+    org: 'Bharat Electronics Ltd (BEL), Ghaziabad — Advt. 12949/HR/GAD/TE/09',
+    group: 'PSU',
+    posts: '155 (Trainee Engineer-I 146: Electronics 110, Mechanical 32, Computer Science 2, Electrical 2 · Trainee Officer-I 9: Finance 5, HR 2, Hindi 1, MSW 1)',
+    qualification: 'Trainee Engineer: 4-year B.E./B.Tech/B.Sc (Engg) in the listed branch (pass class). Trainee Officer: MBA Finance; or graduation + 2-year MBA/PG in HR; or MA Hindi; or graduation + 2-year PG in Social Work/Rural Development. Final-year students not eligible. Not any degree',
+    anyGraduate: false,
+    age: 'Up to 28 for General/EWS as on 1 Dec 2026 (OBC-NCL 31, SC/ST 33; PwBD +10)',
+    lastDateISO: '2026-12-20T23:59:00+05:30',
+    lastDateNote: 'Registration opened 10 Dec 2026. Written test on 27 Dec 2026 (report 8:30 am). Pay ₹40,000 → ₹45,000 → ₹50,000 a month over three years.',
+    fee: '₹150 + 18% GST (nil for SC/ST/PwBD)',
+    location: 'Ghaziabad, Uttar Pradesh (and project sites)',
+    applyUrl: 'https://jobapply.in/bel2026gzbteto/',
+    infoUrl: 'https://bel-india.in',
+    whatYouDo: 'Work on radar, communication and defence-electronics projects (engineers) or finance, HR and official-language work (officers) at a defence PSU.',
+    sources: [
+      { label: 'Adda247 summary (advt no., post split, qualifications, age, fee, pay, dates)', url: 'https://www.adda247.com/engineering-jobs/bel-trainee-engineer-recruitment-out/' },
+      { label: 'FreeJobAlert summary (dated 10 Dec 2026; written test 27 Dec)', url: 'https://www.freejobalert.com/articles/bel-recruitment-2026-apply-online-for-155-trainee-engineer-trainee-officer-posts-3089301' },
+    ],
+    checked: CHECKED_DEC11,
   },
   {
     id: 'cdb-35-posts-2026',
@@ -710,6 +754,27 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'Adda247 summary (237 posts, dates, no fee)', url: 'https://www.adda247.com/exams/west-bengal/wbpsc-veterinary-officer-recruitment-2026/' },
     ],
     checked: CHECKED_DEC9,
+  },
+  {
+    id: 'biada-92-contract-2026',
+    title: 'Area Officer (60), Managers & specialists — 92 contract posts',
+    org: 'Bihar Industrial Area Development Authority (BIADA)',
+    group: 'State',
+    posts: '92 (Area Officer 60; Manager — Accounts 2, Legal 2, HR 2, Land Allotment 1, Industrial Development 5, Technical Civil 4, Technical Electrical 6, Planning 2, IT 2; 3D Visualizer 1, Land Surveyor 2, GIS Expert 1, Draftsman 2)',
+    qualification: 'Area Officer: graduate (or MBA/MCA/BBA/BCA/diploma) in Commerce, Economics, Statistics, Labour Welfare or Business Development. Managers: MBA/PGDM, LLB, B.E./B.Tech, MCA or Master’s in Planning depending on the post. Every post needs 3–6 years’ experience. Not any degree',
+    anyGraduate: false,
+    age: 'Up to 45 as on 30 Nov 2026 (one summary; 50 for working BIADA staff) — another summary says age is in the general instructions, so check',
+    lastDateISO: '2026-12-31T17:00:00+05:30',
+    lastDateNote: 'Online form opened 10 Dec 2026, 10:00 am; closes 31 Dec 2026, 5:00 pm. Contract appointment.',
+    fee: '₹1,000 (one summary; the other says the notice does not state a fee)',
+    location: 'Bihar (BIADA head office, Patna, and regional offices)',
+    applyUrl: 'https://biada1.bihar.gov.in/Recruitment.aspx',
+    whatYouDo: 'Manage industrial estates in Bihar — land allotment, investor support, accounts, legal, engineering and planning work.',
+    sources: [
+      { label: 'FreeJobAlert summary (post split, qualifications, dates, online-only)', url: 'https://www.freejobalert.com/articles/biada-recruitment-2026-manager-area-officer-3088972' },
+      { label: 'GovtJobsAlert summary (age, ₹1,000 fee, dates)', url: 'https://govtjobsalert.in/biada-recruitment-2026-area-officer-manager/' },
+    ],
+    checked: CHECKED_DEC11,
   },
   {
     id: 'bpsc-aedo-935-2026',
