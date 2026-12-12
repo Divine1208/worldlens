@@ -7,6 +7,7 @@ import { installFetchMock, NOW } from './fixtures';
 import { clearHttpCache } from '../adapters/http';
 import { STORAGE_KEYS } from '../config';
 import { DEFAULT_VAULT } from '../lib/storage';
+import { OPEN_JOBS } from '../data/govtJobs';
 
 function mount() {
   return render(
@@ -91,9 +92,11 @@ describe('E2E primary user journey', () => {
     // 9. Govt jobs — official apply link + my status
     await user.click(screen.getAllByRole('button', { name: /^Govt Jobs$/ })[0]);
     expect(await screen.findByRole('heading', { name: 'Government Jobs' })).toBeInTheDocument();
-    const exim = screen.getByText('Management Trainee & Manager').closest('div.rounded-2xl') as HTMLElement;
-    expect(within(exim).getByRole('link', { name: /Apply on official site/ })).toHaveAttribute('href', 'https://www.eximbankindia.in/careers');
-    await user.selectOptions(within(exim).getByLabelText(/My status for/), 'Applied');
+    // the hand-checked list changes daily, so use whichever open job has the latest last date
+    const job = [...OPEN_JOBS].sort((a, b) => Date.parse(b.lastDateISO) - Date.parse(a.lastDateISO))[0];
+    const jobCard = screen.getByText(job.title).closest('div.rounded-2xl') as HTMLElement;
+    expect(within(jobCard).getByRole('link', { name: /Apply on official site/ })).toHaveAttribute('href', job.applyUrl);
+    await user.selectOptions(within(jobCard).getByLabelText(/My status for/), 'Applied');
     // full live list of graduate jobs (10th/12th-only and expired rows are filtered out)
     expect(await screen.findByText('Member (Water Supply)', {}, { timeout: 4000 })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Details & apply/ })).toHaveAttribute('href', 'https://djb.example/notice.pdf');
