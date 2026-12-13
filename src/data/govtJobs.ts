@@ -1,6 +1,6 @@
 /**
  * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026,
- * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026, entries marked CHECKED_DEC8 added on 8 Dec 2026, entries marked CHECKED_DEC9 added on 9 Dec 2026, entries marked CHECKED_DEC10 added on 10 Dec 2026, entries marked CHECKED_DEC11 added on 11 Dec 2026, entries marked CHECKED_DEC12 added on 12 Dec 2026.
+ * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026, entries marked CHECKED_DEC8 added on 8 Dec 2026, entries marked CHECKED_DEC9 added on 9 Dec 2026, entries marked CHECKED_DEC10 added on 10 Dec 2026, entries marked CHECKED_DEC11 added on 11 Dec 2026, entries marked CHECKED_DEC12 added on 12 Dec 2026, entries marked CHECKED_DEC13 added on 13 Dec 2026.
  * Details were cross-checked across job-news sites (named in `sources`) because most official
  * recruitment pages are PDFs that could not be opened from our build machine. Every card therefore
  * says "Confirm on the official site" and links the official apply page. Nothing is invented:
@@ -42,30 +42,9 @@ const CHECKED_DEC9 = '2026-12-09';
 const CHECKED_DEC10 = '2026-12-10';
 const CHECKED_DEC11 = '2026-12-11';
 const CHECKED_DEC12 = '2026-12-12';
+const CHECKED_DEC13 = '2026-12-13';
 
 export const OPEN_JOBS: GovtJob[] = [
-  {
-    id: 'sbi-security-officer-60-2026',
-    title: 'Manager (Security) & Deputy Manager (Security) — 60 posts for ex-defence / paramilitary officers',
-    org: 'State Bank of India (Advt. CRPD/SCO/2026-27/28)',
-    group: 'Banking',
-    posts: '60 (UR 25, OBC 16, SC 9, EWS 6, ST 4) — Manager and Deputy Manager combined',
-    qualification: 'Graduate in any subject — but you must also be a serving/former commissioned officer: Manager needs Major (or equivalent) with 10+ years’ commissioned service or Deputy Commandant with 10+ years; Deputy Manager needs Captain (or equivalent) with 5+ years or Assistant Commandant with 5+ years. SHAPE-1 medical fitness',
-    anyGraduate: true,
-    age: '25–40 as on 31 Oct 2026; relaxation for reserved categories',
-    lastDateISO: '2026-12-12T23:59:00+05:30',
-    lastDateNote: 'Extended last date (the original window closed earlier; summaries disagree on whether it was 25 Nov or 2 Dec). Closing time not stated for the extension — apply early. Ex-officers only; freshers not eligible.',
-    fee: '₹750 (Nil for SC/ST)',
-    location: 'All India',
-    applyUrl: 'https://ibpsreg.ibps.in/sbirscooct26/',
-    infoUrl: 'https://sbi.bank.in/web/careers/current-openings',
-    whatYouDo: 'Security officer at India’s largest bank — branch and office security, risk and investigations.',
-    sources: [
-      { label: 'FreeJobAlert summary (advt no., experience rules, extended last date 12 Dec)', url: 'https://www.freejobalert.com/articles/sbi-manager-security-deputy-manager-security-recruitment-2026-3078308' },
-      { label: 'GovtJobGuru bank-jobs table (60 posts, any graduate, “Last Date Extended” 12-12-26)', url: 'https://govtjobguru.in/government-jobs-openings/' },
-    ],
-    checked: CHECKED_DEC6,
-  },
   {
     id: 'nsic-manager-83-2026',
     title: 'Assistant Manager (freshers, GATE / CA / MBA-Finance) and Deputy Manager to General Manager — 83 posts',
@@ -300,6 +279,28 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC11,
   },
   {
+    id: 'mbpa-graduate-apprentice-48-2026',
+    title: 'Graduate Apprentice — 48 seats, 1-year paid apprenticeship (any degree)',
+    org: 'Mumbai Port Authority — Apprentice Training Centre',
+    group: 'Central Govt',
+    posts: '48 Graduate Apprentice seats (no category-wise split given)',
+    qualification: 'Bachelor’s degree in any stream (BA, B.Com, B.Sc, BCA, BE etc.) — and not more than 3 years since you passed, as on 1 Nov 2026. Must register on the NATS 2.0 portal first',
+    anyGraduate: true,
+    age: '18–25 as on 1 Nov 2026; SC/ST 5, OBC 3, PwD 10 years’ relaxation',
+    lastDateISO: '2026-12-18T17:00:00+05:30',
+    lastDateNote: 'Offline: the filled form (with NATS number, fee UTR and documents) must reach the Apprentice Training Centre, Bhandar Bhavan, Mazgaon (East), Mumbai by 18 Dec 2026, 5 pm. Apprenticeship, not a permanent job.',
+    fee: '₹100 form fee, by NEFT only',
+    location: 'Mumbai',
+    applyUrl: 'https://nats.education.gov.in',
+    infoUrl: 'https://www.mumbaiport.gov.in',
+    whatYouDo: 'One year of paid on-the-job training (₹12,300/month: ₹6,150 port + ₹6,150 govt share) in office work at one of India’s major ports.',
+    sources: [
+      { label: 'FreeJobAlert summary (eligibility, age, stipend, how to apply, 18 Dec 5 pm)', url: 'https://www.freejobalert.com/articles/mbpa-graduate-apprentice-recruitment-2026-3082401' },
+      { label: 'GovtJobGuru graduate-jobs table (48 posts, B.A/B.Com/BCA/B.Sc, deadline 18-12-26)', url: 'https://govtjobguru.in/jobs-by-qualification/jobs-for-graduate/' },
+    ],
+    checked: CHECKED_DEC13,
+  },
+  {
     id: 'nlc-executive-145-2026',
     title: 'Executive Engineer, Deputy Manager (HR / Legal), Scientific & Security officers — 145 experienced posts',
     org: 'NLC India Ltd — Advt. 11/2026',
@@ -320,6 +321,28 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'Engineers Academy summary (advt no., 145 posts, grade-wise split)', url: 'https://www.engineersacademy.org/blog/nlc-executive-recruitment-2026/' },
     ],
     checked: CHECKED_DEC12,
+  },
+  {
+    id: 'iocl-panipat-apprentice-324-2026',
+    title: 'Trade & Technician Apprentices — 324 seats incl. Secretarial Assistant for any graduate (1-year paid apprenticeship)',
+    org: 'Indian Oil Corporation Ltd — Panipat Refinery & Petrochemical Complex (Advt. PR/P/Apprentice/61(2026-27))',
+    group: 'PSU',
+    posts: '324 (Attendant Operator 60, Fitter 50, Technician Apprentices 171, Secretarial Assistant 26 — 19 Panipat + 7 New Delhi, Accountant 1, Data Entry Operator 16)',
+    qualification: 'Graduate seats: Secretarial Assistant needs a 3-year BA, B.Sc or B.Com; Accountant needs B.Com; Attendant Operator needs B.Sc with Maths, Physics, Chemistry or Industrial Chemistry. 50% marks (45% SC/PwBD). Other seats need ITI, a diploma or Class 12',
+    anyGraduate: true,
+    age: '18–24 as on 30 Nov 2026; OBC-NCL 3, SC 5, PwBD 10 years’ relaxation',
+    lastDateISO: '2026-12-20T17:00:00+05:30',
+    lastDateNote: 'Two steps, both by 20 Dec 2026, 5 pm: apply on NAPS (trade) or NATS (technician) AND submit IOCL’s Microsoft Form from the Apprenticeships page. Apply for one trade only. Selection on marks, no written test.',
+    fee: 'Not stated',
+    location: 'Panipat (Haryana) and New Delhi',
+    applyUrl: 'https://www.apprenticeshipindia.gov.in',
+    infoUrl: 'https://iocl.com/Apprenticeships',
+    whatYouDo: 'Paid on-the-job training at a big oil refinery — for graduates, mainly office/secretarial work.',
+    sources: [
+      { label: 'FreeJobAlert summary (advt no., post-wise seats, qualifications, age, dates)', url: 'https://www.freejobalert.com/articles/iocl-panipat-refinery-apprentice-recruitment-2026-3087632' },
+      { label: 'GovtJobGuru graduate-jobs table (324 posts, B.A/B.Com/B.Sc, deadline 20-12-26)', url: 'https://govtjobguru.in/jobs-by-qualification/jobs-for-graduate/' },
+    ],
+    checked: CHECKED_DEC13,
   },
   {
     id: 'sbi-rajbhasha-adhikari-2026',
@@ -450,6 +473,28 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'PW news (2 Dec start, 22 Dec close, exam 11 Apr)', url: 'https://www.pw.live/news/upsc-cds-1-2027-notification-date-application-form-exam-date' },
     ],
     checked: CHECKED_DEC3,
+  },
+  {
+    id: 'ccl-apprentice-1181-2026',
+    title: 'Apprentices — 1,181 seats incl. 200 Graduate Apprentices (engineering, B.Com, BBA/BCA, nursing)',
+    org: 'Central Coalfields Ltd (CCL, Coal India) — Advt. CCL/Apprenticeship/Advertisement/2026-27',
+    group: 'PSU',
+    posts: '1,181 (539 Trade, 56 Fresher, 386 Technician, 200 Graduate: Non-Mining Engg 100, Mining Engg 40, B.Com 35, BBA/BCA 20, B.Sc Nursing 5)',
+    qualification: 'Graduate seats need a specific degree — engineering (listed branches), B.Com, BBA/BCA or B.Sc Nursing; engineering degree passed after 2022. Not any degree. Other seats need ITI, diploma or Class 10/12',
+    anyGraduate: false,
+    age: 'Trade 18–27, Fresher 18–22 (UR) as on 1 Dec 2026; no separate limit printed for graduates; OBC-NCL 3, SC/ST 5 years’ relaxation',
+    lastDateISO: '2026-12-22T23:59:00+05:30',
+    lastDateNote: 'Apply by 22 Dec 2026 (closing time not stated) — graduates on the NATS portal (select CENTRAL COALFIELDS LIMITED), others on NAPS. Registering on the portal alone is not an application. Apprenticeship, not a permanent job.',
+    fee: 'Not stated',
+    location: 'CCL units in Jharkhand',
+    applyUrl: 'https://nats.education.gov.in',
+    infoUrl: 'https://www.centralcoalfields.in',
+    whatYouDo: 'One year of paid training at a Coal India subsidiary — ₹12,300/month for graduate apprentices.',
+    sources: [
+      { label: 'FreeJobAlert summary (seat split, qualifications, age, stipend, 22 Dec)', url: 'https://www.freejobalert.com/articles/ccl-apprentice-recruitment-2026-3087061' },
+      { label: 'GovtJobGuru detail page (advt no., NATS/NAPS steps, dates, official PDF)', url: 'https://govtjobguru.in/jobs/ccl-apprentice-recruitment-2026/' },
+    ],
+    checked: CHECKED_DEC13,
   },
   {
     id: 'du-technical-assistant-112-2026',
@@ -854,6 +899,28 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC3,
   },
   {
+    id: 'tifr-hyderabad-clerk-2026',
+    title: 'Clerk (A) & Project Clerk (A) — 12 posts, plus 13 technical/scientific posts',
+    org: 'Tata Institute of Fundamental Research, Hyderabad (Dept. of Atomic Energy) — Advt. 2026/06',
+    group: 'Central Govt',
+    posts: '25 in all — 11 Project Clerk (A), 1 Clerk (A), 2 Work Assistant, and 11 engineer / scientific officer / assistant posts',
+    qualification: 'Clerk posts: any graduate with 50% marks, typing and a computer certificate, plus 1 year of clerical experience. Other posts need specific degrees or diplomas',
+    anyGraduate: true,
+    age: 'Clerk (A) up to 28; Project Clerk up to 45 (most project posts) — as on 1 Jan 2027',
+    lastDateISO: '2027-01-01T17:00:00+05:30',
+    lastDateNote: 'Online form opened 12 Dec 2026, 10 am and closes 1 Jan 2027, 5 pm. Project Clerk is a project (contract) post; Clerk (A) is regular Level-3.',
+    fee: 'Nil',
+    location: 'Hyderabad',
+    applyUrl: 'https://recruitment.tifrh.res.in/',
+    infoUrl: 'https://www.tifrh.res.in',
+    whatYouDo: 'Office and accounts work at a national research institute — ₹47,749/month (Clerk A) or ₹42,200/month consolidated (Project Clerk).',
+    sources: [
+      { label: 'Adda247 summary (advt no., post-wise table, dates, nil fee)', url: 'https://www.adda247.com/exams/telangana/tifr-hyderabad-recruitment-2026/' },
+      { label: 'HelloScholar summary (clerk counts, pay, age, 1 Jan 5 pm)', url: 'https://helloscholar.in/tifr-hyderabad-recruitment-2026/' },
+    ],
+    checked: CHECKED_DEC13,
+  },
+  {
     id: 'up-police-si-1668-2026',
     title: 'Sub-Inspector (Civil Police) & Platoon Commander (PAC / Special Security Force) — 1,668 posts',
     org: 'UP Police Recruitment & Promotion Board (Advt. PRPB-B (SI Cadre)-25/2026)',
@@ -982,6 +1049,27 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'FreeJobAlert summary (qualification, 60% rule, GATE optional, pay)', url: 'https://www.freejobalert.com/articles/barc-oces-dgfs-recruitment-2027-3088340' },
     ],
     checked: CHECKED_DEC8,
+  },
+  {
+    id: 'isi-apprentice-52-2026',
+    title: 'Graduate & Technician Apprentices — 52 seats incl. 14 Administrative Services for any graduate (1-year paid)',
+    org: 'Indian Statistical Institute (ISI), MoSPI — Advt. ISI/Apprenticeship/2026-27/01',
+    group: 'Central Govt',
+    posts: '52 tentative (Library Science & Archives 14, Administrative Services 14, Electrical 8, Accounts & Audit 7, IT/Networking 5, Civil 4)',
+    qualification: 'Administrative Services: any bachelor’s degree. Accounts: B.Com. Library: degree in library science/museology/archives. IT: BCA, B.Sc (CS/IT) or IT diploma. Civil/Electrical: B.E./B.Tech or diploma. Degree must be completed in 2024, 2025 or 2026; no earlier apprenticeship',
+    anyGraduate: true,
+    age: '18–25 as on 21 Jan 2027; relaxation for SC/ST/OBC-NCL/PwBD',
+    lastDateISO: '2027-01-21T23:59:00+05:30',
+    lastDateNote: 'Online Google Form by 21 Jan 2027 (time not stated), then post the signed printout to the ISI centre — the summary gives two different hard-copy dates (17 Jan and 28 Jan 2027), so send it by 17 Jan to be safe. Only one job-news summary could be read; confirm on isical.ac.in.',
+    fee: 'Not stated',
+    location: 'ISI Kolkata, Delhi, Bangalore, Chennai and Tezpur',
+    applyUrl: 'https://www.isical.ac.in',
+    infoUrl: 'https://www.isical.ac.in/public/jobs?page=1',
+    whatYouDo: 'One year of paid training at a top statistics institute — ₹12,300/month for graduates (₹10,900 for diploma holders).',
+    sources: [
+      { label: 'FreeJobAlert summary (advt no., seat split, eligibility, age, stipend, dates)', url: 'https://www.freejobalert.com/articles/isi-recruitment-2026-administrative-services-apprentice-3090008' },
+    ],
+    checked: CHECKED_DEC13,
   },
 ];
 
