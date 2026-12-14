@@ -1,6 +1,6 @@
 /**
  * Government jobs for graduates — checked on 29 Nov 2026; entries marked CHECKED_TODAY re-checked / added on 30 Nov 2026,
- * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026, entries marked CHECKED_DEC8 added on 8 Dec 2026, entries marked CHECKED_DEC9 added on 9 Dec 2026, entries marked CHECKED_DEC10 added on 10 Dec 2026, entries marked CHECKED_DEC11 added on 11 Dec 2026, entries marked CHECKED_DEC12 added on 12 Dec 2026, entries marked CHECKED_DEC13 added on 13 Dec 2026.
+ * entries marked CHECKED_DEC1 added on 1 Dec 2026, entries marked CHECKED_DEC2 added on 2 Dec 2026, entries marked CHECKED_DEC3 added on 3 Dec 2026, entries marked CHECKED_DEC4 added on 4 Dec 2026, entries marked CHECKED_DEC5 added or re-checked on 5 Dec 2026, entries marked CHECKED_DEC6 added on 6 Dec 2026, entries marked CHECKED_DEC7 added on 7 Dec 2026, entries marked CHECKED_DEC8 added on 8 Dec 2026, entries marked CHECKED_DEC9 added on 9 Dec 2026, entries marked CHECKED_DEC10 added on 10 Dec 2026, entries marked CHECKED_DEC11 added on 11 Dec 2026, entries marked CHECKED_DEC12 added on 12 Dec 2026, entries marked CHECKED_DEC13 added on 13 Dec 2026, entries marked CHECKED_DEC14 added on 14 Dec 2026.
  * Details were cross-checked across job-news sites (named in `sources`) because most official
  * recruitment pages are PDFs that could not be opened from our build machine. Every card therefore
  * says "Confirm on the official site" and links the official apply page. Nothing is invented:
@@ -43,6 +43,7 @@ const CHECKED_DEC10 = '2026-12-10';
 const CHECKED_DEC11 = '2026-12-11';
 const CHECKED_DEC12 = '2026-12-12';
 const CHECKED_DEC13 = '2026-12-13';
+const CHECKED_DEC14 = '2026-12-14';
 
 export const OPEN_JOBS: GovtJob[] = [
   {
@@ -212,6 +213,29 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'GovtJobGuru summary (posts, qualifications)', url: 'https://govtjobguru.in/jobs/itpo-recruitment-2026/' },
     ],
     checked: CHECKED_DEC1,
+  },
+  {
+    id: 'gprb-psi-jailer-241-2026',
+    title: 'Unarmed Police Sub-Inspector (PSI) & Jailer Gr-II (Female) — 241 posts',
+    org: 'Gujarat Police Recruitment Board (GPRB) — Advt. GPRB/202627/4',
+    group: 'State',
+    posts: '241 (225 Unarmed PSI + 16 Jailer Gr-II for women). The same drive also has 12,900+ Constable / Jail Sipahi / technical posts that need only 12th pass',
+    qualification: 'Bachelor’s degree in any subject from a recognised university (physical standards and tests also apply)',
+    anyGraduate: true,
+    age: 'PSI up to 35 as on 16 Dec 2026 (one summary; the other does not state it) — relaxation for women and reserved categories',
+    lastDateISO: '2026-12-16T23:59:00+05:30',
+    lastDateNote: 'Online form opened 26 Nov 2026 (2 pm) and closes 16 Dec 2026, 11:59 pm. One summary says the fee can be paid until 19 Dec 2026 — but submit the form by 16 Dec.',
+    fee: '₹100 + bank charges for General; nil for EWS, SEBC, SC, ST and ex-servicemen (per one summary)',
+    location: 'Gujarat',
+    applyUrl: 'https://ojas.gujarat.gov.in',
+    infoUrl: 'https://gprb.gujarat.gov.in',
+    whatYouDo: 'Police Sub-Inspector (or women’s jail officer) in Gujarat — ₹49,600/month fixed pay for the first five years, per one summary.',
+    sources: [
+      { label: 'Campus Reality summary (advt nos., post-wise split, any-degree qualification, PSI age, fee, 16 Dec 11:59 pm deadline)', url: 'https://campusreality.in/notification/gujarat-police-recruitment-2026/' },
+      { label: 'CareerIndia summary (225 PSI + 16 Jailer, bachelor’s degree, 26 Nov–16 Dec 11:59 pm window, OJAS)', url: 'https://www.careerindia.com/news/gujarat-police-jobs-2026-online-registration-starts-november-26-for-13-152-posts-069113.html' },
+      { label: 'DeshGujarat news (241 = 225 PSI + 16 female Jailer, opening 26 Nov)', url: 'https://deshgujarat.com/2026/11/24/gujarat-police-recruitment-12752-constable-and-241-psi-vacancies-announced/' },
+    ],
+    checked: CHECKED_DEC14,
   },
   {
     id: 'asrb-t3-t4-1393-2026',
@@ -388,6 +412,28 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC11,
   },
   {
+    id: 'exim-bank-mt-manager-120-2026',
+    title: 'Management Trainee (90) & Manager MM-II (30) — 120 posts',
+    org: 'Export-Import Bank of India (Exim Bank) — Advt. HRM/MT/M/2026-27/05',
+    group: 'Banking',
+    posts: '120 (90 Management Trainee — 50 of them Banking Operations, 10 Legal, 9 Digital Technology; 30 Manager MM-II)',
+    qualification: 'All with 60% marks. Most MT posts: graduation + 2-year full-time MBA/PGDBA/PGDBM/MMS (Finance / International Business / Foreign Trade) or CA. Legal: LL.B. Digital Technology: B.E./B.Tech (CS/IT/ECE) or MCA. HR, Admin, Compliance, ESG and Communications need their own PG/ACS. Manager posts also need 4 years’ experience. Not any degree',
+    anyGraduate: false,
+    age: 'MT 21–28, Manager 24–30 (as on 1 Nov 2026); SC/ST 5, OBC-NCL 3 years’ relaxation',
+    lastDateISO: '2026-12-20T23:59:00+05:30',
+    lastDateNote: 'Originally 11 Dec 2026; extended to 20 Dec 2026 by Addendum 3 dated 11 Dec. Closing time not stated — apply early.',
+    fee: '₹600 General/OBC; ₹100 SC/ST/PwBD/women (one summary also lists EWS at ₹100)',
+    location: 'Exim Bank offices across India (interview in Mumbai or New Delhi)',
+    applyUrl: 'https://ibpsreg.ibps.in/iebmtmnov26/',
+    infoUrl: 'https://www.eximbankindia.in',
+    whatYouDo: 'Officer at India’s export-finance bank — credit, trade finance, legal, IT. MT gets a ₹65,000/month stipend for one year, then becomes Deputy Manager; ₹3 lakh service bond.',
+    sources: [
+      { label: 'BankersAdda summary (advt no., post-wise split, qualifications, age, fee, extension to 20 Dec by Addendum 3, pay)', url: 'https://www.bankersadda.com/exim-bank-recruitment-2026/' },
+      { label: 'Career Power summary (MT qualifications, age relaxation, fee, extended last date 20 Dec)', url: 'https://www.careerpower.in/blog/exim-bank-recruitment-2026' },
+    ],
+    checked: CHECKED_DEC14,
+  },
+  {
     id: 'cdb-35-posts-2026',
     title: 'Officers, Field Officer, Clerk & more (35 posts)',
     org: 'Coconut Development Board (Ministry of Agriculture)',
@@ -428,6 +474,29 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'PW summary (posts, dates, practice rule)', url: 'https://www.pw.live/judiciary/exams/up-pcs-j-notification' },
     ],
     checked: CHECKED_DEC2,
+  },
+  {
+    id: 'appsc-group-2-720-2026',
+    title: 'Group-II Services — Deputy Tahsildar, Deputy MPDO, GST Officer, Assistant Section Officer, Accountants & more (720 posts)',
+    org: 'Andhra Pradesh Public Service Commission (Notification 37/2026)',
+    group: 'State',
+    posts: '720 (471 Executive — incl. Deputy Tahsildar 203, Deputy MPDO 176, GST Officer 40; 249 Non-Executive — incl. ASO 80, Senior Accountant 91, Junior Accountant 47, Junior Office Assistant 31)',
+    qualification: 'Bachelor’s degree in any subject for most posts. Exceptions: ASO (Finance) needs Maths/Economics/Commerce; ASO (Law) needs a law degree; Senior/Junior Accountant need a degree plus a computer qualification; Excise Sub-Inspector has physical standards',
+    anyGraduate: true,
+    age: '18–44 as on 1 Jul 2026 for most posts (Municipal Commissioner 21–44, Sub-Registrar 20–44, Excise Sub-Inspector 18–30); relaxations by category',
+    lastDateISO: '2026-12-21T23:59:00+05:30',
+    lastDateNote: 'Originally 11 Dec 2026; extended to 21 Dec 2026, 11:59 pm. Summaries say the Commission has ruled out any further extension. Screening test 21 Feb 2027 (offline OMR).',
+    fee: '₹330 (₹250 processing + ₹80 exam fee); SC/ST/BC, PwBD, ex-servicemen, white-card holders and unemployed youth pay only ₹250',
+    location: 'Andhra Pradesh',
+    applyUrl: 'https://portal-psc.ap.gov.in/',
+    infoUrl: 'https://psc.ap.gov.in',
+    whatYouDo: 'Mid-level state government officer in Andhra Pradesh — revenue (Deputy Tahsildar), rural development, GST, cooperatives and Secretariat / accounts work.',
+    sources: [
+      { label: 'Testbook news (notification no., 471/249 split, qualifications, age, fee, extension to 21 Dec 11:59 pm)', url: 'https://testbook.com/news/appsc-group-2-last-date-to-apply-2026/' },
+      { label: 'FreeJobAlert summary (post-wise vacancies, qualifications, age, fee, screening test date)', url: 'https://www.freejobalert.com/articles/appsc-group-ii-recruitment-2026-3073316' },
+      { label: 'KollegeApply news (extension to 21 Dec, no further extension)', url: 'https://news.kollegeapply.com/news/appsc-group-2-last-date-extended-to-december-21' },
+    ],
+    checked: CHECKED_DEC14,
   },
   {
     id: 'wbpsc-audit-accounts-20-2026',
@@ -686,6 +755,27 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC2,
   },
   {
+    id: 'icg-assistant-commandant-2028-batch',
+    title: 'Assistant Commandant (General Duty & Technical) — 2028 batch',
+    org: 'Indian Coast Guard (Ministry of Defence) — CGCAT 2028',
+    group: 'Central Govt',
+    posts: '170 per one summary (119 permanent: 98 GD + 21 Technical; 51 short-service: 42 GD + 9 Technical); another summary lists only the 119 permanent posts',
+    qualification: 'General Duty: bachelor’s degree (60% per one summary) AND Maths and Physics in Class 12. Technical: engineering degree in a listed branch (Mechanical, Marine, Electrical, Electronics etc.) with Maths and Physics in Class 12. Not any degree — 12th-class Maths and Physics are compulsory',
+    anyGraduate: false,
+    age: '21–25 (born 2 Jul 2002 to 1 Jul 2006 per one summary); 5 years’ relaxation SC/ST',
+    lastDateISO: '2026-12-27T11:30:00+05:30',
+    lastDateNote: 'Opened 14 Dec 2026, 11 am. Summaries disagree on the closing time on 27 Dec 2026 — one says 11:30 pm, another 11:30 am — so apply before 11:30 am. Stage I test reported for 16 Jan 2027.',
+    fee: '₹550; nil for SC/ST',
+    location: 'All India (training at INA Ezhimala from early 2028)',
+    applyUrl: 'https://joinindiancoastguard.cdac.in/',
+    whatYouDo: 'Commissioned officer in the Coast Guard — ships, maritime law enforcement, search and rescue.',
+    sources: [
+      { label: 'FreeJobAlert summary (170 posts by entry, qualifications, birth-date range, fee, 14–27 Dec 11:30 pm, apply link)', url: 'https://www.freejobalert.com/articles/indian-coast-guard-assistant-commandant-recruitment-2026-3088228' },
+      { label: 'SarkariResult summary (119 posts, 60% rule, fee, 27 Dec 11:30 am, Stage I date)', url: 'https://www.sarkariresult.com/2026/coast-guard-cgcat-2028/' },
+    ],
+    checked: CHECKED_DEC14,
+  },
+  {
     id: 'npc-technical-assistant-15-2026',
     title: 'Technical Assistant & Technical Assistant (Accounts) — 15 posts',
     org: 'National Productivity Council, DPIIT, Ministry of Commerce & Industry (Advt. NPC/TA/1/2026)',
@@ -942,6 +1032,28 @@ export const OPEN_JOBS: GovtJob[] = [
     checked: CHECKED_DEC5,
   },
   {
+    id: 'cihts-non-teaching-45-2026',
+    title: 'LDC, UDC, Steno Typist, Senior Assistant, library & publication staff — 45 non-teaching posts',
+    org: 'Central Institute of Higher Tibetan Studies (CIHTS), Sarnath — Advt. CIHTS/Admn./Rectt./03/2026',
+    group: 'University',
+    posts: '45 (incl. LDC 4, LDC Special 5, UDC 1, Steno Typist 1, Semi Professional Assistant 4 + 7 Special, Library Attendant 4, Staff Car Driver 2, plus Librarian, Deputy Registrar and other senior posts)',
+    qualification: 'LDC: bachelor’s degree in any subject + typing 35 wpm English / 30 wpm Hindi. UDC: any master’s degree, or bachelor’s + 2 years as LDC. Steno: bachelor’s + shorthand. LDC (Special): degree in Tibetan Buddhist Philosophy. Senior posts need master’s degrees and experience',
+    anyGraduate: true,
+    age: 'Group C up to 35 (Library Attendant 32); Group A/B 40–60 depending on post; counted on 4 Jan 2027',
+    lastDateISO: '2027-01-04T23:59:00+05:30',
+    lastDateNote: 'Online form opened 5 Dec 2026 and closes 4 Jan 2027, 11:59 pm. Then post the printout: one summary says it must reach CIHTS by 14 Jan 2027, the other’s dates table says 4 Jan — send it early. Only the 4 LDC posts take any graduate.',
+    fee: '₹1,000 for UR/OBC/EWS; nil for women, SC, ST and PwBD',
+    location: 'Sarnath, Varanasi (Uttar Pradesh)',
+    applyUrl: 'https://cihtsnt.samarth.edu.in',
+    infoUrl: 'https://www.cihts.ac.in',
+    whatYouDo: 'Office, library and publication jobs at a deemed university under the Ministry of Culture.',
+    sources: [
+      { label: 'FreeJobAlert summary (advt no., post-wise vacancies and qualifications, fee, dates)', url: 'https://www.freejobalert.com/articles/cihts-recruitment-2027-ldc-staff-car-driver-udc-3087852' },
+      { label: 'GovtJobsAlert summary (post codes, ages, 4 Jan 11:59 pm deadline, 14 Jan hard-copy date, Samarth link)', url: 'https://govtjobsalert.in/cihts-non-teaching-recruitment-2026/' },
+    ],
+    checked: CHECKED_DEC14,
+  },
+  {
     id: 'tnpsc-ctse-non-interview-ii-2026',
     title: 'Combined Technical Services (Non-Interview Posts-II) — Assistant Engineer, Tester (Chemical) & more (1,166 posts)',
     org: 'Tamil Nadu Public Service Commission (Notification 14/2026, Advt. 750)',
@@ -1070,6 +1182,28 @@ export const OPEN_JOBS: GovtJob[] = [
       { label: 'FreeJobAlert summary (advt no., seat split, eligibility, age, stipend, dates)', url: 'https://www.freejobalert.com/articles/isi-recruitment-2026-administrative-services-apprentice-3090008' },
     ],
     checked: CHECKED_DEC13,
+  },
+  {
+    id: 'iiit-lucknow-non-teaching-15-2026',
+    title: 'Junior Assistant, Junior Superintendent, Junior Engineer & Registrar posts — 15 non-teaching posts',
+    org: 'Indian Institute of Information Technology (IIIT) Lucknow — Advt. IIITL/NT/2026',
+    group: 'University',
+    posts: '15 (Junior Assistant 4, Junior Superintendent 2, JE Civil 1, JE Electrical 1, Junior Technician 1, Registrar 1, Deputy Registrar 2, Assistant Registrar 3)',
+    qualification: 'Junior Assistant: bachelor’s degree in any subject + computer skills. Junior Superintendent: bachelor’s (first class per one summary) + 6 years’ experience. JE: engineering degree + 2 years or diploma + 5 years. Registrar posts: master’s with 55% + experience',
+    anyGraduate: true,
+    age: 'Junior Assistant & Junior Technician up to 27; Junior Superintendent & JE up to 32; Assistant Registrar 45; Registrar/Deputy Registrar 55 (on the last date)',
+    lastDateISO: '2027-01-31T23:59:00+05:30',
+    lastDateNote: 'Online form opened 1 Dec 2026 and closes 31 Jan 2027, 11:59 pm (one line of one summary says 31 Dec 2026 — apply early to be safe). Government employees send the printout through proper channel within 10 days of the last date.',
+    fee: 'Registrar posts ₹1,500 (₹750 SC/ST/PwD/women); other posts ₹1,000 (₹500 SC/ST/PwD/women)',
+    location: 'Lucknow (Uttar Pradesh)',
+    applyUrl: 'https://iiitlnt.samarth.edu.in/index.php/site/login',
+    infoUrl: 'https://iiitl.ac.in/wp-content/uploads/2026/11/Non-Teaching-Advt.pdf',
+    whatYouDo: 'Office and engineering staff at an Institute of National Importance — the 4 Junior Assistant posts are open to any graduate up to 27.',
+    sources: [
+      { label: 'FreeJobAlert summary (advt no., reserved split, qualifications, ages, fee, 1 Dec–31 Jan 11:59 pm)', url: 'https://www.freejobalert.com/articles/iiit-lucknow-recruitment-2027-junior-assistant-junior-engineer-3086098' },
+      { label: 'SarkariResult summary (posts, any-degree Junior Assistant, fee, 31 Jan last date, Samarth apply link)', url: 'https://www.sarkariresult.com/2026/iiit-lucknow-various-post-dec26/' },
+    ],
+    checked: CHECKED_DEC14,
   },
 ];
 
